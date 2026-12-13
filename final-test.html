@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Tes Akhir HSK 1 Master | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
+  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  audio { width: 100%; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
+  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
+  details { margin-top: 6px; font-size: 13px; color: #685B54; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+
+  .speed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
+  .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
+  .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">TES AKHIR · 听力 SOAL 01–10</span>
+    </div>
+    <h1>Audio Tes Akhir HSK 1 Master</h1>
+    <p class="sub">Dengarkan soal 01–10 (2× tiap soal) dan tandai jawabanmu di halaman Tes Akhir.</p>
+    <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 01 · BENAR / SALAH (2×)</div>
+            <div class="id">Li Mei adalah seorang mahasiswi.</div>
+            <details><summary>Lihat Transkrip</summary>
+              <div class="hz" style="font-size:17px;margin-top:4px;">你好！我叫李梅，我不是老师，我是大学生。</div>
+              <div class="py">Nǐ hǎo! Wǒ jiào Lǐ Méi, wǒ bú shì lǎoshī, wǒ shì dàxuéshēng.</div>
+            </details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q01.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 02 · BENAR / SALAH (2×)</div>
+            <div class="id">Keluarganya terdiri dari 4 orang.</div>
+            <details><summary>Lihat Transkrip</summary>
+              <div class="hz" style="font-size:17px;margin-top:4px;">我家有五口人：爸爸、妈妈、哥哥、妹妹和我。</div>
+              <div class="py">Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.</div>
+            </details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q02.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 03 · BENAR / SALAH (2×)</div>
+            <div class="id">Apel di toko ini harganya 5 yuan per buah dan murah.</div>
+            <details><summary>Lihat Transkrip</summary>
+              <div class="hz" style="font-size:17px;margin-top:4px;">这个商店的苹果五块钱一个，很便宜。</div>
+              <div class="py">Zhège shāngdiàn de píngguǒ wǔ kuài qián yí gè, hěn piányi.</div>
+            </details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q03.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 04 · BENAR / SALAH (2×)</div>
+            <div class="id">Hari ini cuacanya panas dan tidak hujan.</div>
+            <details><summary>Lihat Transkrip</summary>
+              <div class="hz" style="font-size:17px;margin-top:4px;">今天外边正在下雨，天气太冷了。</div>
+              <div class="py">Jīntiān wàibian zhèngzài xià yǔ, tiānqì tài lěng le.</div>
+            </details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q04.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 05 · BENAR / SALAH (2×)</div>
+            <div class="id">Besok ia pergi ke Tiongkok naik pesawat.</div>
+            <details><summary>Lihat Transkrip</summary>
+              <div class="hz" style="font-size:17px;margin-top:4px;">我明天坐飞机去中国，我非常高兴！</div>
+              <div class="py">Wǒ míngtiān zuò fēijī qù Zhōngguó, wǒ fēicháng gāoxìng!</div>
+            </details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q05.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 06 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+            <div class="id">Pukul berapa sekarang?</div>
+            <details><summary>Lihat Transkrip</summary><div><span class="hz" style="font-size:16px;">请问，现在几点了？</span> <span class="py">(Qǐngwèn, xiànzài jǐ diǎn le?)</span></div><div><span class="hz" style="font-size:16px;">现在上午九点半。</span> <span class="py">(Xiànzài shàngwǔ jiǔ diǎn bàn.)</span></div></details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q06.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 07 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+            <div class="id">Mengapa perempuan itu tidak masuk kelas kemarin?</div>
+            <details><summary>Lihat Transkrip</summary><div><span class="hz" style="font-size:16px;">你昨天怎么没有来上课？</span> <span class="py">(Nǐ zuótiān zěnme méiyǒu lái shàngkè?)</span></div><div><span class="hz" style="font-size:16px;">对不起，我昨天生病了，去医院看病。</span> <span class="py">(Duìbuqǐ, wǒ zuótiān shēngbìng le, qù yīyuàn kànbìng.)</span></div></details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q07.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 08 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+            <div class="id">Apa yang dibeli laki-laki tersebut?</div>
+            <details><summary>Lihat Transkrip</summary><div><span class="hz" style="font-size:16px;">你买了什么新东西？</span> <span class="py">(Nǐ mǎi le shénme xīn dōngxi?)</span></div><div><span class="hz" style="font-size:16px;">我买了两本汉语书和一件新衣服。</span> <span class="py">(Wǒ mǎi le liǎng běn Hànyǔ shū hé yí jiàn xīn yīfu.)</span></div></details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q08.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 09 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+            <div class="id">Di mana Pak Wang sekarang?</div>
+            <details><summary>Lihat Transkrip</summary><div><span class="hz" style="font-size:16px;">喂，王先生，你在家吗？</span> <span class="py">(Wèi, Wáng xiānsheng, nǐ zài jiā ma?)</span></div><div><span class="hz" style="font-size:16px;">他不在家，他去超市买水果了。</span> <span class="py">(Tā bú zài jiā, tā qù chāoshì mǎi shuǐguǒ le.)</span></div></details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q09.mp3')">▶ 2×</button>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="spk">SOAL 10 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+            <div class="id">Apa yang ingin dimakan laki-laki itu?</div>
+            <details><summary>Lihat Transkrip</summary><div><span class="hz" style="font-size:16px;">下班后我们去饭店吃什么？</span> <span class="py">(Xiàbān hòu wǒmen qù fàndiàn chī shénme?)</span></div><div><span class="hz" style="font-size:16px;">我想吃饺子和面条儿。</span> <span class="py">(Wǒ xiǎng chī jiǎozi hé miàntiáor.)</span></div></details>
+          </div>
+          <button class="btn" onclick="playTwice('audio/final-test-q10.mp3')">▶ 2×</button>
+        </div>
+        
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
+  </div>
+
+  <script>
+    var SPEED = 1;
+    try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+    var currentAudio = null;
+    function applySpeed() {
+      document.querySelectorAll('.speed-btn').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
+      });
+      document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
+      if (currentAudio) currentAudio.playbackRate = SPEED;
+    }
+    document.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        SPEED = parseFloat(b.dataset.speed);
+        try { localStorage.setItem('meilinguo-speed', String(SPEED)); } catch (e) {}
+        applySpeed();
+      });
+    });
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () { a.playbackRate = SPEED; });
+    });
+    function playTwice(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      var count = 0;
+      a.onended = function () {
+        count++;
+        if (count < 2) { setTimeout(function () { a.playbackRate = SPEED; a.play(); }, 550); }
+      };
+      a.play();
+    }
+    function playLine(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      a.play();
+    }
+    applySpeed();
+  </script>
+</body>
+</html>

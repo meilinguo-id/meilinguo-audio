@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Dialog 05 — Telepon Ajakan Makan &amp; Rencana Pergi | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
+  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  audio { width: 100%; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
+  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
+  details { margin-top: 6px; font-size: 13px; color: #685B54; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+
+  .speed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
+  .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
+  .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">CHECKPOINT 05 · AUDIO DIALOG</span>
+    </div>
+    <h1>Telepon Ajakan Makan &amp; Rencana Pergi</h1>
+    <p class="sub">Unit 13–15 · Kata 241–300 — Putar dialog penuh atau dengarkan kalimat per baris.</p>
+    <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    <div class="player-box">
+      <strong>Putar Dialog Penuh (Audio Native Multi-Tokoh):</strong>
+      <audio controls preload="none" src="audio/dialog-05.mp3"></audio>
+    </div>
+    
+            <div class="card">
+              <div>
+                <div class="spk">Budi</div>
+                <div class="hz">喂，李梅！你在家吗？</div>
+                <div class="py">Wèi, Lǐ Méi! Nǐ zài jiā ma?</div>
+                <div class="id">Halo, Li Mei! Kamu ada di rumah?</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-01.mp3')\">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Li Mei</div>
+                <div class="hz">喂！我在家，我正在学习中文呢！</div>
+                <div class="py">Wèi! Wǒ zài jiā, wǒ zhèngzài xuéxí Zhōngwén ne!</div>
+                <div class="id">Halo! Saya di rumah, saya sedang belajar Mandarin!</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-02.mp3')\">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Budi</div>
+                <div class="hz">你真爱学习！你今天几点下班？</div>
+                <div class="py">Nǐ zhēn ài xuéxí! Nǐ jīntiān jǐ diǎn xiàbān?</div>
+                <div class="id">Kamu rajin sekali belajar! Hari ini pulang kerja jam berapa?</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-03.mp3')\">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Li Mei</div>
+                <div class="hz">我五点下班。怎么了？</div>
+                <div class="py">Wǒ wǔ diǎn xiàbān. Zěnme le?</div>
+                <div class="id">Saya pulang kerja jam 5. Ada apa?</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-04.mp3')\">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Budi</div>
+                <div class="hz">下班后我们去饭店吃饺子和面条儿吧！</div>
+                <div class="py">Xiàbān hòu wǒmen qù fàndiàn chī jiǎozi hé miàntiáor ba!</div>
+                <div class="id">Sepulang kerja ayo kita ke restoran makan pangsit dan mie!</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-05.mp3')\">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Li Mei</div>
+                <div class="hz">太好了！六点我们到饭店前边见！</div>
+                <div class="py">Tài hǎo le! Liù diǎn wǒmen dào fàndiàn qiánbian jiàn!</div>
+                <div class="id">Bagus sekali! Jam 6 kita ketemu di depan restoran ya!</div>
+              </div>
+              <button class="btn" onclick=\"playLine('audio/dialog-05-line-06.mp3')\">▶ Putar</button>
+            </div>
+            
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
+  </div>
+  <script>
+    var SPEED = 1;
+    try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+    var currentAudio = null;
+    function applySpeed() {
+      document.querySelectorAll('.speed-btn').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
+      });
+      document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
+      if (currentAudio) currentAudio.playbackRate = SPEED;
+    }
+    document.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        SPEED = parseFloat(b.dataset.speed);
+        try { localStorage.setItem('meilinguo-speed', String(SPEED)); } catch (e) {}
+        applySpeed();
+      });
+    });
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () { a.playbackRate = SPEED; });
+    });
+    function playTwice(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      var count = 0;
+      a.onended = function () {
+        count++;
+        if (count < 2) { setTimeout(function () { a.playbackRate = SPEED; a.play(); }, 550); }
+      };
+      a.play();
+    }
+    function playLine(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      a.play();
+    }
+    applySpeed();
+  </script>
+</body>
+</html>

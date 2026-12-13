@@ -1,87 +1,180 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hari 6 — Perkenalan Diri — Meilinguo Audio</title>
-<link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+SC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Hari 06 — Rutinitas &amp; Sekolah | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
+  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  audio { width: 100%; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
+  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
+  details { margin-top: 6px; font-size: 13px; color: #685B54; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+
+  .speed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
+  .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
+  .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+</style>
 </head>
 <body>
-<header>
-<h1>Hari 6 — Perkenalan Diri</h1>
-<p>HSK 1 dari Nol &mdash; 30 Hari, 300 Kata &bull; L3 &bull; 10 kata, masing-masing dibaca 2x oleh Xiaoxiao.</p>
-</header>
-<main>
-<div class="nav"><a class="ghost" href="index.html">&larr; Semua hari</a></div>
-<div class="note"><b>Dengarkan semua:</b> pencet play di tiap kata di bawah, dengarkan 2x, lalu tirukan. Kalau mau mengulang satu kata, pencet play lagi.</div>
-<div class="word">
-<div class="hanzi">老师</div>
-<div class="pinyin">lǎoshī</div>
-<div class="arti">guru</div>
-<audio controls preload="none" src="audio/107-laoshi.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">男朋友</div>
-<div class="pinyin">nánpéngyou</div>
-<div class="arti">pacar laki-laki</div>
-<audio controls preload="none" src="audio/143-nanpengyou.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">吗</div>
-<div class="pinyin">ma</div>
-<div class="arti">partikel tanya</div>
-<audio controls preload="none" src="audio/115-ma.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">女朋友</div>
-<div class="pinyin">nǚpéngyou</div>
-<div class="arti">pacar perempuan</div>
-<audio controls preload="none" src="audio/154-nupengyou.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">学生</div>
-<div class="pinyin">xuéshēng</div>
-<div class="arti">murid</div>
-<audio controls preload="none" src="audio/248-xuesheng.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">大学生</div>
-<div class="pinyin">dàxuéshēng</div>
-<div class="arti">mahasiswa</div>
-<audio controls preload="none" src="audio/028-daxuesheng.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">人</div>
-<div class="pinyin">rén</div>
-<div class="arti">orang</div>
-<audio controls preload="none" src="audio/170-ren.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">中学</div>
-<div class="pinyin">zhōngxué</div>
-<div class="arti">sekolah menengah</div>
-<audio controls preload="none" src="audio/292-zhongxue.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">中国</div>
-<div class="pinyin">Zhōngguó</div>
-<div class="arti">Tiongkok</div>
-<audio controls preload="none" src="audio/289-zhongguo.mp3"></audio>
-</div>
-<div class="word">
-<div class="hanzi">中学生</div>
-<div class="pinyin">zhōngxuéshēng</div>
-<div class="arti">murid menengah</div>
-<audio controls preload="none" src="audio/293-zhongxuesheng.mp3"></audio>
-</div>
-<div class="nav"><a class="ghost" href="hari-05.html">&larr; Hari 5</a><a href="hari-07.html">Hari 7 &rarr;</a></div>
-</main>
-<footer>
-Instagram <a href="https://instagram.com/meilinguo.id">@meilinguo.id</a> &bull; <a href="https://lynk.id/meilinguo">lynk.id/meilinguo</a><br>
-Audio dibaca suara Xiaoxiao &bull; HSK 1 dari Nol &mdash; 30 Hari, 300 Kata &bull; Meilinguo
-</footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HARI 06 · RUTINITAS &amp; SEKOLAH</span>
+    </div>
+    <h1>Kosakata Hari 06: Rutinitas &amp; Sekolah</h1>
+    <p class="sub">Kata 51–60 / 300 — Klik tombol putar untuk mendengar suara native Xiaoxiao (2× per kata).</p>
+    <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    
+            <div class="card">
+              <div>
+                <div class="hz">见</div>
+                <div class="py">jiàn</div>
+                <div class="id">bertemu; lihat</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/088-jian.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">事</div>
+                <div class="py">shì</div>
+                <div class="id">hal; urusan</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/187-shi.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">忙</div>
+                <div class="py">máng</div>
+                <div class="id">sibuk</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/118-mang.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">休息</div>
+                <div class="py">xiūxi</div>
+                <div class="id">istirahat</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/246-xiuxi.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">起床</div>
+                <div class="py">qǐchuáng</div>
+                <div class="id">bangun tidur</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/161-qichuang.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">早饭</div>
+                <div class="py">zǎofàn</div>
+                <div class="id">sarapan</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/274-zaofan.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">睡</div>
+                <div class="py">shuì</div>
+                <div class="id">tidur</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/194-shui.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">大学生</div>
+                <div class="py">dàxuéshēng</div>
+                <div class="id">mahasiswa</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/028-daxuesheng.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">中学</div>
+                <div class="py">zhōngxué</div>
+                <div class="id">SMP / SMA</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/292-zhongxue.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="hz">中学生</div>
+                <div class="py">zhōngxuéshēng</div>
+                <div class="id">murid SMP/SMA</div>
+              </div>
+              <button class="btn" onclick="playTwice('audio/293-zhongxuesheng.mp3')">▶ 2×</button>
+            </div>
+            
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
+  </div>
+
+  <script>
+    var SPEED = 1;
+    try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+    var currentAudio = null;
+    function applySpeed() {
+      document.querySelectorAll('.speed-btn').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
+      });
+      document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
+      if (currentAudio) currentAudio.playbackRate = SPEED;
+    }
+    document.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        SPEED = parseFloat(b.dataset.speed);
+        try { localStorage.setItem('meilinguo-speed', String(SPEED)); } catch (e) {}
+        applySpeed();
+      });
+    });
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () { a.playbackRate = SPEED; });
+    });
+    function playTwice(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      var count = 0;
+      a.onended = function () {
+        count++;
+        if (count < 2) { setTimeout(function () { a.playbackRate = SPEED; a.play(); }, 550); }
+      };
+      a.play();
+    }
+    function playLine(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      a.play();
+    }
+    applySpeed();
+  </script>
 </body>
 </html>

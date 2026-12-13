@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Listening Checkpoint 05 | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
+  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  audio { width: 100%; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
+  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
+  details { margin-top: 6px; font-size: 13px; color: #685B54; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+
+  .speed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
+  .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
+  .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">CHECKPOINT 05 · 听力 LISTENING</span>
+    </div>
+    <h1>Latihan Mendengar Checkpoint 05</h1>
+    <p class="sub">Kegiatan, Telepon, Belanja &amp; Perjalanan — Putar tiap nomor 2×, jawab dulu di buku sebelum membuka transkrip!</p>
+    <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 1 · BENAR / SALAH (2×)</div>
+                <div class="id">Pernyataan di buku: Kakak perempuannya membeli sepotong baju baru yang cantik.</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary>
+                  <div class="hz" style="font-size:17px;margin-top:4px;">姐姐在商店买了一件漂亮的新衣服。</div>
+                  <div class="py">Jiějie zài shāngdiàn mǎi le yí jiàn piàoliang de xīn yīfu.</div>
+                </details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q01.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 2 · BENAR / SALAH (2×)</div>
+                <div class="id">Pernyataan di buku: Besok pagi ia naik pesawat.</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary>
+                  <div class="hz" style="font-size:17px;margin-top:4px;">明天上午我坐火车去中国。</div>
+                  <div class="py">Míngtiān shàngwǔ wǒ zuò huǒchē qù Zhōngguó.</div>
+                </details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q02.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 3 · BENAR / SALAH (2×)</div>
+                <div class="id">Pernyataan di buku: Mereka tiba di bioskop 10 menit lagi.</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary>
+                  <div class="hz" style="font-size:17px;margin-top:4px;">我们十分钟后到电影院。</div>
+                  <div class="py">Wǒmen shí fēnzhōng hòu dào diànyǐngyuàn.</div>
+                </details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q03.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 4 · BENAR / SALAH (2×)</div>
+                <div class="id">Pernyataan di buku: Adik laki-lakinya sedang menonton TV.</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary>
+                  <div class="hz" style="font-size:17px;margin-top:4px;">弟弟正在睡觉，请不要说话。</div>
+                  <div class="py">Dìdi zhèngzài shuìjiào, qǐng búyào shuōhuà.</div>
+                </details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q04.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 5 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+                <div class="id">Sedang apa Pak Wang sekarang?</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">喂，请问王先生在吗？</span> <span class="py">(Wèi, qǐngwèn Wáng xiānsheng zài ma?)</span></div><div><span class="hz" style="font-size:16px;">他在吃饭呢，你下午再打吧。</span> <span class="py">(Tā zài chī fàn ne, nǐ xiàwǔ zài dǎ ba.)</span></div></details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q05.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 6 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+                <div class="id">Naik apa laki-laki itu ke supermarket?</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">你昨天怎么去超市的？</span> <span class="py">(Nǐ zuótiān zěnme qù chāoshì de?)</span></div><div><span class="hz" style="font-size:16px;">我坐出租车去的。</span> <span class="py">(Wǒ zuò chūzūchē qù de.)</span></div></details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q06.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 7 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+                <div class="id">Kelas apa yang dimilikinya pukul 2 sore?</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">下午两点你有课吗？</span> <span class="py">(Xiàwǔ liǎng diǎn nǐ yǒu kè ma?)</span></div><div><span class="hz" style="font-size:16px;">有，我有汉语课。</span> <span class="py">(Yǒu, wǒ yǒu Hànyǔ kè.)</span></div></details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q07.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">SOAL 8 · MINI-DIALOG PILIHAN GANDA (2×)</div>
+                <div class="id">Apa saja yang dibeli laki-laki itu?</div>
+                <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">你买了什么东西？</span> <span class="py">(Nǐ mǎi le shénme dōngxi?)</span></div><div><span class="hz" style="font-size:16px;">我买了一些苹果和两个包子。</span> <span class="py">(Wǒ mǎi le yìxiē píngguǒ hé liǎng gè bāozi.)</span></div></details>
+              </div>
+              <button class="btn" onclick="playTwice('audio/listening-05-q08.mp3')">▶ 2×</button>
+            </div>
+            
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
+  </div>
+
+  <script>
+    var SPEED = 1;
+    try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+    var currentAudio = null;
+    function applySpeed() {
+      document.querySelectorAll('.speed-btn').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
+      });
+      document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
+      if (currentAudio) currentAudio.playbackRate = SPEED;
+    }
+    document.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        SPEED = parseFloat(b.dataset.speed);
+        try { localStorage.setItem('meilinguo-speed', String(SPEED)); } catch (e) {}
+        applySpeed();
+      });
+    });
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () { a.playbackRate = SPEED; });
+    });
+    function playTwice(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      var count = 0;
+      a.onended = function () {
+        count++;
+        if (count < 2) { setTimeout(function () { a.playbackRate = SPEED; a.play(); }, 550); }
+      };
+      a.play();
+    }
+    function playLine(src) {
+      var a = new Audio(src);
+      currentAudio = a;
+      a.playbackRate = SPEED;
+      a.play();
+    }
+    applySpeed();
+  </script>
+</body>
+</html>
