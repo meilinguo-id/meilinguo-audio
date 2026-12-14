@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}}</script>
   <title>Audio — HSK 1 Vocab Master — Meilinguo Audio</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700;800&display=swap" rel="stylesheet" />
   <style>
@@ -110,6 +110,25 @@
   html.dark .note b { color: #FFC61A; }
   html.dark .day-card { background: #2A1D17; border-color: #453129; color: #F3E7D8; box-shadow: none; }
   html.dark .chev { color: #5C463A; }
+
+  .ic { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .play-all { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .theme-btn { display: inline-flex; align-items: center; justify-content: center; color: #B4101F; }
+  .theme-btn .ic { width: 18px; height: 18px; }
+  .icon-sun { display: none; }
+  html.dark .icon-sun { display: block; }
+  html.dark .icon-moon { display: none; }
+  html.dark .theme-btn { color: #FFC61A; }
+  .ic-lg { width: 22px; height: 22px; vertical-align: -4px; color: #B4101F; }
+  h1 .ic-lg { width: 30px; height: 30px; }
+  html.dark .ic-lg { color: #FF8585; }
+
+  .search-box { position: relative; }
+  .search-ic { position: absolute; left: 16px; top: 17px; width: 20px; height: 20px; color: #B4101F; pointer-events: none; }
+  #search { padding-left: 46px; }
+  html.dark .search-ic { color: #FF8585; }
+  .day-num .ic { width: 20px; height: 20px; }
 </style>
 </head>
 <body>
@@ -117,12 +136,12 @@
     <div class="top">
       <a class="brand" href="https://meilinguo.site">Meilinguo</a>
       <span class="badge">HSK 1 VOCAB MASTER</span>
-      <button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang"><svg class="ic icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
-    <h1>🎧 Audio HSK 1 Vocab Master</h1>
+    <h1><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg> Audio HSK 1 Vocab Master</h1>
     <p class="sub">30 Hari, 300 Kata — dengarkan dan tirukan setiap kata. Tiap kata dibaca <b>2×</b> oleh Xiaoxiao.</p>
     <div class="search-box">
-      <input id="search" type="search" placeholder="🔍 Cari kata: Hanzi, pinyin, atau arti…" autocomplete="off">
+      <svg class="ic search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="search" type="search" placeholder="Cari kata: Hanzi, pinyin, atau arti…" autocomplete="off">
       <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
       <div id="search-results"></div>
     </div>
@@ -182,7 +201,7 @@
     <h2>Tes Akhir</h2>
     <p class="section-sub">10 soal listening penutup HSK 1.</p>
     <div class="day-grid">
-      <a class="day-card" href="final-test.html"><span class="day-num">★</span><span class="day-txt"><span class="day-title">Audio Tes Akhir HSK 1 Master</span><span class="day-sub">10 soal listening + transkrip</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="final-test.html"><span class="day-num"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg></span><span class="day-txt"><span class="day-title">Audio Tes Akhir HSK 1 Master</span><span class="day-sub">10 soal listening + transkrip</span></span><span class="chev">›</span></a>
     </div>
     <div class="foot">Instagram <a href="https://instagram.com/meilinguo.id">@meilinguo.id</a> · <a href="https://meilinguo.site">meilinguo.site</a><br>Audio dibaca suara Xiaoxiao · HSK 1 Vocab Master — 30 Hari, 300 Kata · Meilinguo</div>
   </div>
@@ -190,6 +209,7 @@
     var SPEED = 1;
     try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
     var player = new Audio();
+    var STOP_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
     var session = 0;
     var cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
     var queue = null;
@@ -219,9 +239,9 @@
         c.classList.remove('playing');
         var f = c.querySelector('.prog-fill'); if (f) f.style.width = '0';
       });
-      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.textContent = b.dataset.label; });
+      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.innerHTML = b.dataset.label; });
       var pa = document.querySelector('.play-all');
-      if (pa && pa.dataset.label) pa.textContent = pa.dataset.label;
+      if (pa && pa.dataset.label) pa.innerHTML = pa.dataset.label;
     }
     function stopAll() {
       session++;
@@ -237,7 +257,7 @@
       resetUI();
       cur = { btn: btn, card: cardOf(btn), src: src, playsLeft: times, totalPlays: times };
       if (cur.card) cur.card.classList.add('playing');
-      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.textContent; btn.textContent = '■ Stop'; }
+      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.innerHTML; btn.innerHTML = STOP_ICON + ' Stop'; }
       player.src = src;
       player.playbackRate = SPEED;
       setMedia(titleOf(cur.card), player);
@@ -281,7 +301,7 @@
         if (m) items.push({ btn: b, src: m[1] });
       });
       if (!items.length) return;
-      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.textContent;
+      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.innerHTML;
       queue = { items: items, idx: -1, allBtn: allBtn };
       nextInQueue();
     }
@@ -295,7 +315,7 @@
       var keep = queue;
       startPlay(item.btn, item.src, 2);
       queue = keep;
-      keep.allBtn.textContent = '■ Stop';
+      keep.allBtn.innerHTML = STOP_ICON + ' Stop';
     }
     function applySpeed() {
       document.querySelectorAll('.speed-btn').forEach(function (b) {
@@ -356,7 +376,7 @@
       var shown = hits.slice(0, 30);
       var html = '<div class="search-meta">' + hits.length + ' kata ketemu' + (hits.length > 30 ? ' (menampilkan 30 pertama)' : '') + '</div>';
       shown.forEach(function (w) {
-        html += '<div class="card"><div><div class="hz">' + esc(w.h) + '</div><div class="py">' + esc(w.p) + '</div><div class="id">' + esc(w.a) + '</div><a class="day-link" href="hari-' + String(w.d).padStart(2, '0') + '.html">Hari ' + w.d + ' →</a></div><button class="btn" onclick="playTwice(this,\'' + w.f + '\')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div></div>';
+        html += '<div class="card"><div><div class="hz">' + esc(w.h) + '</div><div class="py">' + esc(w.p) + '</div><div class="id">' + esc(w.a) + '</div><a class="day-link" href="hari-' + String(w.d).padStart(2, '0') + '.html">Hari ' + w.d + ' →</a></div><button class="btn" onclick="playTwice(this,\'' + w.f + '\')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div></div>';
       });
       searchResults.innerHTML = html;
     }

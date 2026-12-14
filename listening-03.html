@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}}</script>
   <title>Audio Listening Checkpoint 03 | Meilinguo</title>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
   <style>
@@ -81,13 +81,26 @@
   html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
   html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
   html.dark .top { border-bottom-color: #E5484D; }
+
+  .ic { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .play-all { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .theme-btn { display: inline-flex; align-items: center; justify-content: center; color: #B4101F; }
+  .theme-btn .ic { width: 18px; height: 18px; }
+  .icon-sun { display: none; }
+  html.dark .icon-sun { display: block; }
+  html.dark .icon-moon { display: none; }
+  html.dark .theme-btn { color: #FFC61A; }
+  .ic-lg { width: 22px; height: 22px; vertical-align: -4px; color: #B4101F; }
+  h1 .ic-lg { width: 30px; height: 30px; }
+  html.dark .ic-lg { color: #FF8585; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="https://meilinguo.site">Meilinguo</a>
-      <span class="badge">CHECKPOINT 03 · 听力 LISTENING</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
+      <span class="badge">CHECKPOINT 03 · 听力 LISTENING</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang"><svg class="ic icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
     <h1>Latihan Mendengar Checkpoint 03</h1>
     <p class="sub">Tanggal, Belanja, Lokasi &amp; Pekerjaan — Putar tiap nomor 2×, jawab dulu di buku sebelum membuka transkrip!</p>
@@ -102,7 +115,7 @@
                   <div class="py">Jīntiān shì wǔ yuè shí hào, xīngqīsān.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q01.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q01.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -114,7 +127,7 @@
                   <div class="py">Zhège bēizi wǔshí kuài qián, wǒ juéde tài guì le.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q02.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q02.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -126,7 +139,7 @@
                   <div class="py">Wǒ bàba shì yīshēng, tā zài yīyuàn gōngzuò.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q03.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q03.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -138,7 +151,7 @@
                   <div class="py">Xiǎo māo zài yǐzi shàng, xiǎo gǒu zài yǐzi xiàbian.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q04.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q04.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -147,7 +160,7 @@
                 <div class="id">Apa yang ingin diminum laki-laki itu?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">请问，你想喝什么？</span> <span class="py">(Qǐngwèn, nǐ xiǎng hē shénme?)</span></div><div><span class="hz" style="font-size:16px;">我想喝一杯茶，谢谢。</span> <span class="py">(Wǒ xiǎng hē yì bēi chá, xièxie.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q05.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q05.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -156,7 +169,7 @@
                 <div class="id">Ke mana perempuan itu pergi besok?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">你明天去哪儿？</span> <span class="py">(Nǐ míngtiān qù nǎr?)</span></div><div><span class="hz" style="font-size:16px;">我去商店买两个杯子。</span> <span class="py">(Wǒ qù shāngdiàn mǎi liǎng gè bēizi.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q06.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q06.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -165,7 +178,7 @@
                 <div class="id">Di mana Pak Wang bekerja?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">王先生在哪儿工作？</span> <span class="py">(Wáng xiānsheng zài nǎr gōngzuò?)</span></div><div><span class="hz" style="font-size:16px;">他在一家公司工作。</span> <span class="py">(Tā zài yì jiā gōngsī gōngzuò.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q07.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q07.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -174,7 +187,7 @@
                 <div class="id">Hari apa kemarin?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">昨天你去学校了吗？</span> <span class="py">(Zuótiān nǐ qù xuéxiào le ma?)</span></div><div><span class="hz" style="font-size:16px;">昨天是星期日，我没去学校。</span> <span class="py">(Zuótiān shì xīngqīrì, wǒ méi qù xuéxiào.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice(this,'audio/listening-03-q08.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playTwice(this,'audio/listening-03-q08.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
     <div class="pagenav"><a href="listening-02.html">← Listening 2</a><a href="index.html">Daftar</a><a href="listening-04.html">Listening 4 →</a></div>
@@ -185,6 +198,7 @@
     var SPEED = 1;
     try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
     var player = new Audio();
+    var STOP_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
     var session = 0;
     var cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
     var queue = null;
@@ -214,9 +228,9 @@
         c.classList.remove('playing');
         var f = c.querySelector('.prog-fill'); if (f) f.style.width = '0';
       });
-      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.textContent = b.dataset.label; });
+      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.innerHTML = b.dataset.label; });
       var pa = document.querySelector('.play-all');
-      if (pa && pa.dataset.label) pa.textContent = pa.dataset.label;
+      if (pa && pa.dataset.label) pa.innerHTML = pa.dataset.label;
     }
     function stopAll() {
       session++;
@@ -232,7 +246,7 @@
       resetUI();
       cur = { btn: btn, card: cardOf(btn), src: src, playsLeft: times, totalPlays: times };
       if (cur.card) cur.card.classList.add('playing');
-      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.textContent; btn.textContent = '■ Stop'; }
+      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.innerHTML; btn.innerHTML = STOP_ICON + ' Stop'; }
       player.src = src;
       player.playbackRate = SPEED;
       setMedia(titleOf(cur.card), player);
@@ -276,7 +290,7 @@
         if (m) items.push({ btn: b, src: m[1] });
       });
       if (!items.length) return;
-      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.textContent;
+      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.innerHTML;
       queue = { items: items, idx: -1, allBtn: allBtn };
       nextInQueue();
     }
@@ -290,7 +304,7 @@
       var keep = queue;
       startPlay(item.btn, item.src, 2);
       queue = keep;
-      keep.allBtn.textContent = '■ Stop';
+      keep.allBtn.innerHTML = STOP_ICON + ' Stop';
     }
     function applySpeed() {
       document.querySelectorAll('.speed-btn').forEach(function (b) {

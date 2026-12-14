@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}}</script>
   <title>Audio Dialog 04 — Cek Jam, Cuaca &amp; Kondisi Teman | Meilinguo</title>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
   <style>
@@ -81,20 +81,33 @@
   html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
   html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
   html.dark .top { border-bottom-color: #E5484D; }
+
+  .ic { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .play-all { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .theme-btn { display: inline-flex; align-items: center; justify-content: center; color: #B4101F; }
+  .theme-btn .ic { width: 18px; height: 18px; }
+  .icon-sun { display: none; }
+  html.dark .icon-sun { display: block; }
+  html.dark .icon-moon { display: none; }
+  html.dark .theme-btn { color: #FFC61A; }
+  .ic-lg { width: 22px; height: 22px; vertical-align: -4px; color: #B4101F; }
+  h1 .ic-lg { width: 30px; height: 30px; }
+  html.dark .ic-lg { color: #FF8585; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="https://meilinguo.site">Meilinguo</a>
-      <span class="badge">CHECKPOINT 04 · AUDIO DIALOG</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
+      <span class="badge">CHECKPOINT 04 · AUDIO DIALOG</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang"><svg class="ic icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
     <h1>Cek Jam, Cuaca &amp; Kondisi Teman</h1>
     <p class="sub">Unit 10–12 · Kata 181–240 — Putar dialog penuh atau dengarkan kalimat per baris.</p>
     <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
     <div class="test-bar"><span class="lbl">Sembunyikan</span><button class="test-btn" data-hide="id">Arti</button><button class="test-btn" data-hide="py">Pinyin</button><span class="test-hint">Tap kartu untuk intip</span></div>
     <div class="player-box">
-      <strong>🎧 Dialog Penuh (semua tokoh)</strong>
+      <strong><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg> Dialog Penuh (semua tokoh)</strong>
       <audio controls preload="none" src="audio/dialog-04.mp3"></audio>
     </div>
     
@@ -105,7 +118,7 @@
                 <div class="py">Xiànzài jǐ diǎn le?</div>
                 <div class="id">Sekarang sudah pukul berapa?</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-01.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-01.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -115,7 +128,7 @@
                 <div class="py">Xiànzài xiàwǔ sì diǎn bàn. Wàibian zhèngzài xià yǔ ne!</div>
                 <div class="id">Sekarang pukul 04.30 sore. Di luar sedang turun hujan!</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-02.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-02.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -125,7 +138,7 @@
                 <div class="py">Jīntiān de tiānqì tài lěng le! Dàwèi ne, tā zài zhèlǐ ma?</div>
                 <div class="id">Cuaca hari ini dingin sekali! David mana, apakah dia di sini?</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-03.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-03.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -135,7 +148,7 @@
                 <div class="py">Tā méiyǒu lái. Tā zuótiān shēngbìng le, jīntiān qù yīyuàn kànbìng.</div>
                 <div class="id">Dia tidak datang. Dia kemarin jatuh sakit, hari ini ke rumah sakit berobat.</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-04.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-04.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -145,7 +158,7 @@
                 <div class="py">Jīntiān tài lěng le, wǒ liù diǎn qián huí jiā. Nǐ wǎnshang chī shénme?</div>
                 <div class="id">Hari ini dingin sekali, saya pulang sebelum jam 6. Malam ini kamu makan apa?</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-05.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-05.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -155,7 +168,7 @@
                 <div class="py">Wǒ xiǎng huí jiā hē rè niúnǎi, chī miànbāo hé jīdàn.</div>
                 <div class="id">Saya mau pulang minum susu hangat, makan roti dan telur.</div>
               </div>
-              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-06.mp3')">▶ Putar</button><div class="prog"><div class="prog-fill"></div></div>
+              <button class="btn" onclick="playLine(this,'audio/dialog-04-line-06.mp3')"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
     <div class="pagenav"><a href="dialog-03.html">← Dialog 3</a><a href="index.html">Daftar</a><a href="dialog-05.html">Dialog 5 →</a></div>
@@ -165,6 +178,7 @@
     var SPEED = 1;
     try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
     var player = new Audio();
+    var STOP_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
     var session = 0;
     var cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
     var queue = null;
@@ -194,9 +208,9 @@
         c.classList.remove('playing');
         var f = c.querySelector('.prog-fill'); if (f) f.style.width = '0';
       });
-      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.textContent = b.dataset.label; });
+      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.innerHTML = b.dataset.label; });
       var pa = document.querySelector('.play-all');
-      if (pa && pa.dataset.label) pa.textContent = pa.dataset.label;
+      if (pa && pa.dataset.label) pa.innerHTML = pa.dataset.label;
     }
     function stopAll() {
       session++;
@@ -212,7 +226,7 @@
       resetUI();
       cur = { btn: btn, card: cardOf(btn), src: src, playsLeft: times, totalPlays: times };
       if (cur.card) cur.card.classList.add('playing');
-      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.textContent; btn.textContent = '■ Stop'; }
+      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.innerHTML; btn.innerHTML = STOP_ICON + ' Stop'; }
       player.src = src;
       player.playbackRate = SPEED;
       setMedia(titleOf(cur.card), player);
@@ -256,7 +270,7 @@
         if (m) items.push({ btn: b, src: m[1] });
       });
       if (!items.length) return;
-      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.textContent;
+      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.innerHTML;
       queue = { items: items, idx: -1, allBtn: allBtn };
       nextInQueue();
     }
@@ -270,7 +284,7 @@
       var keep = queue;
       startPlay(item.btn, item.src, 2);
       queue = keep;
-      keep.allBtn.textContent = '■ Stop';
+      keep.allBtn.innerHTML = STOP_ICON + ' Stop';
     }
     function applySpeed() {
       document.querySelectorAll('.speed-btn').forEach(function (b) {
