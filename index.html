@@ -1,130 +1,192 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
-<title>Audio — HSK 1 Vocab Master — Meilinguo Audio</title>
-<link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+SC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
-<style>
-header{position:relative}
-.theme-btn{position:absolute;top:14px;right:14px;background:rgba(255,248,240,.18);border:1px solid rgba(255,248,240,.5);border-radius:99px;padding:5px 11px;font-size:15px;cursor:pointer;line-height:1.4}
-.search-box{margin:18px 0}
-#search{width:100%;padding:14px 16px;font-size:16px;font-family:inherit;border:2px solid var(--red);border-radius:14px;background:#fff;color:var(--black);outline:none}
-#search:focus{border-color:var(--maroon);box-shadow:0 0 0 3px #f3c6cc}
-.search-meta{font-size:.9rem;color:#6b4a3a;margin:10px 2px}
-.card{background:#fff;border:1px solid #ead9c8;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.hz{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700}
-.py{font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;color:var(--red)}
-.id{font-size:14px;color:#5b3a2a;margin-top:2px}
-.day-link{font-size:12px;font-weight:700;color:var(--red);text-decoration:none}
-.btn{background:var(--red);color:#fff;border:none;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;font-family:inherit}
-.card.playing{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.prog{flex-basis:100%;height:4px;border-radius:99px;background:#fcecef;margin-top:12px;display:none;overflow:hidden}
-.card.playing .prog{display:block}
-.prog-fill{height:100%;width:0;background:var(--red);border-radius:99px;transition:width .15s linear}
-.speed-bar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #ead9c8;border-radius:14px;padding:10px 14px;margin:12px 0}
-.speed-bar.show{display:flex}
-.speed-bar .lbl{font-size:13px;font-weight:800;color:#6b4a3a}
-.speed-btn{background:#fcecef;color:var(--red);border:1px solid #f3c6cc;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
-.speed-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
-html.dark{color-scheme:dark}
-html.dark body{background:#1c1310;color:#f3e7d8}
-html.dark header{background:#7d0f1c}
-html.dark .note{background:#2a1d17;border-color:#8a6d1a}
-html.dark .note b{color:#ff8585}
-html.dark .day-list a{background:#2a1d17;border-color:#8e2430;color:#f3e7d8}
-html.dark .day-list a:hover{background:#35241c}
-html.dark .day-list a span.small{color:#c4a995}
-html.dark footer{color:#c4a995}
-html.dark footer a,html.dark .py,html.dark .day-link{color:#ff8585}
-html.dark #search{background:#2a1d17;color:#f3e7d8;border-color:#8e2430}
-html.dark #search:focus{box-shadow:0 0 0 3px #5c3038}
-html.dark .search-meta{color:#c4a995}
-html.dark .card,html.dark .speed-bar{background:#2a1d17;border-color:#453129}
-html.dark .id{color:#c4a995}
-html.dark .card.playing{border-color:#e5484d;box-shadow:0 0 0 1px #e5484d}
-html.dark .prog{background:#3d2027}
-html.dark .prog-fill{background:#e5484d}
-html.dark .speed-bar .lbl{color:#c4a995}
-html.dark .speed-btn{background:#3d2027;color:#ff8585;border-color:#5c3038}
-html.dark .speed-btn.active{background:#b4101f;color:#fff;border-color:#b4101f}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
+  <title>Audio — HSK 1 Vocab Master — Meilinguo Audio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FDF8EE; background-image: linear-gradient(rgba(180,16,31,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(180,16,31,.045) 1px, transparent 1px); background-size: 28px 28px; color: #2B1B12; padding: 20px 16px 44px; line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid #B4101F; margin-bottom: 20px; }
+  .brand { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 21px; color: #B4101F; text-decoration: none; padding: 6px 0; }
+  .badge { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .6px; color: #8E0C18; background: #FCECEF; border: 1px solid #F3C6CC; padding: 6px 11px; border-radius: 99px; white-space: nowrap; }
+  .theme-btn { background: #fff; border: 1px solid #EFE0D2; border-radius: 99px; width: 40px; height: 40px; font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0; }
+  h1 { font-family: 'Quicksand', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .sub { font-size: 14.5px; color: #7A675C; margin-bottom: 20px; }
+  .player-box { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15px; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  audio { width: 100%; margin-top: 10px; }
+  .speed-bar, .test-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #EFE0D2; padding: 12px 14px; }
+  .speed-bar { border-radius: 16px; margin-bottom: 18px; }
+  .speed-bar:has(+ .test-bar) { border-radius: 16px 16px 0 0; margin-bottom: 0; border-bottom: none; padding-bottom: 6px; }
+  .test-bar { border-radius: 0 0 16px 16px; margin-bottom: 18px; padding-top: 6px; }
+  .speed-bar .lbl, .test-bar .lbl { font-family: 'Quicksand', sans-serif; font-size: 13px; font-weight: 800; color: #7A675C; min-width: 78px; }
+  .speed-btn, .test-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 8px 14px; min-height: 38px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .speed-btn.active, .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  .test-hint { font-size: 12.5px; color: #7A675C; display: none; }
+  body.hide-id .test-hint, body.hide-py .test-hint { display: inline; }
+  .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 16px; padding: 15px; min-height: 52px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15.5px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(180,16,31,.28); }
+  .play-all:active { transform: scale(.99); }
+  .card { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .card > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .card.playing { border-color: #B4101F; box-shadow: 0 0 0 1.5px #B4101F, 0 4px 14px rgba(180,16,31,.12); }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 25px; font-weight: 700; line-height: 1.35; }
+  .py { font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700; color: #B4101F; margin-top: 1px; }
+  .id { font-size: 14.5px; color: #7A675C; margin-top: 2px; }
+  .spk { font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #B4101F; margin-bottom: 4px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 11px 20px; min-height: 44px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(180,16,31,.25); }
+  .btn:active { transform: scale(.97); }
+  details { margin-top: 8px; font-size: 13.5px; color: #7A675C; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; padding: 6px 0; }
+  .prog { flex-basis: 100%; height: 5px; border-radius: 99px; background: #FCECEF; margin-top: 14px; display: none; overflow: hidden; }
+  .card.playing .prog { display: block; }
+  .prog-fill { height: 100%; width: 0; background: linear-gradient(90deg, #B4101F, #F4621F); border-radius: 99px; transition: width .15s linear; }
+  .card .id, .card .py { transition: filter .2s ease, opacity .2s ease; }
+  body.hide-id .card:not(.revealed) .id { filter: blur(7px); opacity: .5; }
+  body.hide-py .card:not(.revealed) .py { filter: blur(6px); opacity: .5; }
+  body.hide-id .card, body.hide-py .card { cursor: pointer; }
+  .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 26px 0 8px; }
+  .pagenav a { background: #fff; border: 1px solid #EFE0D2; color: #B4101F; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; text-decoration: none; padding: 11px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap; }
+  .foot { text-align: center; margin-top: 22px; font-size: 13.5px; color: #7A675C; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; padding: 10px 2px; display: inline-block; }
+  @media (max-width: 560px) {
+    .badge { order: 3; margin-left: 0; }
+    .top::after { content: ''; flex-basis: 100%; order: 2; height: 0; }
+    .theme-btn { margin-left: auto; }
+    h1 { font-size: 24px; }
+  }
+  @media (max-width: 400px) {
+    .speed-bar .lbl, .test-bar .lbl { flex-basis: 100%; min-width: 0; }
+    .pagenav a { padding: 10px 12px; font-size: 13px; }
+    .card { padding: 14px 16px; }
+  }
+  @media (min-width: 1024px) {
+    body { padding-top: 34px; }
+    .wrap { max-width: 760px; }
+    h1 { font-size: 30px; }
+    .hz { font-size: 28px; }
+  }
+  html.dark { color-scheme: dark; }
+  html.dark body { background-color: #1C1310; background-image: linear-gradient(rgba(255,133,133,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,133,133,.05) 1px, transparent 1px); color: #F3E7D8; }
+  html.dark .brand, html.dark .py, html.dark .spk, html.dark summary, html.dark .foot a { color: #FF8585; }
+  html.dark .badge { background: #3D2027; border-color: #5C3038; color: #FF8585; }
+  html.dark .theme-btn { background: #2A1D17; border-color: #453129; }
+  html.dark .sub, html.dark .id, html.dark details, html.dark .foot, html.dark .speed-bar .lbl, html.dark .test-bar .lbl, html.dark .test-hint { color: #C4A995; }
+  html.dark .card, html.dark .player-box, html.dark .speed-bar, html.dark .test-bar { background: #2A1D17; border-color: #453129; box-shadow: none; }
+  html.dark .card.playing { border-color: #E5484D; box-shadow: 0 0 0 1.5px #E5484D; }
+  html.dark .prog { background: #3D2027; }
+  html.dark .speed-btn, html.dark .test-btn { background: #3D2027; color: #FF8585; border-color: #5C3038; }
+  html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
+  html.dark .top { border-bottom-color: #E5484D; }
+  .search-box { margin: 0 0 18px; }
+  #search { width: 100%; padding: 15px 18px; font-size: 16px; font-family: inherit; border: 2px solid #B4101F; border-radius: 16px; background: #fff; color: #2B1B12; outline: none; box-shadow: 0 2px 10px rgba(180,16,31,.10); }
+  #search:focus { box-shadow: 0 0 0 4px #F3C6CC; }
+  .search-box .speed-bar { display: none; margin-top: 12px; }
+  .search-box .speed-bar.show { display: flex; }
+  .search-meta { font-size: 13.5px; color: #7A675C; margin: 12px 2px 10px; }
+  .day-link { font-size: 12.5px; font-weight: 800; color: #B4101F; text-decoration: none; display: inline-block; margin-top: 4px; padding: 4px 0; }
+  .note { background: #FFF6E0; border: 1px solid #F5D98B; border-radius: 16px; padding: 14px 18px; margin: 0 0 26px; font-size: 14.5px; }
+  .note b { color: #8E0C18; }
+  h2 { font-family: 'Quicksand', sans-serif; font-size: 20px; font-weight: 800; margin: 30px 0 4px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ''; width: 5px; height: 22px; background: #FFC61A; border-radius: 3px; flex-shrink: 0; }
+  .section-sub { font-size: 14px; color: #7A675C; margin-bottom: 14px; }
+  .day-grid { display: grid; gap: 10px; }
+  @media (min-width: 768px) { .day-grid { grid-template-columns: 1fr 1fr; } }
+  .day-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #2B1B12; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .day-card:active { transform: scale(.99); }
+  .day-num { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15px; color: #fff; background: #B4101F; border-radius: 12px; min-width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .day-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .day-title { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15.5px; line-height: 1.3; }
+  .day-sub { font-size: 13px; color: #7A675C; margin-top: 2px; }
+  .chev { font-size: 22px; color: #D8C3B2; font-weight: 700; flex-shrink: 0; }
+  html.dark #search { background: #2A1D17; color: #F3E7D8; border-color: #8E2430; box-shadow: none; }
+  html.dark #search:focus { box-shadow: 0 0 0 4px #5C3038; }
+  html.dark .search-meta, html.dark .section-sub, html.dark .day-sub { color: #C4A995; }
+  html.dark .day-link { color: #FF8585; }
+  html.dark .note { background: #33270F; border-color: #6B5518; }
+  html.dark .note b { color: #FFC61A; }
+  html.dark .day-card { background: #2A1D17; border-color: #453129; color: #F3E7D8; box-shadow: none; }
+  html.dark .chev { color: #5C463A; }
 </style>
 </head>
 <body>
-<header><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
-<h1>🎧 Audio HSK 1 Vocab Master</h1>
-<p>30 Hari, 300 Kata &mdash; dengarkan dan tirukan setiap kata. Tiap kata dibaca <b>2x</b> oleh Xiaoxiao.</p>
-</header>
-<main>
-<div class="search-box">
-<input id="search" type="search" placeholder="🔍 Cari kata: Hanzi, pinyin, atau arti…" autocomplete="off">
-<div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
-<div id="search-results"></div>
-</div>
-
-<div class="note"><b>Cara pakai:</b> buka hari yang sedang kamu pelajari di buku, pencet tombol play di tiap kata, dengarkan, lalu tirukan. Audio di sini sama dengan audio di buku (QR &amp; link di PDF mengarah ke halaman ini).</div>
-<ul class="day-list">
-<li><a href="hari-01.html"><span>Hari 1 — Sapaan & Kalimat Pertama</span><span class="small">10 kata &bull; 你好 (nǐ hǎo), 我 (wǒ), 你 (nǐ) &hellip;</span></a></li>
-<li><a href="hari-02.html"><span>Hari 2 — Sopan Santun Inti</span><span class="small">10 kata &bull; 是 (shì), 不 (bù), 对 (duì) &hellip;</span></a></li>
-<li><a href="hari-03.html"><span>Hari 3 — Perkenalan Diri</span><span class="small">10 kata &bull; 叫 (jiào), 什么 (shénme), 名字 (míngzi) &hellip;</span></a></li>
-<li><a href="hari-04.html"><span>Hari 4 — Kelompok & Sapaan Formal</span><span class="small">10 kata &bull; 们 (men), 你们 (nǐmen), 他们 (tāmen) &hellip;</span></a></li>
-<li><a href="hari-05.html"><span>Hari 5 — Izin, Pendapat & Kontak</span><span class="small">10 kata &bull; 可以 (kěyǐ), 不要 (búyào), 一下 (yíxià) &hellip;</span></a></li>
-<li><a href="hari-06.html"><span>Hari 6 — Rutinitas & Sekolah</span><span class="small">10 kata &bull; 见 (jiàn), 事 (shì), 忙 (máng) &hellip;</span></a></li>
-<li><a href="hari-07.html"><span>Hari 7 — Perkenalan Orang Lain</span><span class="small">10 kata &bull; 她 (tā), 哥哥 (gēge), 谁 (shéi/shuí) &hellip;</span></a></li>
-<li><a href="hari-08.html"><span>Hari 8 — Perkenalan Orang Lain</span><span class="small">10 kata &bull; 国 (guó), 孩子 (háizi), 男朋友 (nánpéngyou) &hellip;</span></a></li>
-<li><a href="hari-09.html"><span>Hari 9 — Keluarga & Angka</span><span class="small">10 kata &bull; 家 (jiā), 一 (yī), 有 (yǒu) &hellip;</span></a></li>
-<li><a href="hari-10.html"><span>Hari 10 — Keluarga & Angka</span><span class="small">10 kata &bull; 岁 (suì), 六 (liù), 了 (le) &hellip;</span></a></li>
-<li><a href="hari-11.html"><span>Hari 11 — Kemampuan & Hobi</span><span class="small">10 kata &bull; 会 (huì), 唱 (chàng), 说 (shuō) &hellip;</span></a></li>
-<li><a href="hari-12.html"><span>Hari 12 — Kemampuan & Hobi</span><span class="small">10 kata &bull; 做 (zuò), 好玩儿 (hǎowánr), 写 (xiě) &hellip;</span></a></li>
-<li><a href="hari-13.html"><span>Hari 13 — Tanggal & Rencana</span><span class="small">10 kata &bull; 请 (qǐng), 星期日 (xīngqīrì), 问 (wèn) &hellip;</span></a></li>
-<li><a href="hari-14.html"><span>Hari 14 — Tanggal & Rencana</span><span class="small">10 kata &bull; 昨天 (zuótiān), 明年 (míngnián), 明天 (míngtiān) &hellip;</span></a></li>
-<li><a href="hari-15.html"><span>Hari 15 — Keinginan & Belanja</span><span class="small">10 kata &bull; 想 (xiǎng), 卖 (mài), 喝 (hē) &hellip;</span></a></li>
-<li><a href="hari-16.html"><span>Hari 16 — Keinginan & Belanja</span><span class="small">10 kata &bull; 买 (mǎi), 个 (gè), 杯子 (bēizi) &hellip;</span></a></li>
-<li><a href="hari-17.html"><span>Hari 17 — Lokasi & Pekerjaan</span><span class="small">10 kata &bull; 小 (xiǎo), 公司 (gōngsī), 猫 (māo) &hellip;</span></a></li>
-<li><a href="hari-18.html"><span>Hari 18 — Lokasi & Pekerjaan</span><span class="small">10 kata &bull; 下 (xià), 哪儿 (nǎr), 外边 (wàibian) &hellip;</span></a></li>
-<li><a href="hari-19.html"><span>Hari 19 — Keberadaan & Posisi</span><span class="small">10 kata &bull; 桌子 (zhuōzi), 这里 (zhèlǐ), 上 (shàng) &hellip;</span></a></li>
-<li><a href="hari-20.html"><span>Hari 20 — Keberadaan & Posisi</span><span class="small">10 kata &bull; 里 (lǐ), 那个 (nàge), 这儿 (zhèr) &hellip;</span></a></li>
-<li><a href="hari-21.html"><span>Hari 21 — Waktu & Jam</span><span class="small">10 kata &bull; 现在 (xiànzài), 零 (líng), 点 (diǎn) &hellip;</span></a></li>
-<li><a href="hari-22.html"><span>Hari 22 — Waktu & Jam</span><span class="small">10 kata &bull; 回 (huí), 时间 (shíjiān), 我们 (wǒmen) &hellip;</span></a></li>
-<li><a href="hari-23.html"><span>Hari 23 — Cuaca & Kesehatan</span><span class="small">10 kata &bull; 天气 (tiānqì), 病 (bìng), 怎么样 (zěnmeyàng) &hellip;</span></a></li>
-<li><a href="hari-24.html"><span>Hari 24 — Cuaca & Kesehatan</span><span class="small">10 kata &bull; 雨 (yǔ), 白天 (báitiān), 来 (lái) &hellip;</span></a></li>
-<li><a href="hari-25.html"><span>Hari 25 — Kegiatan & Telepon</span><span class="small">10 kata &bull; 喂 (wèi), 正在 (zhèngzài), 也 (yě) &hellip;</span></a></li>
-<li><a href="hari-26.html"><span>Hari 26 — Kegiatan & Telepon</span><span class="small">10 kata &bull; 电视 (diànshì), 找 (zhǎo), 喜欢 (xǐhuan) &hellip;</span></a></li>
-<li><a href="hari-27.html"><span>Hari 27 — Belanja & Pakaian</span><span class="small">10 kata &bull; 东西 (dōngxi), 面条儿 (miàntiáor), 一点儿 (yìdiǎnr) &hellip;</span></a></li>
-<li><a href="hari-28.html"><span>Hari 28 — Belanja & Pakaian</span><span class="small">10 kata &bull; 分钟 (fēnzhōng), 件 (jiàn), 后 (hòu) &hellip;</span></a></li>
-<li><a href="hari-29.html"><span>Hari 29 — Perjalanan & Tempat</span><span class="small">10 kata &bull; 超市 (chāoshì), 认识 (rènshi), 书店 (shūdiàn) &hellip;</span></a></li>
-<li><a href="hari-30.html"><span>Hari 30 — Perjalanan & Tempat</span><span class="small">10 kata &bull; 学习 (xuéxí), 出租车 (chūzūchē), 到 (dào) &hellip;</span></a></li>
-</ul>
-<div class="note"><b>Dialog:</b> dengarkan dialog utuh dulu, lalu ulang per baris sambil menirukan.</div>
-<ul class="day-list">
-<li><a href="dialog-01.html"><span>Pagi di Kelas Mandarin Baru</span><span class="small">dialog utuh + per baris</span></a></li>
-<li><a href="dialog-02.html"><span>Ngobrol Tentang Keluarga & Hobi</span><span class="small">dialog utuh + per baris</span></a></li>
-<li><a href="dialog-03.html"><span>Belanja Buah & Tanya Rencana Akhir Pekan</span><span class="small">dialog utuh + per baris</span></a></li>
-<li><a href="dialog-04.html"><span>Cek Jam, Cuaca & Kondisi Teman</span><span class="small">dialog utuh + per baris</span></a></li>
-<li><a href="dialog-05.html"><span>Telepon Ajakan Makan & Rencana Pergi</span><span class="small">dialog utuh + per baris</span></a></li>
-</ul>
-<div class="note"><b>Listening Checkpoint:</b> kerjakan 8 soal di buku sambil memutar audionya, transkrip bisa dibuka setelah menjawab.</div>
-<ul class="day-list">
-<li><a href="listening-01.html"><span>Latihan Mendengar Checkpoint 01</span><span class="small">8 soal listening + transkrip</span></a></li>
-<li><a href="listening-02.html"><span>Latihan Mendengar Checkpoint 02</span><span class="small">8 soal listening + transkrip</span></a></li>
-<li><a href="listening-03.html"><span>Latihan Mendengar Checkpoint 03</span><span class="small">8 soal listening + transkrip</span></a></li>
-<li><a href="listening-04.html"><span>Latihan Mendengar Checkpoint 04</span><span class="small">8 soal listening + transkrip</span></a></li>
-<li><a href="listening-05.html"><span>Latihan Mendengar Checkpoint 05</span><span class="small">8 soal listening + transkrip</span></a></li>
-</ul>
-<div class="note"><b>Tes Akhir:</b> 10 soal listening penutup HSK 1.</div>
-<ul class="day-list">
-<li><a href="final-test.html"><span>Audio Tes Akhir HSK 1 Master</span><span class="small">10 soal listening + transkrip</span></a></li>
-</ul>
-</main>
-<footer>
-Instagram <a href="https://instagram.com/meilinguo.id">@meilinguo.id</a> &bull; <a href="https://meilinguo.site">meilinguo.site</a><br>
-Audio dibaca suara Xiaoxiao &bull; HSK 1 Vocab Master &mdash; 30 Hari, 300 Kata &bull; Meilinguo
-</footer>
-  <script>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 VOCAB MASTER</span>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
+    </div>
+    <h1>🎧 Audio HSK 1 Vocab Master</h1>
+    <p class="sub">30 Hari, 300 Kata — dengarkan dan tirukan setiap kata. Tiap kata dibaca <b>2×</b> oleh Xiaoxiao.</p>
+    <div class="search-box">
+      <input id="search" type="search" placeholder="🔍 Cari kata: Hanzi, pinyin, atau arti…" autocomplete="off">
+      <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+      <div id="search-results"></div>
+    </div>
+    <div class="note"><b>Cara pakai:</b> buka hari yang sedang kamu pelajari di buku, pencet tombol play di tiap kata, dengarkan, lalu tirukan. Audio di sini sama dengan audio di buku (QR &amp; link di PDF mengarah ke halaman ini).</div>
+    <h2>30 Hari · 300 Kata</h2>
+    <p class="section-sub">Sepuluh kata per hari, urut persis seperti di buku.</p>
+    <div class="day-grid">
+      <a class="day-card" href="hari-01.html"><span class="day-num">1</span><span class="day-txt"><span class="day-title">Sapaan & Kalimat Pertama</span><span class="day-sub">10 kata &bull; 你好 (nǐ hǎo), 我 (wǒ), 你 (nǐ) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-02.html"><span class="day-num">2</span><span class="day-txt"><span class="day-title">Sopan Santun Inti</span><span class="day-sub">10 kata &bull; 是 (shì), 不 (bù), 对 (duì) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-03.html"><span class="day-num">3</span><span class="day-txt"><span class="day-title">Perkenalan Diri</span><span class="day-sub">10 kata &bull; 叫 (jiào), 什么 (shénme), 名字 (míngzi) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-04.html"><span class="day-num">4</span><span class="day-txt"><span class="day-title">Kelompok & Sapaan Formal</span><span class="day-sub">10 kata &bull; 们 (men), 你们 (nǐmen), 他们 (tāmen) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-05.html"><span class="day-num">5</span><span class="day-txt"><span class="day-title">Izin, Pendapat & Kontak</span><span class="day-sub">10 kata &bull; 可以 (kěyǐ), 不要 (búyào), 一下 (yíxià) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-06.html"><span class="day-num">6</span><span class="day-txt"><span class="day-title">Rutinitas & Sekolah</span><span class="day-sub">10 kata &bull; 见 (jiàn), 事 (shì), 忙 (máng) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-07.html"><span class="day-num">7</span><span class="day-txt"><span class="day-title">Perkenalan Orang Lain</span><span class="day-sub">10 kata &bull; 她 (tā), 哥哥 (gēge), 谁 (shéi/shuí) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-08.html"><span class="day-num">8</span><span class="day-txt"><span class="day-title">Perkenalan Orang Lain</span><span class="day-sub">10 kata &bull; 国 (guó), 孩子 (háizi), 男朋友 (nánpéngyou) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-09.html"><span class="day-num">9</span><span class="day-txt"><span class="day-title">Keluarga & Angka</span><span class="day-sub">10 kata &bull; 家 (jiā), 一 (yī), 有 (yǒu) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-10.html"><span class="day-num">10</span><span class="day-txt"><span class="day-title">Keluarga & Angka</span><span class="day-sub">10 kata &bull; 岁 (suì), 六 (liù), 了 (le) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-11.html"><span class="day-num">11</span><span class="day-txt"><span class="day-title">Kemampuan & Hobi</span><span class="day-sub">10 kata &bull; 会 (huì), 唱 (chàng), 说 (shuō) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-12.html"><span class="day-num">12</span><span class="day-txt"><span class="day-title">Kemampuan & Hobi</span><span class="day-sub">10 kata &bull; 做 (zuò), 好玩儿 (hǎowánr), 写 (xiě) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-13.html"><span class="day-num">13</span><span class="day-txt"><span class="day-title">Tanggal & Rencana</span><span class="day-sub">10 kata &bull; 请 (qǐng), 星期日 (xīngqīrì), 问 (wèn) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-14.html"><span class="day-num">14</span><span class="day-txt"><span class="day-title">Tanggal & Rencana</span><span class="day-sub">10 kata &bull; 昨天 (zuótiān), 明年 (míngnián), 明天 (míngtiān) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-15.html"><span class="day-num">15</span><span class="day-txt"><span class="day-title">Keinginan & Belanja</span><span class="day-sub">10 kata &bull; 想 (xiǎng), 卖 (mài), 喝 (hē) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-16.html"><span class="day-num">16</span><span class="day-txt"><span class="day-title">Keinginan & Belanja</span><span class="day-sub">10 kata &bull; 买 (mǎi), 个 (gè), 杯子 (bēizi) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-17.html"><span class="day-num">17</span><span class="day-txt"><span class="day-title">Lokasi & Pekerjaan</span><span class="day-sub">10 kata &bull; 小 (xiǎo), 公司 (gōngsī), 猫 (māo) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-18.html"><span class="day-num">18</span><span class="day-txt"><span class="day-title">Lokasi & Pekerjaan</span><span class="day-sub">10 kata &bull; 下 (xià), 哪儿 (nǎr), 外边 (wàibian) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-19.html"><span class="day-num">19</span><span class="day-txt"><span class="day-title">Keberadaan & Posisi</span><span class="day-sub">10 kata &bull; 桌子 (zhuōzi), 这里 (zhèlǐ), 上 (shàng) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-20.html"><span class="day-num">20</span><span class="day-txt"><span class="day-title">Keberadaan & Posisi</span><span class="day-sub">10 kata &bull; 里 (lǐ), 那个 (nàge), 这儿 (zhèr) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-21.html"><span class="day-num">21</span><span class="day-txt"><span class="day-title">Waktu & Jam</span><span class="day-sub">10 kata &bull; 现在 (xiànzài), 零 (líng), 点 (diǎn) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-22.html"><span class="day-num">22</span><span class="day-txt"><span class="day-title">Waktu & Jam</span><span class="day-sub">10 kata &bull; 回 (huí), 时间 (shíjiān), 我们 (wǒmen) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-23.html"><span class="day-num">23</span><span class="day-txt"><span class="day-title">Cuaca & Kesehatan</span><span class="day-sub">10 kata &bull; 天气 (tiānqì), 病 (bìng), 怎么样 (zěnmeyàng) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-24.html"><span class="day-num">24</span><span class="day-txt"><span class="day-title">Cuaca & Kesehatan</span><span class="day-sub">10 kata &bull; 雨 (yǔ), 白天 (báitiān), 来 (lái) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-25.html"><span class="day-num">25</span><span class="day-txt"><span class="day-title">Kegiatan & Telepon</span><span class="day-sub">10 kata &bull; 喂 (wèi), 正在 (zhèngzài), 也 (yě) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-26.html"><span class="day-num">26</span><span class="day-txt"><span class="day-title">Kegiatan & Telepon</span><span class="day-sub">10 kata &bull; 电视 (diànshì), 找 (zhǎo), 喜欢 (xǐhuan) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-27.html"><span class="day-num">27</span><span class="day-txt"><span class="day-title">Belanja & Pakaian</span><span class="day-sub">10 kata &bull; 东西 (dōngxi), 面条儿 (miàntiáor), 一点儿 (yìdiǎnr) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-28.html"><span class="day-num">28</span><span class="day-txt"><span class="day-title">Belanja & Pakaian</span><span class="day-sub">10 kata &bull; 分钟 (fēnzhōng), 件 (jiàn), 后 (hòu) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-29.html"><span class="day-num">29</span><span class="day-txt"><span class="day-title">Perjalanan & Tempat</span><span class="day-sub">10 kata &bull; 超市 (chāoshì), 认识 (rènshi), 书店 (shūdiàn) &hellip;</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="hari-30.html"><span class="day-num">30</span><span class="day-txt"><span class="day-title">Perjalanan & Tempat</span><span class="day-sub">10 kata &bull; 学习 (xuéxí), 出租车 (chūzūchē), 到 (dào) &hellip;</span></span><span class="chev">›</span></a>
+    </div>
+    <h2>Dialog</h2>
+    <p class="section-sub">Dengarkan dialog utuh dulu, lalu ulang per baris sambil menirukan.</p>
+    <div class="day-grid">
+      <a class="day-card" href="dialog-01.html"><span class="day-num">D1</span><span class="day-txt"><span class="day-title">Pagi di Kelas Mandarin Baru</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="dialog-02.html"><span class="day-num">D2</span><span class="day-txt"><span class="day-title">Ngobrol Tentang Keluarga & Hobi</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="dialog-03.html"><span class="day-num">D3</span><span class="day-txt"><span class="day-title">Belanja Buah & Tanya Rencana Akhir Pekan</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="dialog-04.html"><span class="day-num">D4</span><span class="day-txt"><span class="day-title">Cek Jam, Cuaca & Kondisi Teman</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="dialog-05.html"><span class="day-num">D5</span><span class="day-txt"><span class="day-title">Telepon Ajakan Makan & Rencana Pergi</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
+    </div>
+    <h2>Listening Checkpoint</h2>
+    <p class="section-sub">Kerjakan 8 soal di buku sambil memutar audionya, transkrip bisa dibuka setelah menjawab.</p>
+    <div class="day-grid">
+      <a class="day-card" href="listening-01.html"><span class="day-num">L1</span><span class="day-txt"><span class="day-title">Checkpoint 01</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="listening-02.html"><span class="day-num">L2</span><span class="day-txt"><span class="day-title">Checkpoint 02</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="listening-03.html"><span class="day-num">L3</span><span class="day-txt"><span class="day-title">Checkpoint 03</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="listening-04.html"><span class="day-num">L4</span><span class="day-txt"><span class="day-title">Checkpoint 04</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
+      <a class="day-card" href="listening-05.html"><span class="day-num">L5</span><span class="day-txt"><span class="day-title">Checkpoint 05</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
+    </div>
+    <h2>Tes Akhir</h2>
+    <p class="section-sub">10 soal listening penutup HSK 1.</p>
+    <div class="day-grid">
+      <a class="day-card" href="final-test.html"><span class="day-num">★</span><span class="day-txt"><span class="day-title">Audio Tes Akhir HSK 1 Master</span><span class="day-sub">10 soal listening + transkrip</span></span><span class="chev">›</span></a>
+    </div>
+    <div class="foot">Instagram <a href="https://instagram.com/meilinguo.id">@meilinguo.id</a> · <a href="https://meilinguo.site">meilinguo.site</a><br>Audio dibaca suara Xiaoxiao · HSK 1 Vocab Master — 30 Hari, 300 Kata · Meilinguo</div>
+  </div>
+<script>
     var SPEED = 1;
     try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
     var player = new Audio();
@@ -260,8 +322,7 @@ Audio dibaca suara Xiaoxiao &bull; HSK 1 Vocab Master &mdash; 30 Hari, 300 Kata 
       });
     });
     applySpeed();
-  </script>
-  <script>
+  </script><script>
     var WORDS = [{"h": "你好", "p": "nǐ hǎo", "a": "halo", "f": "audio/147-nihao.mp3", "d": 1}, {"h": "我", "p": "wǒ", "a": "saya", "f": "audio/221-wo.mp3", "d": 1}, {"h": "你", "p": "nǐ", "a": "kamu", "f": "audio/146-ni.mp3", "d": 1}, {"h": "好", "p": "hǎo", "a": "baik", "f": "audio/071-hao.mp3", "d": 1}, {"h": "很", "p": "hěn", "a": "sangat", "f": "audio/079-hen.mp3", "d": 1}, {"h": "吗", "p": "ma", "a": "apakah (tanya)", "f": "audio/115-ma.mp3", "d": 1}, {"h": "呢", "p": "ne", "a": "dan kamu? (tanya)", "f": "audio/144-ne.mp3", "d": 1}, {"h": "早", "p": "zǎo", "a": "pagi", "f": "audio/273-zao.mp3", "d": 1}, {"h": "您", "p": "nín", "a": "Anda (sopan)", "f": "audio/150-nin.mp3", "d": 1}, {"h": "大家", "p": "dàjiā", "a": "semua orang", "f": "audio/026-dajia.mp3", "d": 1}, {"h": "是", "p": "shì", "a": "adalah", "f": "audio/188-shi.mp3", "d": 2}, {"h": "不", "p": "bù", "a": "tidak", "f": "audio/013-bu.mp3", "d": 2}, {"h": "对", "p": "duì", "a": "benar; ya", "f": "audio/044-dui.mp3", "d": 2}, {"h": "谢谢", "p": "xièxie", "a": "terima kasih", "f": "audio/241-xiexie.mp3", "d": 2}, {"h": "不客气", "p": "bú kèqi", "a": "sama-sama", "f": "audio/014-bukeqi.mp3", "d": 2}, {"h": "对不起", "p": "duìbuqǐ", "a": "maaf", "f": "audio/045-duibuqi.mp3", "d": 2}, {"h": "没关系", "p": "méi guānxi", "a": "tidak apa-apa", "f": "audio/120-meiguanxi.mp3", "d": 2}, {"h": "没事", "p": "méishì", "a": "tidak masalah", "f": "audio/121-meishi.mp3", "d": 2}, {"h": "再", "p": "zài", "a": "lagi", "f": "audio/270-zai.mp3", "d": 2}, {"h": "再见", "p": "zàijiàn", "a": "sampai jumpa", "f": "audio/271-zaijian.mp3", "d": 2}, {"h": "叫", "p": "jiào", "a": "bernama; panggil", "f": "audio/091-jiao.mp3", "d": 3}, {"h": "什么", "p": "shénme", "a": "apa", "f": "audio/182-shenme.mp3", "d": 3}, {"h": "名字", "p": "míngzi", "a": "nama", "f": "audio/128-mingzi.mp3", "d": 3}, {"h": "的", "p": "de", "a": "milik; punya", "f": "audio/030-de.mp3", "d": 3}, {"h": "请问", "p": "qǐngwèn", "a": "permisi tanya", "f": "audio/166-qingwen.mp3", "d": 3}, {"h": "老师", "p": "lǎoshī", "a": "guru", "f": "audio/107-laoshi.mp3", "d": 3}, {"h": "学生", "p": "xuéshēng", "a": "murid; pelajar", "f": "audio/248-xuesheng.mp3", "d": 3}, {"h": "新", "p": "xīn", "a": "baru", "f": "audio/242-xin.mp3", "d": 3}, {"h": "人", "p": "rén", "a": "orang", "f": "audio/170-ren.mp3", "d": 3}, {"h": "中国", "p": "Zhōngguó", "a": "Tiongkok", "f": "audio/289-zhongguo.mp3", "d": 3}, {"h": "们", "p": "men", "a": "akhiran jamak", "f": "audio/124-men.mp3", "d": 4}, {"h": "你们", "p": "nǐmen", "a": "kalian", "f": "audio/148-nimen.mp3", "d": 4}, {"h": "他们", "p": "tāmen", "a": "mereka (laki-laki/umum)", "f": "audio/201-tamen.mp3", "d": 4}, {"h": "她们", "p": "tāmen", "a": "mereka (pr)", "f": "audio/205-tamen.mp3", "d": 4}, {"h": "它", "p": "tā", "a": "ia (benda/hewan)", "f": "audio/202-ta.mp3", "d": 4}, {"h": "它们", "p": "tāmen", "a": "mereka (benda)", "f": "audio/203-tamen.mp3", "d": 4}, {"h": "男", "p": "nán", "a": "laki-laki", "f": "audio/142-nan.mp3", "d": 4}, {"h": "女", "p": "nǚ", "a": "perempuan", "f": "audio/152-nu.mp3", "d": 4}, {"h": "女士", "p": "nǚshì", "a": "Nyonya; Ibu", "f": "audio/155-nushi.mp3", "d": 4}, {"h": "真", "p": "zhēn", "a": "sungguh", "f": "audio/285-zhen.mp3", "d": 4}, {"h": "可以", "p": "kěyǐ", "a": "boleh", "f": "audio/102-keyi.mp3", "d": 5}, {"h": "不要", "p": "búyào", "a": "jangan", "f": "audio/015-buyao.mp3", "d": 5}, {"h": "一下", "p": "yíxià", "a": "sebentar", "f": "audio/257-yixia.mp3", "d": 5}, {"h": "非常", "p": "fēicháng", "a": "sangat", "f": "audio/054-feichang.mp3", "d": 5}, {"h": "还", "p": "hái", "a": "masih; lumayan", "f": "audio/067-hai.mp3", "d": 5}, {"h": "问题", "p": "wèntí", "a": "pertanyaan", "f": "audio/220-wenti.mp3", "d": 5}, {"h": "知道", "p": "zhīdào", "a": "tahu", "f": "audio/288-zhidao.mp3", "d": 5}, {"h": "觉得", "p": "juéde", "a": "merasa", "f": "audio/096-juede.mp3", "d": 5}, {"h": "电话", "p": "diànhuà", "a": "telepon", "f": "audio/034-dianhua.mp3", "d": 5}, {"h": "手机", "p": "shǒujī", "a": "ponsel", "f": "audio/189-shouji.mp3", "d": 5}, {"h": "见", "p": "jiàn", "a": "bertemu; lihat", "f": "audio/088-jian.mp3", "d": 6}, {"h": "事", "p": "shì", "a": "hal; urusan", "f": "audio/187-shi.mp3", "d": 6}, {"h": "忙", "p": "máng", "a": "sibuk", "f": "audio/118-mang.mp3", "d": 6}, {"h": "休息", "p": "xiūxi", "a": "istirahat", "f": "audio/246-xiuxi.mp3", "d": 6}, {"h": "起床", "p": "qǐchuáng", "a": "bangun tidur", "f": "audio/161-qichuang.mp3", "d": 6}, {"h": "早饭", "p": "zǎofàn", "a": "sarapan", "f": "audio/274-zaofan.mp3", "d": 6}, {"h": "睡", "p": "shuì", "a": "tidur", "f": "audio/194-shui.mp3", "d": 6}, {"h": "大学生", "p": "dàxuéshēng", "a": "mahasiswa", "f": "audio/028-daxuesheng.mp3", "d": 6}, {"h": "中学", "p": "zhōngxué", "a": "SMP / SMA", "f": "audio/292-zhongxue.mp3", "d": 6}, {"h": "中学生", "p": "zhōngxuéshēng", "a": "murid SMP/SMA", "f": "audio/293-zhongxuesheng.mp3", "d": 6}, {"h": "她", "p": "tā", "a": "dia (perempuan)", "f": "audio/204-ta.mp3", "d": 7}, {"h": "哥哥", "p": "gēge", "a": "kakak laki-laki", "f": "audio/058-gege.mp3", "d": 7}, {"h": "谁", "p": "shéi/shuí", "a": "siapa", "f": "audio/181-shei.mp3", "d": 7}, {"h": "姐姐", "p": "jiějie", "a": "kakak perempuan", "f": "audio/092-jiejie.mp3", "d": 7}, {"h": "女朋友", "p": "nǚpéngyou", "a": "pacar perempuan", "f": "audio/154-nupengyou.mp3", "d": 7}, {"h": "弟弟", "p": "dìdi", "a": "adik laki-laki", "f": "audio/031-didi.mp3", "d": 7}, {"h": "汉语", "p": "Hànyǔ", "a": "bahasa Mandarin", "f": "audio/069-hanyu.mp3", "d": 7}, {"h": "妹妹", "p": "mèimei", "a": "adik perempuan", "f": "audio/123-meimei.mp3", "d": 7}, {"h": "哪", "p": "nǎ", "a": "mana", "f": "audio/131-na.mp3", "d": 7}, {"h": "家人", "p": "jiārén", "a": "anggota keluarga", "f": "audio/087-jiaren.mp3", "d": 7}, {"h": "国", "p": "guó", "a": "negara", "f": "audio/066-guo.mp3", "d": 8}, {"h": "孩子", "p": "háizi", "a": "anak", "f": "audio/068-haizi.mp3", "d": 8}, {"h": "男朋友", "p": "nánpéngyou", "a": "pacar laki-laki", "f": "audio/143-nanpengyou.mp3", "d": 8}, {"h": "小朋友", "p": "xiǎopéngyǒu", "a": "anak kecil", "f": "audio/235-xiaopengyou.mp3", "d": 8}, {"h": "他", "p": "tā", "a": "dia (laki-laki)", "f": "audio/200-ta.mp3", "d": 8}, {"h": "小学", "p": "xiǎoxué", "a": "sekolah dasar", "f": "audio/237-xiaoxue.mp3", "d": 8}, {"h": "同学", "p": "tóngxué", "a": "teman sekelas", "f": "audio/211-tongxue.mp3", "d": 8}, {"h": "小学生", "p": "xiǎoxuéshēng", "a": "murid SD", "f": "audio/238-xiaoxuesheng.mp3", "d": 8}, {"h": "朋友", "p": "péngyou", "a": "teman", "f": "audio/156-pengyou.mp3", "d": 8}, {"h": "哪些", "p": "nǎxiē", "a": "yang mana (jamak)", "f": "audio/135-naxie.mp3", "d": 8}, {"h": "家", "p": "jiā", "a": "keluarga; rumah", "f": "audio/086-jia.mp3", "d": 9}, {"h": "一", "p": "yī", "a": "satu", "f": "audio/254-yi.mp3", "d": 9}, {"h": "有", "p": "yǒu", "a": "ada; punya", "f": "audio/263-you.mp3", "d": 9}, {"h": "二", "p": "èr", "a": "dua (hitungan)", "f": "audio/049-er.mp3", "d": 9}, {"h": "口", "p": "kǒu", "a": "penggolong keluarga", "f": "audio/104-kou.mp3", "d": 9}, {"h": "三", "p": "sān", "a": "tiga", "f": "audio/173-san.mp3", "d": 9}, {"h": "女儿", "p": "nǚ’ér", "a": "anak perempuan", "f": "audio/153-nuer.mp3", "d": 9}, {"h": "四", "p": "sì", "a": "empat", "f": "audio/198-si.mp3", "d": 9}, {"h": "几", "p": "jǐ", "a": "berapa (≤10)", "f": "audio/085-ji.mp3", "d": 9}, {"h": "五", "p": "wǔ", "a": "lima", "f": "audio/223-wu.mp3", "d": 9}, {"h": "岁", "p": "suì", "a": "tahun (usia)", "f": "audio/199-sui.mp3", "d": 10}, {"h": "六", "p": "liù", "a": "enam", "f": "audio/113-liu.mp3", "d": 10}, {"h": "了", "p": "le", "a": "partikel selesai/ubah", "f": "audio/108-le.mp3", "d": 10}, {"h": "七", "p": "qī", "a": "tujuh", "f": "audio/160-qi.mp3", "d": 10}, {"h": "今年", "p": "jīnnián", "a": "tahun ini", "f": "audio/093-jinnian.mp3", "d": 10}, {"h": "八", "p": "bā", "a": "delapan", "f": "audio/002-ba.mp3", "d": 10}, {"h": "多", "p": "duō", "a": "banyak; seberapa", "f": "audio/046-duo.mp3", "d": 10}, {"h": "九", "p": "jiǔ", "a": "sembilan", "f": "audio/095-jiu.mp3", "d": 10}, {"h": "大", "p": "dà", "a": "besar; tua", "f": "audio/025-da.mp3", "d": 10}, {"h": "十", "p": "shí", "a": "sepuluh", "f": "audio/184-shi.mp3", "d": 10}, {"h": "会", "p": "huì", "a": "bisa (keterampilan)", "f": "audio/082-hui.mp3", "d": 11}, {"h": "唱", "p": "chàng", "a": "bernyanyi", "f": "audio/018-chang.mp3", "d": 11}, {"h": "说", "p": "shuō", "a": "berbicara", "f": "audio/196-shuo.mp3", "d": 11}, {"h": "歌", "p": "gē", "a": "lagu", "f": "audio/059-ge.mp3", "d": 11}, {"h": "妈妈", "p": "māma", "a": "ibu", "f": "audio/114-mama.mp3", "d": 11}, {"h": "菜", "p": "cài", "a": "masakan; sayur", "f": "audio/016-cai.mp3", "d": 11}, {"h": "好听", "p": "hǎotīng", "a": "merdu; enak didengar", "f": "audio/074-haoting.mp3", "d": 11}, {"h": "玩", "p": "wán", "a": "bermain", "f": "audio/214-wan.mp3", "d": 11}, {"h": "好看", "p": "hǎokàn", "a": "bagus; indah", "f": "audio/073-haokan.mp3", "d": 11}, {"h": "好吃", "p": "hǎochī", "a": "enak; lezat", "f": "audio/072-haochi.mp3", "d": 11}, {"h": "做", "p": "zuò", "a": "membuat; melakukan", "f": "audio/299-zuo.mp3", "d": 12}, {"h": "好玩儿", "p": "hǎowánr", "a": "menyenangkan; seru", "f": "audio/075-haowanr.mp3", "d": 12}, {"h": "写", "p": "xiě", "a": "menulis", "f": "audio/240-xie.mp3", "d": 12}, {"h": "说话", "p": "shuōhuà", "a": "berbicara", "f": "audio/197-shuohua.mp3", "d": 12}, {"h": "汉字", "p": "Hànzì", "a": "karakter Hanzi", "f": "audio/070-hanzi.mp3", "d": 12}, {"h": "字", "p": "zì", "a": "huruf; karakter", "f": "audio/296-zi.mp3", "d": 12}, {"h": "读书", "p": "dúshū", "a": "membaca; sekolah", "f": "audio/043-dushu.mp3", "d": 12}, {"h": "怎么", "p": "zěnme", "a": "bagaimana", "f": "audio/276-zenme.mp3", "d": 12}, {"h": "做饭", "p": "zuò fàn", "a": "memasak", "f": "audio/300-zuofan.mp3", "d": 12}, {"h": "读", "p": "dú", "a": "membaca nyaring", "f": "audio/042-du.mp3", "d": 12}, {"h": "请", "p": "qǐng", "a": "silakan; mengundang", "f": "audio/165-qing.mp3", "d": 13}, {"h": "星期日", "p": "xīngqīrì", "a": "hari Minggu (formal)", "f": "audio/244-xingqiri.mp3", "d": 13}, {"h": "问", "p": "wèn", "a": "bertanya", "f": "audio/219-wen.mp3", "d": 13}, {"h": "星期天", "p": "xīngqītiān", "a": "hari Minggu (lisan)", "f": "audio/245-xingqitian.mp3", "d": 13}, {"h": "今天", "p": "jīntiān", "a": "hari ini", "f": "audio/094-jintian.mp3", "d": 13}, {"h": "号", "p": "hào", "a": "tanggal (lisan)", "f": "audio/076-hao.mp3", "d": 13}, {"h": "日", "p": "rì", "a": "tanggal; hari", "f": "audio/172-ri.mp3", "d": 13}, {"h": "月", "p": "yuè", "a": "bulan", "f": "audio/269-yue.mp3", "d": 13}, {"h": "天", "p": "tiān", "a": "hari", "f": "audio/207-tian.mp3", "d": 13}, {"h": "星期", "p": "xīngqī", "a": "minggu; pekan", "f": "audio/243-xingqi.mp3", "d": 13}, {"h": "昨天", "p": "zuótiān", "a": "kemarin", "f": "audio/297-zuotian.mp3", "d": 14}, {"h": "明年", "p": "míngnián", "a": "tahun depan", "f": "audio/129-mingnian.mp3", "d": 14}, {"h": "明天", "p": "míngtiān", "a": "besok", "f": "audio/130-mingtian.mp3", "d": 14}, {"h": "去年", "p": "qùnián", "a": "tahun lalu", "f": "audio/168-qunian.mp3", "d": 14}, {"h": "去", "p": "qù", "a": "pergi", "f": "audio/167-qu.mp3", "d": 14}, {"h": "学校", "p": "xuéxiào", "a": "sekolah", "f": "audio/250-xuexiao.mp3", "d": 14}, {"h": "早上", "p": "zǎoshang", "a": "pagi hari", "f": "audio/275-zaoshang.mp3", "d": 14}, {"h": "看", "p": "kàn", "a": "melihat; membaca", "f": "audio/099-kan.mp3", "d": 14}, {"h": "晚上", "p": "wǎnshang", "a": "malam hari", "f": "audio/217-wanshang.mp3", "d": 14}, {"h": "书", "p": "shū", "a": "buku", "f": "audio/190-shu.mp3", "d": 14}, {"h": "想", "p": "xiǎng", "a": "ingin; rindu", "f": "audio/233-xiang.mp3", "d": 15}, {"h": "卖", "p": "mài", "a": "menjual", "f": "audio/117-mai.mp3", "d": 15}, {"h": "喝", "p": "hē", "a": "minum", "f": "audio/077-he.mp3", "d": 15}, {"h": "茶", "p": "chá", "a": "teh", "f": "audio/017-cha.mp3", "d": 15}, {"h": "吃", "p": "chī", "a": "makan", "f": "audio/021-chi.mp3", "d": 15}, {"h": "贵", "p": "guì", "a": "mahal", "f": "audio/065-gui.mp3", "d": 15}, {"h": "米饭", "p": "mǐfàn", "a": "nasi putih", "f": "audio/125-mifan.mp3", "d": 15}, {"h": "下午", "p": "xiàwǔ", "a": "siang-sore", "f": "audio/229-xiawu.mp3", "d": 15}, {"h": "商店", "p": "shāngdiàn", "a": "toko", "f": "audio/174-shangdian.mp3", "d": 15}, {"h": "便宜", "p": "piányi", "a": "murah", "f": "audio/157-pianyi.mp3", "d": 15}, {"h": "买", "p": "mǎi", "a": "membeli", "f": "audio/116-mai.mp3", "d": 16}, {"h": "个", "p": "gè", "a": "penggolong umum", "f": "audio/060-ge.mp3", "d": 16}, {"h": "杯子", "p": "bēizi", "a": "gelas; cangkir", "f": "audio/009-beizi.mp3", "d": 16}, {"h": "元", "p": "yuán", "a": "yuan (formal)", "f": "audio/268-yuan.mp3", "d": 16}, {"h": "这", "p": "zhè", "a": "ini", "f": "audio/279-zhe.mp3", "d": 16}, {"h": "多少", "p": "duōshao", "a": "berapa (jumlah/harga)", "f": "audio/047-duoshao.mp3", "d": 16}, {"h": "钱", "p": "qián", "a": "uang", "f": "audio/164-qian.mp3", "d": 16}, {"h": "两", "p": "liǎng", "a": "dua (di dpn penggolong)", "f": "audio/111-liang.mp3", "d": 16}, {"h": "块", "p": "kuài", "a": "yuan (lisan)", "f": "audio/105-kuai.mp3", "d": 16}, {"h": "那", "p": "nà", "a": "itu", "f": "audio/136-na.mp3", "d": 16}, {"h": "小", "p": "xiǎo", "a": "kecil", "f": "audio/234-xiao.mp3", "d": 17}, {"h": "公司", "p": "gōngsī", "a": "perusahaan; kantor", "f": "audio/063-gongsi.mp3", "d": 17}, {"h": "猫", "p": "māo", "a": "kucing", "f": "audio/119-mao.mp3", "d": 17}, {"h": "店", "p": "diàn", "a": "toko; kedai", "f": "audio/039-dian.mp3", "d": 17}, {"h": "在", "p": "zài", "a": "di; berada; sedang", "f": "audio/272-zai.mp3", "d": 17}, {"h": "那儿", "p": "nàr", "a": "di sana", "f": "audio/140-nar.mp3", "d": 17}, {"h": "房间", "p": "fángjiān", "a": "kamar; ruangan", "f": "audio/052-fangjian.mp3", "d": 17}, {"h": "狗", "p": "gǒu", "a": "anjing", "f": "audio/064-gou.mp3", "d": 17}, {"h": "椅子", "p": "yǐzi", "a": "kursi", "f": "audio/262-yizi.mp3", "d": 17}, {"h": "外", "p": "wài", "a": "luar", "f": "audio/212-wai.mp3", "d": 17}, {"h": "下", "p": "xià", "a": "bawah; turun; berikut", "f": "audio/226-xia.mp3", "d": 18}, {"h": "哪儿", "p": "nǎr", "a": "di mana", "f": "audio/134-nar.mp3", "d": 18}, {"h": "外边", "p": "wàibian", "a": "di luar", "f": "audio/213-waibian.mp3", "d": 18}, {"h": "工作", "p": "gōngzuò", "a": "bekerja; pekerjaan", "f": "audio/062-gongzuo.mp3", "d": 18}, {"h": "儿子", "p": "érzi", "a": "anak laki-laki", "f": "audio/048-erzi.mp3", "d": 18}, {"h": "边", "p": "biān", "a": "sisi; sebelah", "f": "audio/011-bian.mp3", "d": 18}, {"h": "医院", "p": "yīyuàn", "a": "rumah sakit", "f": "audio/261-yiyuan.mp3", "d": 18}, {"h": "医生", "p": "yīshēng", "a": "dokter", "f": "audio/260-yisheng.mp3", "d": 18}, {"h": "只", "p": "zhī", "a": "penggolong hewan", "f": "audio/287-zhi.mp3", "d": 18}, {"h": "爸爸", "p": "bàba", "a": "ayah", "f": "audio/003-baba.mp3", "d": 18}, {"h": "桌子", "p": "zhuōzi", "a": "meja", "f": "audio/295-zhuozi.mp3", "d": 19}, {"h": "这里", "p": "zhèlǐ", "a": "di sini", "f": "audio/282-zheli.mp3", "d": 19}, {"h": "上", "p": "shàng", "a": "atas; naik; masuk", "f": "audio/175-shang.mp3", "d": 19}, {"h": "那里", "p": "nàlǐ", "a": "di sana", "f": "audio/139-nali.mp3", "d": 19}, {"h": "电脑", "p": "diànnǎo", "a": "komputer; laptop", "f": "audio/035-diannao.mp3", "d": 19}, {"h": "这边", "p": "zhèbiān", "a": "sebelah sini", "f": "audio/280-zhebian.mp3", "d": 19}, {"h": "和", "p": "hé", "a": "dan; dengan", "f": "audio/078-he.mp3", "d": 19}, {"h": "那边", "p": "nàbiān", "a": "sebelah sana", "f": "audio/137-nabian.mp3", "d": 19}, {"h": "本", "p": "běn", "a": "penggolong buku", "f": "audio/010-ben.mp3", "d": 19}, {"h": "这个", "p": "zhège", "a": "yang ini", "f": "audio/281-zhege.mp3", "d": 19}, {"h": "里", "p": "lǐ", "a": "di dalam", "f": "audio/110-li.mp3", "d": 20}, {"h": "那个", "p": "nàge", "a": "yang itu", "f": "audio/138-nage.mp3", "d": 20}, {"h": "这儿", "p": "zhèr", "a": "di sini", "f": "audio/283-zher.mp3", "d": 20}, {"h": "饭", "p": "fàn", "a": "nasi; makanan", "f": "audio/050-fan.mp3", "d": 20}, {"h": "没有", "p": "méiyǒu", "a": "tidak ada; tidak punya", "f": "audio/122-meiyou.mp3", "d": 20}, {"h": "那些", "p": "nàxiē", "a": "itu (jamak)", "f": "audio/141-naxie.mp3", "d": 20}, {"h": "能", "p": "néng", "a": "bisa; boleh; mampu", "f": "audio/145-neng.mp3", "d": 20}, {"h": "哪里", "p": "nǎlǐ", "a": "di mana", "f": "audio/133-nali.mp3", "d": 20}, {"h": "坐", "p": "zuò", "a": "duduk; naik (kendaraan)", "f": "audio/298-zuo.mp3", "d": 20}, {"h": "哪个", "p": "nǎge", "a": "yang mana", "f": "audio/132-nage.mp3", "d": 20}, {"h": "现在", "p": "xiànzài", "a": "sekarang", "f": "audio/232-xianzai.mp3", "d": 21}, {"h": "零", "p": "líng", "a": "nol", "f": "audio/112-ling.mp3", "d": 21}, {"h": "点", "p": "diǎn", "a": "pukul; jam", "f": "audio/033-dian.mp3", "d": 21}, {"h": "百", "p": "bǎi", "a": "ratus (100)", "f": "audio/006-bai.mp3", "d": 21}, {"h": "分", "p": "fēn", "a": "menit", "f": "audio/055-fen.mp3", "d": 21}, {"h": "千", "p": "qiān", "a": "ribu (1.000)", "f": "audio/162-qian.mp3", "d": 21}, {"h": "中午", "p": "zhōngwǔ", "a": "tengah hari", "f": "audio/291-zhongwu.mp3", "d": 21}, {"h": "半", "p": "bàn", "a": "setengah", "f": "audio/007-ban.mp3", "d": 21}, {"h": "时候", "p": "shíhou", "a": "saat; ketika", "f": "audio/185-shihou.mp3", "d": 21}, {"h": "小时", "p": "xiǎoshí", "a": "jam (durasi)", "f": "audio/236-xiaoshi.mp3", "d": 21}, {"h": "回", "p": "huí", "a": "pulang; kembali", "f": "audio/081-hui.mp3", "d": 22}, {"h": "时间", "p": "shíjiān", "a": "waktu", "f": "audio/186-shijian.mp3", "d": 22}, {"h": "我们", "p": "wǒmen", "a": "kami; kita", "f": "audio/222-women.mp3", "d": 22}, {"h": "晚", "p": "wǎn", "a": "terlambat; malam", "f": "audio/215-wan.mp3", "d": 22}, {"h": "电影", "p": "diànyǐng", "a": "film", "f": "audio/037-dianying.mp3", "d": 22}, {"h": "晚饭", "p": "wǎnfàn", "a": "makan malam", "f": "audio/216-wanfan.mp3", "d": 22}, {"h": "住", "p": "zhù", "a": "tinggal (menetap)", "f": "audio/294-zhu.mp3", "d": 22}, {"h": "午饭", "p": "wǔfàn", "a": "makan siang", "f": "audio/224-wufan.mp3", "d": 22}, {"h": "前", "p": "qián", "a": "depan; sebelum", "f": "audio/163-qian.mp3", "d": 22}, {"h": "第", "p": "dì", "a": "ke- (urutan)", "f": "audio/032-di.mp3", "d": 22}, {"h": "天气", "p": "tiānqì", "a": "cuaca", "f": "audio/208-tianqi.mp3", "d": 23}, {"h": "病", "p": "bìng", "a": "penyakit; sakit", "f": "audio/012-bing.mp3", "d": 23}, {"h": "怎么样", "p": "zěnmeyàng", "a": "bagaimana (keadaan)", "f": "audio/277-zenmeyang.mp3", "d": 23}, {"h": "生病", "p": "shēngbìng", "a": "jatuh sakit", "f": "audio/183-shengbing.mp3", "d": 23}, {"h": "太", "p": "tài", "a": "terlalu; sangat", "f": "audio/206-tai.mp3", "d": 23}, {"h": "热", "p": "rè", "a": "panas", "f": "audio/169-re.mp3", "d": 23}, {"h": "看病", "p": "kànbìng", "a": "periksa ke dokter", "f": "audio/100-kanbing.mp3", "d": 23}, {"h": "冷", "p": "lěng", "a": "dingin", "f": "audio/109-leng.mp3", "d": 23}, {"h": "雪", "p": "xuě", "a": "salju", "f": "audio/251-xue.mp3", "d": 23}, {"h": "下雨", "p": "xià yǔ", "a": "turun hujan", "f": "audio/230-xiayu.mp3", "d": 23}, {"h": "雨", "p": "yǔ", "a": "hujan", "f": "audio/267-yu.mp3", "d": 24}, {"h": "白天", "p": "báitiān", "a": "siang hari", "f": "audio/005-baitian.mp3", "d": 24}, {"h": "来", "p": "lái", "a": "datang", "f": "audio/106-lai.mp3", "d": 24}, {"h": "鸡蛋", "p": "jīdàn", "a": "telur ayam", "f": "audio/084-jidan.mp3", "d": 24}, {"h": "爱", "p": "ài", "a": "cinta; suka sekali", "f": "audio/001-ai.mp3", "d": 24}, {"h": "些", "p": "xiē", "a": "beberapa (penggolong)", "f": "audio/239-xie.mp3", "d": 24}, {"h": "面包", "p": "miànbāo", "a": "roti", "f": "audio/126-mianbao.mp3", "d": 24}, {"h": "水果", "p": "shuǐguǒ", "a": "buah-buahan", "f": "audio/193-shuiguo.mp3", "d": 24}, {"h": "牛奶", "p": "niúnǎi", "a": "susu sapi", "f": "audio/151-niunai.mp3", "d": 24}, {"h": "水", "p": "shuǐ", "a": "air", "f": "audio/192-shui.mp3", "d": 24}, {"h": "喂", "p": "wèi", "a": "halo (telepon)", "f": "audio/218-wei.mp3", "d": 25}, {"h": "正在", "p": "zhèngzài", "a": "sedang (berlangsung)", "f": "audio/286-zhengzai.mp3", "d": 25}, {"h": "也", "p": "yě", "a": "juga", "f": "audio/253-ye.mp3", "d": 25}, {"h": "中文", "p": "Zhōngwén", "a": "bahasa Mandarin", "f": "audio/290-zhongwen.mp3", "d": 25}, {"h": "学", "p": "xué", "a": "belajar", "f": "audio/247-xue.mp3", "d": 25}, {"h": "开车", "p": "kāichē", "a": "menyetir mobil", "f": "audio/098-kaiche.mp3", "d": 25}, {"h": "上午", "p": "shàngwǔ", "a": "pagi (jam 9–11)", "f": "audio/178-shangwu.mp3", "d": 25}, {"h": "火车", "p": "huǒchē", "a": "kereta api", "f": "audio/083-huoche.mp3", "d": 25}, {"h": "睡觉", "p": "shuìjiào", "a": "tidur", "f": "audio/195-shuijiao.mp3", "d": 25}, {"h": "穿", "p": "chuān", "a": "memakai (baju)", "f": "audio/023-chuan.mp3", "d": 25}, {"h": "电视", "p": "diànshì", "a": "televisi", "f": "audio/036-dianshi.mp3", "d": 26}, {"h": "找", "p": "zhǎo", "a": "mencari", "f": "audio/278-zhao.mp3", "d": 26}, {"h": "喜欢", "p": "xǐhuan", "a": "suka", "f": "audio/225-xihuan.mp3", "d": 26}, {"h": "听见", "p": "tīngjiàn", "a": "terdengar; mendengar", "f": "audio/210-tingjian.mp3", "d": 26}, {"h": "给", "p": "gěi", "a": "memberi; untuk", "f": "audio/061-gei.mp3", "d": 26}, {"h": "上班", "p": "shàngbān", "a": "masuk kerja", "f": "audio/176-shangban.mp3", "d": 26}, {"h": "打电话", "p": "dǎ diànhuà", "a": "menelepon", "f": "audio/024-dadianhua.mp3", "d": 26}, {"h": "下班", "p": "xiàbān", "a": "pulang kerja", "f": "audio/227-xiaban.mp3", "d": 26}, {"h": "吧", "p": "ba", "a": "ayo; kan? (ajakan)", "f": "audio/004-ba.mp3", "d": 26}, {"h": "下课", "p": "xiàkè", "a": "selesai kelas", "f": "audio/228-xiake.mp3", "d": 26}, {"h": "东西", "p": "dōngxi", "a": "barang; benda", "f": "audio/040-dongxi.mp3", "d": 27}, {"h": "面条儿", "p": "miàntiáor", "a": "mie", "f": "audio/127-miantiaor.mp3", "d": 27}, {"h": "一点儿", "p": "yìdiǎnr", "a": "sedikit", "f": "audio/256-yidianr.mp3", "d": 27}, {"h": "苹果", "p": "píngguǒ", "a": "apel", "f": "audio/159-pingguo.mp3", "d": 27}, {"h": "饺子", "p": "jiǎozi", "a": "pangsit", "f": "audio/090-jiaozi.mp3", "d": 27}, {"h": "看见", "p": "kànjiàn", "a": "terlihat; melihat", "f": "audio/101-kanjian.mp3", "d": 27}, {"h": "先生", "p": "xiānsheng", "a": "Bapak; Tuan", "f": "audio/231-xiansheng.mp3", "d": 27}, {"h": "包子", "p": "bāozi", "a": "bakpao", "f": "audio/008-baozi.mp3", "d": 27}, {"h": "开", "p": "kāi", "a": "membuka; menyetir", "f": "audio/097-kai.mp3", "d": 27}, {"h": "车", "p": "chē", "a": "mobil; kendaraan", "f": "audio/020-che.mp3", "d": 27}, {"h": "分钟", "p": "fēnzhōng", "a": "menit (durasi)", "f": "audio/056-fenzhong.mp3", "d": 28}, {"h": "件", "p": "jiàn", "a": "penggolong pakaian", "f": "audio/089-jian.mp3", "d": 28}, {"h": "后", "p": "hòu", "a": "belakang; sesudah", "f": "audio/080-hou.mp3", "d": 28}, {"h": "衣服", "p": "yīfu", "a": "pakaian; baju", "f": "audio/259-yifu.mp3", "d": 28}, {"h": "要", "p": "yào", "a": "mau; perlu; akan", "f": "audio/252-yao.mp3", "d": 28}, {"h": "漂亮", "p": "piàoliang", "a": "cantik; indah", "f": "audio/158-piaoliang.mp3", "d": 28}, {"h": "少", "p": "shǎo", "a": "sedikit", "f": "audio/180-shao.mp3", "d": 28}, {"h": "一些", "p": "yìxiē", "a": "beberapa", "f": "audio/258-yixie.mp3", "d": 28}, {"h": "这些", "p": "zhèxiē", "a": "ini (jamak)", "f": "audio/284-zhexie.mp3", "d": 28}, {"h": "都", "p": "dōu", "a": "semua; keduanya", "f": "audio/041-dou.mp3", "d": 28}, {"h": "超市", "p": "chāoshì", "a": "supermarket", "f": "audio/019-chaoshi.mp3", "d": 29}, {"h": "认识", "p": "rènshi", "a": "kenal", "f": "audio/171-renshi.mp3", "d": 29}, {"h": "书店", "p": "shūdiàn", "a": "toko buku", "f": "audio/191-shudian.mp3", "d": 29}, {"h": "年", "p": "nián", "a": "tahun", "f": "audio/149-nian.mp3", "d": 29}, {"h": "电影院", "p": "diànyǐngyuàn", "a": "bioskop", "f": "audio/038-dianyingyuan.mp3", "d": 29}, {"h": "课", "p": "kè", "a": "pelajaran; kelas", "f": "audio/103-ke.mp3", "d": 29}, {"h": "大学", "p": "dàxué", "a": "universitas", "f": "audio/027-daxue.mp3", "d": 29}, {"h": "上课", "p": "shàngkè", "a": "masuk kelas", "f": "audio/177-shangke.mp3", "d": 29}, {"h": "饭店", "p": "fàndiàn", "a": "restoran; hotel", "f": "audio/051-fandian.mp3", "d": 29}, {"h": "上学", "p": "shàngxué", "a": "bersekolah", "f": "audio/179-shangxue.mp3", "d": 29}, {"h": "学习", "p": "xuéxí", "a": "belajar", "f": "audio/249-xuexi.mp3", "d": 30}, {"h": "出租车", "p": "chūzūchē", "a": "taksi", "f": "audio/022-chuzuche.mp3", "d": 30}, {"h": "到", "p": "dào", "a": "sampai; tiba", "f": "audio/029-dao.mp3", "d": 30}, {"h": "高兴", "p": "gāoxìng", "a": "senang; gembira", "f": "audio/057-gaoxing.mp3", "d": 30}, {"h": "一半", "p": "yíbàn", "a": "setengah; separuh", "f": "audio/255-yiban.mp3", "d": 30}, {"h": "有的", "p": "yǒude", "a": "ada yang; sebagian", "f": "audio/264-youde.mp3", "d": 30}, {"h": "听", "p": "tīng", "a": "mendengar", "f": "audio/209-ting.mp3", "d": 30}, {"h": "有点儿", "p": "yǒudiǎnr", "a": "agak; sedikit", "f": "audio/265-youdianr.mp3", "d": 30}, {"h": "飞机", "p": "fēijī", "a": "pesawat terbang", "f": "audio/053-feiji.mp3", "d": 30}, {"h": "有些", "p": "yǒuxiē", "a": "beberapa; agak", "f": "audio/266-youxie.mp3", "d": 30}];
     function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ü/g, 'u').replace(/[^a-z0-9]/g, ''); }
     WORDS.forEach(function (w) { w._p = norm(w.p); w._a = w.a.toLowerCase(); });
@@ -303,6 +364,5 @@ Audio dibaca suara Xiaoxiao &bull; HSK 1 Vocab Master &mdash; 30 Hari, 300 Kata 
       clearTimeout(searchTimer);
       searchTimer = setTimeout(runSearch, 120);
     });
-  </script>
-</body>
+  </script></body>
 </html>

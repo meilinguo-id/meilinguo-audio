@@ -8,63 +8,75 @@
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
   <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
-  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
-  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
-  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
-  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
-  audio { width: 100%; margin-top: 8px; }
-  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
-  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
-  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
-  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
-  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
-  details { margin-top: 6px; font-size: 13px; color: #685B54; }
-  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
-  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
-  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
-
-  .speed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
-  .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
-  .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
-  .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
-
-  .card { flex-wrap: wrap; }
-  .card.playing { border-color: #B4101F; box-shadow: 0 0 0 1px #B4101F; }
-  .prog { flex-basis: 100%; height: 4px; border-radius: 99px; background: #FCECEF; margin-top: 12px; display: none; overflow: hidden; }
-  .card.playing .prog { display: block; }
-  .prog-fill { height: 100%; width: 0; background: #B4101F; border-radius: 99px; transition: width .15s linear; }
-  .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; margin-bottom: 18px; }
-  .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 22px 0 6px; }
-  .pagenav a { background: #fff; border: 1px solid #E5DBD0; color: #B4101F; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 14px; border-radius: 99px; white-space: nowrap; }
-
-  .theme-btn { background: #FCECEF; border: 1px solid #F3C6CC; border-radius: 99px; padding: 4px 10px; font-size: 14px; cursor: pointer; line-height: 1.4; }
-  .top { gap: 8px; }
-  .badge { margin-left: auto; }
-  .test-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
-  .test-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
-  .test-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
-  .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
-  .test-hint { font-size: 12px; color: #685B54; display: none; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FDF8EE; background-image: linear-gradient(rgba(180,16,31,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(180,16,31,.045) 1px, transparent 1px); background-size: 28px 28px; color: #2B1B12; padding: 20px 16px 44px; line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid #B4101F; margin-bottom: 20px; }
+  .brand { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 21px; color: #B4101F; text-decoration: none; padding: 6px 0; }
+  .badge { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .6px; color: #8E0C18; background: #FCECEF; border: 1px solid #F3C6CC; padding: 6px 11px; border-radius: 99px; white-space: nowrap; }
+  .theme-btn { background: #fff; border: 1px solid #EFE0D2; border-radius: 99px; width: 40px; height: 40px; font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0; }
+  h1 { font-family: 'Quicksand', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .sub { font-size: 14.5px; color: #7A675C; margin-bottom: 20px; }
+  .player-box { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15px; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  audio { width: 100%; margin-top: 10px; }
+  .speed-bar, .test-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #EFE0D2; padding: 12px 14px; }
+  .speed-bar { border-radius: 16px; margin-bottom: 18px; }
+  .speed-bar:has(+ .test-bar) { border-radius: 16px 16px 0 0; margin-bottom: 0; border-bottom: none; padding-bottom: 6px; }
+  .test-bar { border-radius: 0 0 16px 16px; margin-bottom: 18px; padding-top: 6px; }
+  .speed-bar .lbl, .test-bar .lbl { font-family: 'Quicksand', sans-serif; font-size: 13px; font-weight: 800; color: #7A675C; min-width: 78px; }
+  .speed-btn, .test-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 8px 14px; min-height: 38px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .speed-btn.active, .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  .test-hint { font-size: 12.5px; color: #7A675C; display: none; }
   body.hide-id .test-hint, body.hide-py .test-hint { display: inline; }
+  .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 16px; padding: 15px; min-height: 52px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15.5px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(180,16,31,.28); }
+  .play-all:active { transform: scale(.99); }
+  .card { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .card > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .card.playing { border-color: #B4101F; box-shadow: 0 0 0 1.5px #B4101F, 0 4px 14px rgba(180,16,31,.12); }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 25px; font-weight: 700; line-height: 1.35; }
+  .py { font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700; color: #B4101F; margin-top: 1px; }
+  .id { font-size: 14.5px; color: #7A675C; margin-top: 2px; }
+  .spk { font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #B4101F; margin-bottom: 4px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 11px 20px; min-height: 44px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(180,16,31,.25); }
+  .btn:active { transform: scale(.97); }
+  details { margin-top: 8px; font-size: 13.5px; color: #7A675C; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; padding: 6px 0; }
+  .prog { flex-basis: 100%; height: 5px; border-radius: 99px; background: #FCECEF; margin-top: 14px; display: none; overflow: hidden; }
+  .card.playing .prog { display: block; }
+  .prog-fill { height: 100%; width: 0; background: linear-gradient(90deg, #B4101F, #F4621F); border-radius: 99px; transition: width .15s linear; }
   .card .id, .card .py { transition: filter .2s ease, opacity .2s ease; }
   body.hide-id .card:not(.revealed) .id { filter: blur(7px); opacity: .5; }
   body.hide-py .card:not(.revealed) .py { filter: blur(6px); opacity: .5; }
   body.hide-id .card, body.hide-py .card { cursor: pointer; }
+  .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 26px 0 8px; }
+  .pagenav a { background: #fff; border: 1px solid #EFE0D2; color: #B4101F; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; text-decoration: none; padding: 11px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap; }
+  .foot { text-align: center; margin-top: 22px; font-size: 13.5px; color: #7A675C; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; padding: 10px 2px; display: inline-block; }
+  @media (max-width: 560px) {
+    .badge { order: 3; margin-left: 0; }
+    .top::after { content: ''; flex-basis: 100%; order: 2; height: 0; }
+    .theme-btn { margin-left: auto; }
+    h1 { font-size: 24px; }
+  }
+  @media (max-width: 400px) {
+    .speed-bar .lbl, .test-bar .lbl { flex-basis: 100%; min-width: 0; }
+    .pagenav a { padding: 10px 12px; font-size: 13px; }
+    .card { padding: 14px 16px; }
+  }
+  @media (min-width: 1024px) {
+    body { padding-top: 34px; }
+    .wrap { max-width: 760px; }
+    h1 { font-size: 30px; }
+    .hz { font-size: 28px; }
+  }
   html.dark { color-scheme: dark; }
-  html.dark body { background: #1C1310; color: #F3E7D8; }
+  html.dark body { background-color: #1C1310; background-image: linear-gradient(rgba(255,133,133,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,133,133,.05) 1px, transparent 1px); color: #F3E7D8; }
   html.dark .brand, html.dark .py, html.dark .spk, html.dark summary, html.dark .foot a { color: #FF8585; }
-  html.dark .badge { background: #3D2027; color: #FF8585; }
-  html.dark .theme-btn { background: #3D2027; border-color: #5C3038; }
+  html.dark .badge { background: #3D2027; border-color: #5C3038; color: #FF8585; }
+  html.dark .theme-btn { background: #2A1D17; border-color: #453129; }
   html.dark .sub, html.dark .id, html.dark details, html.dark .foot, html.dark .speed-bar .lbl, html.dark .test-bar .lbl, html.dark .test-hint { color: #C4A995; }
-  html.dark .card, html.dark .player-box, html.dark .speed-bar, html.dark .test-bar { background: #2A1D17; border-color: #453129; }
-  html.dark .card.playing { border-color: #E5484D; box-shadow: 0 0 0 1px #E5484D; }
+  html.dark .card, html.dark .player-box, html.dark .speed-bar, html.dark .test-bar { background: #2A1D17; border-color: #453129; box-shadow: none; }
+  html.dark .card.playing { border-color: #E5484D; box-shadow: 0 0 0 1.5px #E5484D; }
   html.dark .prog { background: #3D2027; }
-  html.dark .prog-fill { background: #E5484D; }
   html.dark .speed-btn, html.dark .test-btn { background: #3D2027; color: #FF8585; border-color: #5C3038; }
   html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
   html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
@@ -80,7 +92,7 @@
     <h1>Kosakata Hari 17: Lokasi &amp; Pekerjaan</h1>
     <p class="sub">Kata 161–170 / 300 — Klik tombol putar untuk mendengar suara native Xiaoxiao (2× per kata).</p>
     <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
-    <div class="test-bar"><span class="lbl">Mode Tes</span><button class="test-btn" data-hide="id">Sembunyikan Arti</button><button class="test-btn" data-hide="py">Sembunyikan Pinyin</button><span class="test-hint">Tap kartu untuk intip</span></div>
+    <div class="test-bar"><span class="lbl">Sembunyikan</span><button class="test-btn" data-hide="id">Arti</button><button class="test-btn" data-hide="py">Pinyin</button><span class="test-hint">Tap kartu untuk intip</span></div>
     <button class="play-all" onclick="playAll(this)">▶ Putar Semua (10 kata)</button>
     
             <div class="card">
