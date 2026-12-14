@@ -31,6 +31,15 @@
   .speed-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
   .speed-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
   .speed-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+
+  .card { flex-wrap: wrap; }
+  .card.playing { border-color: #B4101F; box-shadow: 0 0 0 1px #B4101F; }
+  .prog { flex-basis: 100%; height: 4px; border-radius: 99px; background: #FCECEF; margin-top: 12px; display: none; overflow: hidden; }
+  .card.playing .prog { display: block; }
+  .prog-fill { height: 100%; width: 0; background: #B4101F; border-radius: 99px; transition: width .15s linear; }
+  .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; margin-bottom: 18px; }
+  .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 22px 0 6px; }
+  .pagenav a { background: #fff; border: 1px solid #E5DBD0; color: #B4101F; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 14px; border-radius: 99px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -52,7 +61,7 @@
                   <div class="py">Jiějie zài shāngdiàn mǎi le yí jiàn piàoliang de xīn yīfu.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q01.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q01.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -64,7 +73,7 @@
                   <div class="py">Míngtiān shàngwǔ wǒ zuò huǒchē qù Zhōngguó.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q02.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q02.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -76,7 +85,7 @@
                   <div class="py">Wǒmen shí fēnzhōng hòu dào diànyǐngyuàn.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q03.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q03.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -88,7 +97,7 @@
                   <div class="py">Dìdi zhèngzài shuìjiào, qǐng búyào shuōhuà.</div>
                 </details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q04.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q04.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -97,7 +106,7 @@
                 <div class="id">Sedang apa Pak Wang sekarang?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">喂，请问王先生在吗？</span> <span class="py">(Wèi, qǐngwèn Wáng xiānsheng zài ma?)</span></div><div><span class="hz" style="font-size:16px;">他在吃饭呢，你下午再打吧。</span> <span class="py">(Tā zài chī fàn ne, nǐ xiàwǔ zài dǎ ba.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q05.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q05.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -106,7 +115,7 @@
                 <div class="id">Naik apa laki-laki itu ke supermarket?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">你昨天怎么去超市的？</span> <span class="py">(Nǐ zuótiān zěnme qù chāoshì de?)</span></div><div><span class="hz" style="font-size:16px;">我坐出租车去的。</span> <span class="py">(Wǒ zuò chūzūchē qù de.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q06.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q06.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -115,7 +124,7 @@
                 <div class="id">Kelas apa yang dimilikinya pukul 2 sore?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">下午两点你有课吗？</span> <span class="py">(Xiàwǔ liǎng diǎn nǐ yǒu kè ma?)</span></div><div><span class="hz" style="font-size:16px;">有，我有汉语课。</span> <span class="py">(Yǒu, wǒ yǒu Hànyǔ kè.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q07.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q07.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
             <div class="card">
@@ -124,22 +133,130 @@
                 <div class="id">Apa saja yang dibeli laki-laki itu?</div>
                 <details><summary>Lihat Transkrip (setelah menjawab)</summary><div><span class="hz" style="font-size:16px;">你买了什么东西？</span> <span class="py">(Nǐ mǎi le shénme dōngxi?)</span></div><div><span class="hz" style="font-size:16px;">我买了一些苹果和两个包子。</span> <span class="py">(Wǒ mǎi le yìxiē píngguǒ hé liǎng gè bāozi.)</span></div></details>
               </div>
-              <button class="btn" onclick="playTwice('audio/listening-05-q08.mp3')">▶ 2×</button>
+              <button class="btn" onclick="playTwice(this,'audio/listening-05-q08.mp3')">▶ 2×</button><div class="prog"><div class="prog-fill"></div></div>
             </div>
             
+    <div class="pagenav"><a href="listening-04.html">← Listening 4</a><a href="index.html">Daftar</a><a href="final-test.html">Tes Akhir →</a></div>
     <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
   </div>
 
   <script>
     var SPEED = 1;
     try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
-    var currentAudio = null;
+    var player = new Audio();
+    var session = 0;
+    var cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+    var queue = null;
+    var mediaTarget = null;
+
+    function cardOf(btn) { return btn ? btn.closest('.card') : null; }
+    function titleOf(card) {
+      if (!card) return 'Meilinguo Audio';
+      var hz = card.querySelector('.hz'), py = card.querySelector('.py'), spk = card.querySelector('.spk');
+      if (hz) return hz.textContent.trim() + (py ? ' ' + py.textContent.trim() : '');
+      if (spk) return spk.textContent.trim();
+      return 'Meilinguo Audio';
+    }
+    function setMedia(title, target) {
+      mediaTarget = target;
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Meilinguo · HSK 1 Vocab Master' });
+          navigator.mediaSession.setActionHandler('play', function () { if (mediaTarget) mediaTarget.play().catch(function () {}); });
+          navigator.mediaSession.setActionHandler('pause', function () { if (mediaTarget) mediaTarget.pause(); });
+          navigator.mediaSession.setActionHandler('stop', function () { stopAll(); document.querySelectorAll('audio').forEach(function (a) { a.pause(); }); });
+        } catch (e) {}
+      }
+    }
+    function resetUI() {
+      document.querySelectorAll('.card.playing').forEach(function (c) {
+        c.classList.remove('playing');
+        var f = c.querySelector('.prog-fill'); if (f) f.style.width = '0';
+      });
+      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.textContent = b.dataset.label; });
+      var pa = document.querySelector('.play-all');
+      if (pa && pa.dataset.label) pa.textContent = pa.dataset.label;
+    }
+    function stopAll() {
+      session++;
+      queue = null;
+      player.pause();
+      cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+      resetUI();
+    }
+    function startPlay(btn, src, times) {
+      session++;
+      var my = session;
+      document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+      resetUI();
+      cur = { btn: btn, card: cardOf(btn), src: src, playsLeft: times, totalPlays: times };
+      if (cur.card) cur.card.classList.add('playing');
+      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.textContent; btn.textContent = '■ Stop'; }
+      player.src = src;
+      player.playbackRate = SPEED;
+      setMedia(titleOf(cur.card), player);
+      player.play().catch(function () {});
+      player.onended = function () {
+        if (my !== session) return;
+        cur.playsLeft--;
+        if (cur.playsLeft > 0) {
+          setTimeout(function () {
+            if (my !== session) return;
+            player.currentTime = 0;
+            player.playbackRate = SPEED;
+            player.play().catch(function () {});
+          }, 550);
+        } else if (queue) {
+          nextInQueue();
+        } else {
+          stopAll();
+        }
+      };
+    }
+    player.ontimeupdate = function () {
+      if (!cur.card || !player.duration) return;
+      var done = cur.totalPlays - cur.playsLeft;
+      var frac = (done + player.currentTime / player.duration) / cur.totalPlays;
+      var f = cur.card.querySelector('.prog-fill');
+      if (f) f.style.width = Math.min(100, frac * 100) + '%';
+    };
+    function togglePlay(btn, src, times) {
+      if (cur.btn === btn) { stopAll(); return; }
+      queue = null;
+      startPlay(btn, src, times);
+    }
+    function playTwice(btn, src) { togglePlay(btn, src, 2); }
+    function playLine(btn, src) { togglePlay(btn, src, 1); }
+    function playAll(allBtn) {
+      if (queue) { stopAll(); return; }
+      var items = [];
+      document.querySelectorAll('.card .btn').forEach(function (b) {
+        var m = /playTwice\(this,'([^']+)'\)/.exec(b.getAttribute('onclick') || '');
+        if (m) items.push({ btn: b, src: m[1] });
+      });
+      if (!items.length) return;
+      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.textContent;
+      queue = { items: items, idx: -1, allBtn: allBtn };
+      nextInQueue();
+    }
+    function nextInQueue() {
+      if (!queue) { stopAll(); return; }
+      queue.idx++;
+      if (queue.idx >= queue.items.length) { stopAll(); return; }
+      var item = queue.items[queue.idx];
+      var card = cardOf(item.btn);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var keep = queue;
+      startPlay(item.btn, item.src, 2);
+      queue = keep;
+      keep.allBtn.textContent = '■ Stop';
+    }
     function applySpeed() {
       document.querySelectorAll('.speed-btn').forEach(function (b) {
         b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
       });
+      player.playbackRate = SPEED;
       document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
-      if (currentAudio) currentAudio.playbackRate = SPEED;
     }
     document.querySelectorAll('.speed-btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -149,25 +266,15 @@
       });
     });
     document.querySelectorAll('audio').forEach(function (a) {
-      a.addEventListener('play', function () { a.playbackRate = SPEED; });
+      a.addEventListener('play', function () {
+        session++; queue = null; player.pause();
+        cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+        resetUI();
+        a.playbackRate = SPEED;
+        var h1 = document.querySelector('h1');
+        setMedia(h1 ? h1.textContent.trim() : 'Meilinguo Audio', a);
+      });
     });
-    function playTwice(src) {
-      var a = new Audio(src);
-      currentAudio = a;
-      a.playbackRate = SPEED;
-      var count = 0;
-      a.onended = function () {
-        count++;
-        if (count < 2) { setTimeout(function () { a.playbackRate = SPEED; a.play(); }, 550); }
-      };
-      a.play();
-    }
-    function playLine(src) {
-      var a = new Audio(src);
-      currentAudio = a;
-      a.playbackRate = SPEED;
-      a.play();
-    }
     applySpeed();
   </script>
 </body>
