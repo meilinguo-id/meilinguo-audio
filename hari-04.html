@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}syncThemeBtn()}function syncThemeBtn(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}document.addEventListener('DOMContentLoaded',syncThemeBtn);</script>
   <title>Audio Hari 04 — Kelompok &amp; Sapaan Formal | Meilinguo</title>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
   <style>
@@ -40,17 +41,46 @@
   .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; margin-bottom: 18px; }
   .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 22px 0 6px; }
   .pagenav a { background: #fff; border: 1px solid #E5DBD0; color: #B4101F; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 14px; border-radius: 99px; white-space: nowrap; }
+
+  .theme-btn { background: #FCECEF; border: 1px solid #F3C6CC; border-radius: 99px; padding: 4px 10px; font-size: 14px; cursor: pointer; line-height: 1.4; }
+  .top { gap: 8px; }
+  .badge { margin-left: auto; }
+  .test-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 10px 14px; margin-bottom: 18px; }
+  .test-bar .lbl { font-size: 13px; font-weight: 800; color: #685B54; }
+  .test-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  .test-hint { font-size: 12px; color: #685B54; display: none; }
+  body.hide-id .test-hint, body.hide-py .test-hint { display: inline; }
+  .card .id, .card .py { transition: filter .2s ease, opacity .2s ease; }
+  body.hide-id .card:not(.revealed) .id { filter: blur(7px); opacity: .5; }
+  body.hide-py .card:not(.revealed) .py { filter: blur(6px); opacity: .5; }
+  body.hide-id .card, body.hide-py .card { cursor: pointer; }
+  html.dark { color-scheme: dark; }
+  html.dark body { background: #1C1310; color: #F3E7D8; }
+  html.dark .brand, html.dark .py, html.dark .spk, html.dark summary, html.dark .foot a { color: #FF8585; }
+  html.dark .badge { background: #3D2027; color: #FF8585; }
+  html.dark .theme-btn { background: #3D2027; border-color: #5C3038; }
+  html.dark .sub, html.dark .id, html.dark details, html.dark .foot, html.dark .speed-bar .lbl, html.dark .test-bar .lbl, html.dark .test-hint { color: #C4A995; }
+  html.dark .card, html.dark .player-box, html.dark .speed-bar, html.dark .test-bar { background: #2A1D17; border-color: #453129; }
+  html.dark .card.playing { border-color: #E5484D; box-shadow: 0 0 0 1px #E5484D; }
+  html.dark .prog { background: #3D2027; }
+  html.dark .prog-fill { background: #E5484D; }
+  html.dark .speed-btn, html.dark .test-btn { background: #3D2027; color: #FF8585; border-color: #5C3038; }
+  html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
+  html.dark .top { border-bottom-color: #E5484D; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="https://meilinguo.site">Meilinguo</a>
-      <span class="badge">HARI 04 · KELOMPOK &amp; SAPAAN FORMAL</span>
+      <span class="badge">HARI 04 · KELOMPOK &amp; SAPAAN FORMAL</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang">🌙</button>
     </div>
     <h1>Kosakata Hari 04: Kelompok &amp; Sapaan Formal</h1>
     <p class="sub">Kata 31–40 / 300 — Klik tombol putar untuk mendengar suara native Xiaoxiao (2× per kata).</p>
     <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    <div class="test-bar"><span class="lbl">Mode Tes</span><button class="test-btn" data-hide="id">Sembunyikan Arti</button><button class="test-btn" data-hide="py">Sembunyikan Pinyin</button><span class="test-hint">Tap kartu untuk intip</span></div>
     <button class="play-all" onclick="playAll(this)">▶ Putar Semua (10 kata)</button>
     
             <div class="card">
@@ -283,6 +313,34 @@
       });
     });
     applySpeed();
+  </script>
+  <script>
+    (function () {
+      var KEY = 'meilinguo-test';
+      var state = { id: false, py: false };
+      try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); state.id = !!s.id; state.py = !!s.py; } catch (e) {}
+      function apply() {
+        document.body.classList.toggle('hide-id', state.id);
+        document.body.classList.toggle('hide-py', state.py);
+        document.querySelectorAll('.test-btn').forEach(function (b) {
+          b.classList.toggle('active', !!state[b.dataset.hide]);
+        });
+      }
+      document.querySelectorAll('.test-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state[b.dataset.hide] = !state[b.dataset.hide];
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+          apply();
+        });
+      });
+      document.querySelectorAll('.card').forEach(function (c) {
+        c.addEventListener('click', function (e) {
+          if (e.target.closest('.btn')) return;
+          if (state.id || state.py) c.classList.toggle('revealed');
+        });
+      });
+      apply();
+    })();
   </script>
 </body>
 </html>
