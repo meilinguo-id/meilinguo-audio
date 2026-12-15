@@ -354,5 +354,326 @@
     applySpeed();
   </script>
 <script>try{var _f=location.pathname.split('/').pop()||'index.html';if(_f.indexOf('.html')<0)_f+='.html';var _v=JSON.parse(localStorage.getItem('meilinguo-visited')||'{}');_v[_f]=Date.now();localStorage.setItem('meilinguo-visited',JSON.stringify(_v));localStorage.setItem('meilinguo-last',JSON.stringify({f:_f,t:document.title.replace(/\s*[·—-]\s*Audio Meilinguo.*$/,'').trim()}));}catch(e){}</script>
+
+  <!-- tahap2: favorit + mini-player + loading/error -->
+  <style>
+  .fav-btn { width: 42px; height: 42px; border-radius: 99px; border: 1px solid #EFE0D2; background: #FFF8F0; color: #C9A227; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fav-btn svg { width: 20px; height: 20px; }
+  .fav-btn.on { background: #FFF3D6; border-color: #FFC61A; color: #E8A800; }
+  .fav-btn.on svg path { fill: #FFC61A; }
+  .btn.loading::after { content: ''; width: 14px; height: 14px; border-radius: 99px; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: mpSpin .7s linear infinite; }
+  @keyframes mpSpin { to { transform: rotate(360deg); } }
+  .mini-player { position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 160%); width: min(688px, calc(100% - 24px)); background: #2B1B12; color: #FFF8F0; border-radius: 18px; padding: 12px 14px 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 32px rgba(43,27,18,.4); z-index: 60; transition: transform .3s ease; }
+  .mini-player.show { transform: translate(-50%, 0); }
+  .mp-btn { width: 48px; height: 48px; border-radius: 99px; border: none; background: #B4101F; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mp-btn svg { width: 20px; height: 20px; }
+  .mp-btn.loading svg { display: none; }
+  .mp-btn.loading::after { content: ''; width: 18px; height: 18px; border-radius: 99px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; animation: mpSpin .7s linear infinite; }
+  .mp-stop { width: 42px; height: 42px; background: rgba(255,248,240,.12); }
+  .mp-stop svg { width: 16px; height: 16px; }
+  .mp-mid { flex: 1; min-width: 0; }
+  .mp-title { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-sub { font-size: 12.5px; color: rgba(255,248,240,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-prog { height: 5px; border-radius: 99px; background: rgba(255,248,240,.18); margin-top: 8px; overflow: hidden; }
+  .mp-fill { height: 100%; width: 0; background: linear-gradient(90deg, #FFC61A, #F4621F); border-radius: 99px; }
+  body.mp-open { padding-bottom: 118px; }
+  .mp-toast { position: fixed; left: 50%; bottom: 104px; transform: translate(-50%, 16px); width: min(688px, calc(100% - 24px)); background: #8E0C18; color: #fff; border-radius: 14px; padding: 13px 16px; font-size: 14px; font-weight: 700; box-shadow: 0 10px 28px rgba(142,12,24,.4); z-index: 61; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+  .mp-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .fav-panel { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin: 0 0 14px; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .fav-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .fav-head .fav-ic { color: #E8A800; display: inline-flex; }
+  .fav-head .fav-ic svg { width: 22px; height: 22px; }
+  .fav-head .fav-ic svg path { fill: #FFC61A; }
+  .fav-title { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 16.5px; }
+  .fav-count { background: #FFF3D6; color: #8A6400; border: 1px solid #FFE29A; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
+  .fav-sub { font-size: 13.5px; color: #7A675C; margin-top: 6px; }
+  .fav-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .fav-act { border: none; border-radius: 99px; padding: 11px 18px; min-height: 44px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .fav-act svg { width: 15px; height: 15px; }
+  .fav-act.primary { background: #B4101F; color: #fff; box-shadow: 0 2px 8px rgba(180,16,31,.25); }
+  .fav-act.ghost { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; }
+  .fav-act:disabled { opacity: .45; cursor: default; box-shadow: none; }
+  .fav-list { margin-top: 12px; display: none; }
+  .fav-list.show { display: block; }
+  .fav-list .card { margin-bottom: 10px; }
+  .fav-list .card:last-child { margin-bottom: 0; }
+  html.dark .fav-btn { background: #2A1D17; border-color: #453129; }
+  html.dark .fav-btn.on { background: #3D2E12; border-color: #8A6400; }
+  html.dark .fav-panel { background: #2A1D17; border-color: #453129; box-shadow: none; }
+  html.dark .fav-sub { color: #C4A995; }
+  html.dark .fav-count { background: #3D2E12; color: #FFC61A; border-color: #5C4712; }
+  html.dark .fav-act.ghost { background: #3D2027; color: #FF8585; border-color: #5C3038; }
+  html.dark .mini-player { background: #120B08; border: 1px solid #453129; }
+  </style>
+  <script>
+  (function () {
+    var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
+    var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+    var STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+    var SHUFFLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+    var KEY = 'meilinguo-favs';
+    function loadFavs() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    function saveFavs(f) { try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    /* ---------- toast ---------- */
+    var toast = document.createElement('div');
+    toast.className = 'mp-toast'; toast.setAttribute('role', 'alert');
+    document.body.appendChild(toast);
+    var toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4200);
+    }
+
+    /* ---------- mini-player ---------- */
+    var mp = document.createElement('div');
+    mp.className = 'mini-player';
+    mp.innerHTML = '<button class="mp-btn mp-toggle" aria-label="Putar / jeda">' + PAUSE + '</button>' +
+      '<div class="mp-mid"><div class="mp-title"></div><div class="mp-sub"></div>' +
+      '<div class="mp-prog"><div class="mp-fill"></div></div></div>' +
+      '<button class="mp-btn mp-stop" aria-label="Berhenti">' + STOP + '</button>';
+    document.body.appendChild(mp);
+    var mpToggle = mp.querySelector('.mp-toggle'), mpStop = mp.querySelector('.mp-stop');
+    var mpTitle = mp.querySelector('.mp-title'), mpSub = mp.querySelector('.mp-sub'), mpFill = mp.querySelector('.mp-fill');
+
+    /* ---------- ulangan acak (audio sendiri, tetap eksklusif) ---------- */
+    var rev = new Audio();
+    var revQueue = [], revIdx = -1, revPlaysLeft = 0, revActive = false, revTimer = null;
+    function stopReview() {
+      revActive = false; revQueue = []; revIdx = -1;
+      clearTimeout(revTimer); rev.pause();
+      document.querySelectorAll('.fav-list .card.playing').forEach(function (c) { c.classList.remove('playing'); });
+      var b = document.getElementById('fav-review');
+      if (b) b.innerHTML = SHUFFLE + ' Ulangan Acak';
+    }
+    function revNext() {
+      revIdx++;
+      if (revIdx >= revQueue.length) { stopReview(); showToast('Ulangan selesai. Kerja bagus!'); refreshMini(); return; }
+      var w = revQueue[revIdx];
+      revPlaysLeft = 2;
+      document.querySelectorAll('.fav-list .card').forEach(function (c) {
+        c.classList.toggle('playing', c.dataset.src === w.f);
+      });
+      rev.src = w.f;
+      try { rev.playbackRate = SPEED; } catch (e) {}
+      rev.play().catch(function () {});
+    }
+    rev.addEventListener('ended', function () {
+      if (!revActive) return;
+      revPlaysLeft--;
+      if (revPlaysLeft > 0) {
+        revTimer = setTimeout(function () {
+          if (!revActive) return;
+          rev.currentTime = 0;
+          try { rev.playbackRate = SPEED; } catch (e) {}
+          rev.play().catch(function () {});
+        }, 550);
+      } else revNext();
+    });
+    function startReview() {
+      var favs = loadFavs();
+      var items = Object.keys(favs).map(function (k) { return favs[k]; });
+      if (!items.length) return;
+      if (typeof stopAll === 'function') stopAll();
+      document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = items[i]; items[i] = items[j]; items[j] = t;
+      }
+      revQueue = items; revIdx = -1; revActive = true;
+      var list = document.querySelector('.fav-list');
+      if (list) list.classList.add('show');
+      var tg = document.getElementById('fav-toggle');
+      if (tg) tg.textContent = 'Sembunyikan Daftar';
+      var b = document.getElementById('fav-review');
+      if (b) b.innerHTML = STOP + ' Berhenti';
+      revNext();
+    }
+
+    /* klik tombol audio lain = ulangan berhenti (anti tumpang tindih) */
+    document.addEventListener('click', function (ev) {
+      if (!revActive) return;
+      if (ev.target.closest('.mini-player') || ev.target.closest('#fav-review')) return;
+      if (ev.target.closest('.btn, .play-all')) stopReview();
+    }, true);
+
+    /* ---------- status audio aktif ---------- */
+    var loading = false, nativeHide = false;
+    function activeAudio() {
+      if (revActive) return { a: rev, kind: 'review' };
+      if (typeof cur !== 'undefined' && cur.btn) return { a: player, kind: 'player' };
+      var nat = null;
+      document.querySelectorAll('audio').forEach(function (a) {
+        if (!nat && a.src && !a.ended && (!a.paused || a.currentTime > 0)) nat = a;
+      });
+      if (nat && !nativeHide) return { a: nat, kind: 'native' };
+      return null;
+    }
+    function refreshMini() {
+      var act = activeAudio();
+      if (!act) {
+        mp.classList.remove('show');
+        document.body.classList.remove('mp-open');
+        return;
+      }
+      var a = act.a, title = 'Meilinguo Audio', sub = '';
+      if (act.kind === 'review' && revQueue[revIdx]) {
+        var w = revQueue[revIdx];
+        title = w.h + ' ' + w.p;
+        sub = 'Ulangan acak · ' + (revIdx + 1) + ' dari ' + revQueue.length + ' kata · ' + w.a;
+      } else if (act.kind === 'player' && cur.card) {
+        title = titleOf(cur.card);
+        var idEl = cur.card.querySelector('.id');
+        sub = idEl ? idEl.textContent.trim() : '';
+        if (queue) sub = (sub ? sub + ' · ' : '') + 'Putar Semua ' + (queue.idx + 1) + '/' + queue.items.length;
+      } else {
+        var h1 = document.querySelector('h1');
+        title = h1 ? h1.textContent.trim() : title;
+        sub = 'Audio dialog / listening';
+      }
+      mpTitle.textContent = title;
+      mpSub.textContent = sub;
+      mpToggle.innerHTML = a.paused ? PLAY : PAUSE;
+      mpToggle.classList.toggle('loading', loading && !a.paused);
+      if (a.duration) mpFill.style.width = Math.min(100, a.currentTime / a.duration * 100) + '%';
+      mp.classList.add('show');
+      document.body.classList.add('mp-open');
+    }
+    setInterval(refreshMini, 250);
+
+    mpToggle.addEventListener('click', function () {
+      var act = activeAudio();
+      if (!act) return;
+      if (act.a.paused) act.a.play().catch(function () {});
+      else act.a.pause();
+      setTimeout(refreshMini, 60);
+    });
+    mpStop.addEventListener('click', function () {
+      if (revActive) stopReview();
+      if (typeof stopAll === 'function') stopAll();
+      document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+      nativeHide = true;
+      loading = false;
+      refreshMini();
+    });
+
+    /* ---------- loading + error ---------- */
+    function wireAudio(a, isPlayer) {
+      a.addEventListener('loadstart', function () { loading = true; refreshMini(); });
+      a.addEventListener('waiting', function () { loading = true; refreshMini(); });
+      a.addEventListener('canplay', function () { loading = false; refreshMini(); });
+      a.addEventListener('playing', function () { loading = false; nativeHide = false; refreshMini(); });
+      a.addEventListener('error', function () {
+        if (!a.src) return;
+        loading = false;
+        if (isPlayer && typeof stopAll === 'function') stopAll();
+        if (a === rev) stopReview();
+        showToast('Audio gagal dimuat. Cek koneksi internet, lalu coba lagi ya.');
+        refreshMini();
+      }, true);
+    }
+    if (typeof player !== 'undefined') wireAudio(player, true);
+    wireAudio(rev, false);
+    document.querySelectorAll('audio').forEach(function (a) { wireAudio(a, false); });
+    setInterval(function () {
+      document.querySelectorAll('.btn.loading').forEach(function (b) { b.classList.remove('loading'); });
+      if (loading && typeof cur !== 'undefined' && cur.btn) cur.btn.classList.add('loading');
+    }, 300);
+
+    /* ---------- bintang favorit di kartu kata ---------- */
+    function wordOf(card) {
+      var hz = card.querySelector('.hz'), py = card.querySelector('.py'), id = card.querySelector('.id');
+      var btn = card.querySelector('.btn');
+      if (!hz || !btn) return null;
+      var m = /play(?:Twice|Line)\(this,'([^']+)'\)/.exec(btn.getAttribute('onclick') || '');
+      if (!m) return null;
+      var day = null;
+      var link = card.querySelector('.day-link');
+      if (link) { var dm = /Hari\s+(\d+)/.exec(link.textContent); if (dm) day = parseInt(dm[1], 10); }
+      if (!day) { var fm = /hari-(\d+)\.html/.exec(location.pathname); if (fm) day = parseInt(fm[1], 10); }
+      return { h: hz.textContent.trim(), p: py ? py.textContent.trim() : '', a: id ? id.textContent.trim() : '', f: m[1], d: day };
+    }
+    function decorate(card) {
+      if (card.querySelector('.fav-btn')) return;
+      var w = wordOf(card);
+      if (!w) return;
+      var b = document.createElement('button');
+      b.className = 'fav-btn';
+      b.innerHTML = STAR;
+      b.setAttribute('aria-label', 'Tandai kata favorit');
+      if (loadFavs()[w.f]) b.classList.add('on');
+      b.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var favs = loadFavs();
+        if (favs[w.f]) { delete favs[w.f]; b.classList.remove('on'); }
+        else { favs[w.f] = w; b.classList.add('on'); }
+        saveFavs(favs);
+        document.querySelectorAll('.fav-btn').forEach(function (x) {
+          var c = x.closest('.card'); var ww = c ? wordOf(c) : null;
+          if (ww) x.classList.toggle('on', !!favs[ww.f]);
+        });
+        renderPanel();
+      });
+      var playBtn = card.querySelector('.btn');
+      playBtn.parentNode.insertBefore(b, playBtn);
+    }
+    function decorateAll(root) {
+      (root || document).querySelectorAll('.card').forEach(decorate);
+    }
+    decorateAll(document);
+    var sr = document.getElementById('search-results');
+    if (sr) new MutationObserver(function () { decorateAll(sr); }).observe(sr, { childList: true });
+
+    /* ---------- panel favorit di halaman depan ---------- */
+    var panel = null;
+    function renderPanel() {
+      if (!panel) return;
+      var favs = loadFavs();
+      var items = Object.keys(favs).map(function (k) { return favs[k]; });
+      panel.querySelector('.fav-count').textContent = items.length + ' kata';
+      panel.querySelector('.fav-sub').textContent = items.length
+        ? 'Kata yang kamu tandai bintang. Ulangan acak memutarnya bergantian, 2× per kata.'
+        : 'Tap ikon bintang di kartu kata untuk menandai kata yang sulit. Nanti bisa diulang acak dari sini.';
+      panel.querySelector('#fav-review').disabled = !items.length;
+      panel.querySelector('#fav-toggle').disabled = !items.length;
+      var list = panel.querySelector('.fav-list');
+      var wasShown = list.classList.contains('show');
+      list.innerHTML = items.map(function (w) {
+        return '<div class="card" data-src="' + esc(w.f) + '"><div><div class="hz">' + esc(w.h) + '</div>' +
+          '<div class="py">' + esc(w.p) + '</div><div class="id">' + esc(w.a) + '</div>' +
+          (w.d ? '<a class="day-link" href="hari-' + String(w.d).padStart(2, '0') + '.html">Hari ' + w.d + ' →</a>' : '') +
+          '</div><button class="btn" onclick="playTwice(this,\'' + esc(w.f) + '\')">' + PLAY + ' 2×</button>' +
+          '<div class="prog"><div class="prog-fill"></div></div></div>';
+      }).join('');
+      list.classList.toggle('show', wasShown && items.length > 0);
+      decorateAll(list);
+    }
+    if (sr) {
+      panel = document.createElement('div');
+      panel.className = 'fav-panel';
+      panel.innerHTML = '<div class="fav-head"><span class="fav-ic">' + STAR + '</span>' +
+        '<span class="fav-title">Kata Favorit</span><span class="fav-count">0 kata</span></div>' +
+        '<p class="fav-sub"></p>' +
+        '<div class="fav-actions"><button class="fav-act primary" id="fav-review">' + SHUFFLE + ' Ulangan Acak</button>' +
+        '<button class="fav-act ghost" id="fav-toggle">Lihat Daftar</button></div>' +
+        '<div class="fav-list"></div>';
+      var nav = document.querySelector('.cat-nav');
+      nav.parentNode.insertBefore(panel, nav.nextSibling);
+      panel.querySelector('#fav-review').addEventListener('click', function () {
+        if (revActive) { stopReview(); refreshMini(); } else startReview();
+      });
+      panel.querySelector('#fav-toggle').addEventListener('click', function () {
+        var list = panel.querySelector('.fav-list');
+        list.classList.toggle('show');
+        this.textContent = list.classList.contains('show') ? 'Sembunyikan Daftar' : 'Lihat Daftar';
+      });
+      renderPanel();
+    }
+  })();
+  </script>
 </body>
 </html>
