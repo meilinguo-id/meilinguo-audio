@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('meilinguo-theme',d?'dark':'light')}catch(e){}}</script>
+  <title>UNIT 04 · Belanja, Benda &amp; Transportasi · Audio Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FDF8EE; background-image: linear-gradient(rgba(180,16,31,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(180,16,31,.045) 1px, transparent 1px); background-size: 28px 28px; color: #2B1B12; padding: 20px 16px 44px; line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid #B4101F; margin-bottom: 20px; }
+  .brand { font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 21px; color: #B4101F; text-decoration: none; padding: 6px 0; }
+  .badge { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .6px; color: #8E0C18; background: #FCECEF; border: 1px solid #F3C6CC; padding: 6px 11px; border-radius: 99px; white-space: nowrap; }
+  .theme-btn { background: #fff; border: 1px solid #EFE0D2; border-radius: 99px; width: 40px; height: 40px; font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0; }
+  h1 { font-family: 'Quicksand', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .sub { font-size: 14.5px; color: #7A675C; margin-bottom: 20px; }
+  .player-box { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15px; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  audio { width: 100%; margin-top: 10px; }
+  .speed-bar, .test-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #EFE0D2; padding: 12px 14px; }
+  .speed-bar { border-radius: 16px; margin-bottom: 18px; }
+  .speed-bar:has(+ .test-bar) { border-radius: 16px 16px 0 0; margin-bottom: 0; border-bottom: none; padding-bottom: 6px; }
+  .test-bar { border-radius: 0 0 16px 16px; margin-bottom: 18px; padding-top: 6px; }
+  .speed-bar .lbl, .test-bar .lbl { font-family: 'Quicksand', sans-serif; font-size: 13px; font-weight: 800; color: #7A675C; min-width: 78px; }
+  .speed-btn, .test-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 8px 14px; min-height: 38px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .speed-btn.active, .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  .test-hint { font-size: 12.5px; color: #7A675C; display: none; }
+  body.hide-id .test-hint, body.hide-py .test-hint { display: inline; }
+  .play-all { width: 100%; background: #B4101F; color: #fff; border: none; border-radius: 16px; padding: 15px; min-height: 52px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 15.5px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(180,16,31,.28); }
+  .play-all:active { transform: scale(.99); }
+  .card { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .card > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .card.playing { border-color: #B4101F; box-shadow: 0 0 0 1.5px #B4101F, 0 4px 14px rgba(180,16,31,.12); }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 25px; font-weight: 700; line-height: 1.35; }
+  .py { font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700; color: #B4101F; margin-top: 1px; }
+  .id { font-size: 14.5px; color: #7A675C; margin-top: 2px; }
+  .spk { font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #B4101F; margin-bottom: 4px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 11px 20px; min-height: 44px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(180,16,31,.25); }
+  .btn:active { transform: scale(.97); }
+  details { margin-top: 8px; font-size: 13.5px; color: #7A675C; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; padding: 6px 0; }
+  .prog { flex-basis: 100%; height: 5px; border-radius: 99px; background: #FCECEF; margin-top: 14px; display: none; overflow: hidden; }
+  .card.playing .prog { display: block; }
+  .prog-fill { height: 100%; width: 0; background: linear-gradient(90deg, #B4101F, #F4621F); border-radius: 99px; transition: width .15s linear; }
+  .card .id, .card .py { transition: filter .2s ease, opacity .2s ease; }
+  body.hide-id .card:not(.revealed) .id { filter: blur(7px); opacity: .5; }
+  body.hide-py .card:not(.revealed) .py { filter: blur(6px); opacity: .5; }
+  body.hide-id .card, body.hide-py .card { cursor: pointer; }
+  .pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 26px 0 8px; }
+  .pagenav a { background: #fff; border: 1px solid #EFE0D2; color: #B4101F; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; text-decoration: none; padding: 11px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap; }
+  .foot { text-align: center; margin-top: 22px; font-size: 13.5px; color: #7A675C; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; padding: 10px 2px; display: inline-block; }
+  @media (max-width: 560px) {
+    .badge { order: 3; margin-left: 0; }
+    .top::after { content: ''; flex-basis: 100%; order: 2; height: 0; }
+    .theme-btn { margin-left: auto; }
+    h1 { font-size: 24px; }
+  }
+  @media (max-width: 400px) {
+    .speed-bar .lbl, .test-bar .lbl { flex-basis: 100%; min-width: 0; }
+    .pagenav a { padding: 10px 12px; font-size: 13px; }
+    .card { padding: 14px 16px; }
+  }
+  @media (min-width: 1024px) {
+    body { padding-top: 34px; }
+    .wrap { max-width: 760px; }
+    h1 { font-size: 30px; }
+    .hz { font-size: 28px; }
+  }
+  html.dark { color-scheme: dark; }
+  html.dark body { background-color: #1C1310; background-image: linear-gradient(rgba(255,133,133,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,133,133,.05) 1px, transparent 1px); color: #F3E7D8; }
+  html.dark .brand, html.dark .py, html.dark .spk, html.dark summary, html.dark .foot a { color: #FF8585; }
+  html.dark .badge { background: #3D2027; border-color: #5C3038; color: #FF8585; }
+  html.dark .theme-btn { background: #2A1D17; border-color: #453129; }
+  html.dark .sub, html.dark .id, html.dark details, html.dark .foot, html.dark .speed-bar .lbl, html.dark .test-bar .lbl, html.dark .test-hint { color: #C4A995; }
+  html.dark .card, html.dark .player-box, html.dark .speed-bar, html.dark .test-bar { background: #2A1D17; border-color: #453129; box-shadow: none; }
+  html.dark .card.playing { border-color: #E5484D; box-shadow: 0 0 0 1.5px #E5484D; }
+  html.dark .prog { background: #3D2027; }
+  html.dark .speed-btn, html.dark .test-btn { background: #3D2027; color: #FF8585; border-color: #5C3038; }
+  html.dark .speed-btn.active, html.dark .test-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  html.dark .pagenav a { background: #2A1D17; border-color: #453129; color: #FF8585; }
+  html.dark .top { border-bottom-color: #E5484D; }
+
+  .ic { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .play-all { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .theme-btn { display: inline-flex; align-items: center; justify-content: center; color: #B4101F; }
+  .theme-btn .ic { width: 18px; height: 18px; }
+  .icon-sun { display: none; }
+  html.dark .icon-sun { display: block; }
+  html.dark .icon-moon { display: none; }
+  html.dark .theme-btn { color: #FFC61A; }
+  .ic-lg { width: 22px; height: 22px; vertical-align: -4px; color: #B4101F; }
+  h1 .ic-lg { width: 30px; height: 30px; }
+  html.dark .ic-lg { color: #FF8585; }
+
+  .pagenav { flex-wrap: wrap; }
+  .eyebrow { font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #B4101F; margin-bottom: 6px; }
+  .mode-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid #EFE0D2; padding: 12px 14px; }
+  .speed-bar:has(+ .mode-bar) { border-radius: 16px 16px 0 0; margin-bottom: 0; border-bottom: none; padding-bottom: 6px; }
+  .mode-bar { border-radius: 0 0 16px 16px; margin-bottom: 18px; padding-top: 6px; }
+  .mode-bar .lbl { font-family: 'Quicksand', sans-serif; font-size: 13px; font-weight: 800; color: #7A675C; min-width: 78px; }
+  .mode-btn, .repeat-btn { background: #FCECEF; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 8px 14px; min-height: 38px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .mode-btn.active, .repeat-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  .sec-card { background: #fff; border: 1px solid #EFE0D2; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .sec-h { font-family: 'Quicksand', sans-serif; font-size: 16.5px; font-weight: 800; color: #8E0C18; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #FCECEF; }
+  .track { background: #FDF8EE; border: 1px solid #EFE0D2; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .track:last-child { margin-bottom: 0; }
+  .track.playing { border-color: #B4101F; box-shadow: 0 0 0 1.5px #B4101F, 0 4px 14px rgba(180,16,31,.12); }
+  .track .prog { margin-top: 12px; }
+  .track.playing .prog { display: block; }
+  .track-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .t-name { flex: 1 1 200px; min-width: 0; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 14.5px; line-height: 1.45; }
+  .t-name .hz { font-size: 18px; }
+  .t-name .py { font-size: 13px; display: inline; margin-left: 3px; }
+  .t-name .ic { width: 14px; height: 14px; vertical-align: -2px; color: #E8A100; }
+  .sec-h .ic { width: 16px; height: 16px; vertical-align: -2px; color: #E8A100; }
+  .t-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .exp { font-size: 13px; color: #7A675C; margin-top: 8px; line-height: 1.5; }
+  .tr-btn { background: #fff; color: #B4101F; border: 1px solid #F3C6CC; border-radius: 99px; padding: 9px 16px; min-height: 40px; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .transcript { display: none; background: #fff; border: 1px solid #EFE0D2; border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .transcript.open { display: block; }
+  .transcript .hz { font-size: 19px; }
+  .transcript .py { font-size: 13.5px; }
+  .ans-tag { display: inline-block; background: #B4101F; color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 800; margin-right: 8px; font-family: 'Quicksand', sans-serif; vertical-align: 2px; }
+  .full-wrap { margin-bottom: 14px; }
+  body.m03 .hz { font-size: 20px; line-height: 1.55; }
+  body.m03 .py { font-size: 13.5px; line-height: 1.45; }
+  .hidden-msg { display: none; font-size: 13px; color: #7A675C; font-style: italic; margin-top: 2px; }
+  body.mode-hide .card .hz, body.mode-hide .card .py, body.mode-hide .card .id { display: none; }
+  body.mode-hide .hidden-msg { display: block; }
+  body.mode-hz .card .py, body.mode-hz .card .id { display: none; }
+  @media (max-width: 400px) {
+    .mode-bar .lbl { flex-basis: 100%; min-width: 0; }
+    .sec-card { padding: 14px; }
+    .track { padding: 12px 14px; }
+  }
+  html.dark .eyebrow { color: #FF8585; }
+  html.dark .mode-bar { background: #2A1D17; border-color: #453129; }
+  html.dark .mode-bar .lbl, html.dark .exp, html.dark .hidden-msg { color: #C4A995; }
+  html.dark .mode-btn, html.dark .repeat-btn { background: #3D2027; color: #FF8585; border-color: #5C3038; }
+  html.dark .mode-btn.active, html.dark .repeat-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  html.dark .sec-card { background: #2A1D17; border-color: #453129; box-shadow: none; }
+  html.dark .sec-h { color: #FF8585; border-bottom-color: #453129; }
+  html.dark .track { background: #241812; border-color: #453129; }
+  html.dark .track.playing { border-color: #E5484D; box-shadow: 0 0 0 1.5px #E5484D; }
+  html.dark .transcript { background: #2A1D17; border-color: #453129; }
+  html.dark .tr-btn { background: #2A1D17; color: #FF8585; border-color: #5C3038; }
+</style>
+</head>
+<body class="drill">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">Meilinguo</a>
+      <span class="badge">DRILL 300 · UNIT 04</span><button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang"><svg class="ic icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    </div>
+    <div class="eyebrow">HSK 1 DRILL 300 SOAL · Tugas CTI 3, 8 &amp; 9 · Harga, Posisi Benda, Belanja &amp; Transportasi</div>
+    <h1>UNIT 04 · Belanja, Benda &amp; Transportasi</h1>
+    <p class="sub">20 Soal Listening Multi-Suara + 2 Dialog Shadowing</p>
+    <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
+    <div class="mode-bar"><span class="lbl">Latihan</span><button class="repeat-btn active" onclick="toggleRepeat(this)">Putar 2×: ON</button></div>
+    <div class="sec-card"><div class="sec-h">Listening L1–L4 (No. 1–20)</div><div class="full-wrap"><button class="btn" onclick="playDrill(this,'audio/drill-u04-listening.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar Full Listening Unit 04</button></div><div class="track"><div class="track-top"><span class="t-name">No. 01 · L1 Pilih Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q01.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q1', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q1"><span class="ans-tag">B</span><span class="hz">这件新衣服一百二十块钱。</span><span class="py">Zhè jiàn xīn yīfu yìbǎi èrshí kuài qián.</span><div class="exp">一百二十块 (¥120) cocok dengan gambar B, hati-hati ¥20 (A) dan ¥210 (C)!</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 02 · L1 Pilih Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q02.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q2', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q2"><span class="ans-tag">C</span><span class="hz">爸爸明天坐飞机去北京工作。</span><span class="py">Bàba míngtiān zuò fēijī qù Běijīng gōngzuò.</span><div class="exp">坐飞机 (naik pesawat) cocok dengan gambar C.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 03 · L1 Pilih Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q03.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q3', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q3"><span class="ans-tag">C</span><span class="hz">小猫正在椅子下边睡觉呢。</span><span class="py">Xiǎo māo zhèngzài yǐzi xiàbian shuìjiào ne.</span><div class="exp">小猫在椅子下边 (kucing di BAWAH kursi) → gambar C, bukan di atas kursi (A)!</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 04 · L1 Pilih Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q04.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q4', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q4"><span class="ans-tag">A</span><span class="hz">桌子上有一个新电脑。</span><span class="py">Zhuōzi shàng yǒu yí ge xīn diànnǎo.</span><div class="exp">电脑 (komputer/laptop di atas meja) → gambar A.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 05 · L1 Pilih Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q05.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q5', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q5"><span class="ans-tag">B</span><span class="hz">今天下雨了，我们坐出租车去吧。</span><span class="py">Jīntiān xià yǔ le, wǒmen zuò chūzūchē qù ba.</span><div class="exp">坐出租车 (naik taksi) → gambar B.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 06 · L2 Pilih Balasan <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg> HSK 3.0</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q06.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q6', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q6"><span class="ans-tag">A</span><span class="hz">请问，这两个杯子多少钱？</span><span class="py">Qǐngwèn, zhè liǎng ge bēizi duōshao qián?</span><div class="exp">多少钱 menanyakan harga → 五十块钱 (50 yuan).</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 07 · L2 Pilih Balasan <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg> HSK 3.0</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q07.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q7', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q7"><span class="ans-tag">B</span><span class="hz">你明天怎么去北京？</span><span class="py">Nǐ míngtiān zěnme qù Běijīng?</span><div class="exp">怎么去 menanyakan transportasi → 我坐火车去 (naik kereta api).</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 08 · L2 Pilih Balasan <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg> HSK 3.0</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q08.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q8', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q8"><span class="ans-tag">A</span><span class="hz">请问，我的汉语书在哪儿？</span><span class="py">Qǐngwèn, wǒ de Hànyǔ shū zài nǎr?</span><div class="exp">在哪儿 menanyakan lokasi buku → 在你房间的桌子上.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 09 · L2 Pilih Balasan <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg> HSK 3.0</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q09.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q9', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q9"><span class="ans-tag">C</span><span class="hz">这件衣服太贵了，有便宜一点儿的吗？</span><span class="py">Zhè jiàn yīfu tài guì le, yǒu piányi yìdiǎnr de ma?</span><div class="exp">Tanya yang lebih murah → 有，那边那件八十块.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 10 · L2 Pilih Balasan <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg> HSK 3.0</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q10.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q10', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q10"><span class="ans-tag">B</span><span class="hz">你会不会开车？</span><span class="py">Nǐ huì bu huì kāichē?</span><div class="exp">Pertanyaan kemampuan 会不会开车 dijawab 会，我开车去公司.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 11 · L3 Dialog 2 Baris → 6 Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q11.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q11', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q11"><span class="ans-tag">A</span><span class="hz">你坐飞机去吗？ / 不，飞机太贵了，我坐火车去。</span><span class="py">Nǐ zuò fēijī qù ma? / Bù, fēijī tài guì le, wǒ zuò huǒchē qù.</span><div class="exp">Jebakan koreksi: pesawat terlalu mahal (太贵了), jadi naik 火车 (kereta api, gambar A)!</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 12 · L3 Dialog 2 Baris → 6 Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q12.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q12', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q12"><span class="ans-tag">B</span><span class="hz">请问，这个小杯子多少钱？ / 二十八元，很便宜。</span><span class="py">Qǐngwèn, zhège xiǎo bēizi duōshao qián? / Èrshíbā yuán, hěn piányi.</span><div class="exp">Gelas seharga 28 yuan (¥28) → gambar B.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 13 · L3 Dialog 2 Baris → 6 Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q13.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q13', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q13"><span class="ans-tag">C</span><span class="hz">小狗在椅子上吗？ / 不在，它在桌子下边呢。</span><span class="py">Xiǎo gǒu zài yǐzi shàng ma? / Bú zài, tā zài zhuōzi xiàbian ne.</span><div class="exp">Anjing di bawah meja (桌子下边) → gambar C.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 14 · L3 Dialog 2 Baris → 6 Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q14.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q14', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q14"><span class="ans-tag">E</span><span class="hz">爸爸去哪儿了？ / 他开车去公司了。</span><span class="py">Bàba qù nǎr le? / Tā kāichē qù gōngsī le.</span><div class="exp">开车 (menyetir mobil) → gambar E.</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 15 · L3 Dialog 2 Baris → 6 Gambar</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q15.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q15', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q15"><span class="ans-tag">D</span><span class="hz">星期天下午你去哪儿玩儿？ / 我和姐姐去商店买衣服和东西。</span><span class="py">Xīngqītiān xiàwǔ nǐ qù nǎr? / Wǒ hé jiějie qù shāngdiàn mǎi yīfu hé dōngxi.</span><div class="exp">Belanja di toko (去商店买衣服和东西) → gambar D. (F = distraktor)</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 16 · L4 Tanya: 姐姐买的衣服多少钱？</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q16.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q16', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q16"><span class="ans-tag">C</span><span class="hz">这件衣服两百块，那件衣服一百五十块。姐姐买了便宜的那件。 [问: 姐姐买的衣服多少钱？]</span><span class="py">Zhè jiàn yīfu liǎngbǎi kuài, nà jiàn yīfu yìbǎi wǔshí kuài. Jiějie mǎi le piányi de nà jiàn.</span><div class="exp">Kakak membeli baju yang lebih murah (便宜的那件) = 150 yuan (C).</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 17 · L4 Tanya: 坐出租车到学校要几分钟？</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q17.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q17', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q17"><span class="ans-tag">B</span><span class="hz">请问，这里坐出租车到学校要多少分钟？ / 十五分钟到。 [问: 坐出租车到学校要几分钟？]</span><span class="py">Qǐngwèn, zhèlǐ zuò chūzūchē dào xuéxiào yào duōshao fēnzhōng? / Shíwǔ fēnzhōng dào.</span><div class="exp">15 menit (十五分钟), jangan tertukar 50 menit (五十分钟)!</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 18 · L4 Tanya: 他的房间里有几个椅子？</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q18.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q18', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q18"><span class="ans-tag">B</span><span class="hz">我房间里有一个大桌子、两个椅子和一个电脑。 [问: 他的房间里有几个椅子？]</span><span class="py">Wǒ fángjiān lǐ yǒu yí ge dà zhuōzi, liǎng ge yǐzi hé yí ge diànnǎo.</span><div class="exp">Ada 2 kursi (两个椅子).</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 19 · L4 Tanya: 那本新书是谁的？</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q19.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q19', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q19"><span class="ans-tag">A</span><span class="hz">布迪，这本新书是你的吗？ / 不是，我的书在桌子下边，那本是李梅的。 [问: 那本新书是谁的？]</span><span class="py">Bùdí, zhè běn xīn shū shì nǐ de ma? / Bú shì, wǒ de shū zài zhuōzi xiàbian, nà běn shì Lǐ Méi de.</span><div class="exp">Budi menyangkal (不是) dan menyebut buku itu milik Li Mei (李梅的).</div></div></div><div class="track"><div class="track-top"><span class="t-name">No. 20 · L4 Tanya: 他们坐了几个小时的火车？</span><div class="t-btns"><button class="btn" onclick="playDrill(this,'audio/drill-u04-q20.mp3',true)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar</button><button class="tr-btn" onclick="toggleTr('tr-u4-q20', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-u4-q20"><span class="ans-tag">C</span><span class="hz">我们上午九点坐火车，下午两点到北京。 [问: 他们坐了几个小时的火车？]</span><span class="py">Wǒmen shàngwǔ jiǔ diǎn zuò huǒchē, xiàwǔ liǎng diǎn dào Běijīng.</span><div class="exp">Hitung durasi: 09.00 pagi ke 14.00 (2 siang) = 5 jam (五个小时)!</div></div></div></div><div id="dialogs"><div class="sec-card"><div class="sec-h">Dialog 4A · Menawar &amp; Memilih Baju di Toko</div><div class="full-wrap"><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar Dialog Penuh</button></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Penjual:</strong><span class="hz">你好！请问您想买什么？</span><span class="py">Nǐ hǎo! Qǐngwèn nín xiǎng mǎi shénme?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l01.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 1</button></div><div class="exp">Halo! Permisi, Anda ingin membeli apa?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Li Mei:</strong><span class="hz">我想买一件新衣服。这件多少钱？</span><span class="py">Wǒ xiǎng mǎi yí jiàn xīn yīfu. Zhè jiàn duōshao qián?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l02.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 2</button></div><div class="exp">Saya mau beli baju baru. Yang ini berapa harganya?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Penjual:</strong><span class="hz">这件很漂亮，两百四十块。</span><span class="py">Zhè jiàn hěn piàoliang, liǎngbǎi sìshí kuài.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l03.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 3</button></div><div class="exp">Yang ini sangat cantik, 240 yuan.</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Li Mei:</strong><span class="hz">太贵了！那边那件便宜一点儿吗？</span><span class="py">Tài guì le! Nàbiān nà jiàn piányi yìdiǎnr ma?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l04.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 4</button></div><div class="exp">Terlalu mahal! Yang di sebelah sana agak murah nggak?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Penjual:</strong><span class="hz">那件一百五十块，也很好看。</span><span class="py">Nà jiàn yìbǎi wǔshí kuài, yě hěn hǎokàn.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l05.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 5</button></div><div class="exp">Yang itu 150 yuan, juga sangat bagus.</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Li Mei:</strong><span class="hz">好！我要那件，给您钱。</span><span class="py">Hǎo! Wǒ yào nà jiàn, gěi nín qián.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg1-l06.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 6</button></div><div class="exp">Oke! Saya ambil yang itu, ini uangnya.</div></div></div><div class="sec-card"><div class="sec-h">Dialog 4B · Bertanya Arah &amp; Transportasi ke Toko Buku</div><div class="full-wrap"><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Putar Dialog Penuh</button></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Budi:</strong><span class="hz">请问，北京大书店在哪儿？</span><span class="py">Qǐngwèn, Běijīng dà shūdiàn zài nǎr?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l01.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 1</button></div><div class="exp">Permisi, Toko Buku Besar Beijing di mana ya?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Pak Wang:</strong><span class="hz">在医院那边，不在这里。</span><span class="py">Zài yīyuàn nàbiān, bú zài zhèlǐ.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l02.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 2</button></div><div class="exp">Di sebelah rumah sakit sana, bukan di sini.</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Budi:</strong><span class="hz">请问怎么去？可以坐出租车吗？</span><span class="py">Qǐngwèn zěnme qù? Kěyǐ zuò chūzūchē ma?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l03.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 3</button></div><div class="exp">Permisi, ke sananya naik apa? Bisa naik taksi?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Pak Wang:</strong><span class="hz">可以！坐出租车十分钟到。</span><span class="py">Kěyǐ! Zuò chūzūchē shí fēnzhōng dào.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l04.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 4</button></div><div class="exp">Bisa! Naik taksi 10 menit sampai.</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Budi:</strong><span class="hz">坐出租车多少钱？</span><span class="py">Zuò chūzūchē duōshao qián?</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l05.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 5</button></div><div class="exp">Naik taksi berapa uangnya?</div></div><div class="track"><div class="track-top"><div><strong style="color:var(--red);margin-right:6px;">Pak Wang:</strong><span class="hz">不贵，二十块钱。</span><span class="py">Bú guì, èrshí kuài qián.</span></div><button class="btn" onclick="playDrill(this,'audio/drill-u04-dlg2-l06.mp3',false)"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Baris 6</button></div><div class="exp">Nggak mahal, 20 yuan.</div></div></div></div>
+    
+    <div class="pagenav"><a href="drill-unit-03.html">← Unit 03</a><a href="index.html">Daftar</a><a href="drill-unit-05.html">Unit 05 →</a></div>
+    <div class="foot">© 2026 Meilinguo · <a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Intensive Drill &amp; Practice (300 Soal)</div>
+  </div>
+  <script>
+    var SPEED = 1;
+    try { SPEED = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+    var player = new Audio();
+    var STOP_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+    var session = 0;
+    var cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+    var queue = null;
+    var mediaTarget = null;
+
+    function cardOf(btn) { return btn ? btn.closest('.card, .track') : null; }
+    function titleOf(card) {
+      if (!card) return 'Meilinguo Audio';
+      var hz = card.querySelector('.hz'), py = card.querySelector('.py'), spk = card.querySelector('.spk');
+      if (hz) return hz.textContent.trim() + (py ? ' ' + py.textContent.trim() : '');
+      if (spk) return spk.textContent.trim();
+      return 'Meilinguo Audio';
+    }
+    function setMedia(title, target) {
+      mediaTarget = target;
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Meilinguo · HSK 1 Vocab Master' });
+          navigator.mediaSession.setActionHandler('play', function () { if (mediaTarget) mediaTarget.play().catch(function () {}); });
+          navigator.mediaSession.setActionHandler('pause', function () { if (mediaTarget) mediaTarget.pause(); });
+          navigator.mediaSession.setActionHandler('stop', function () { stopAll(); document.querySelectorAll('audio').forEach(function (a) { a.pause(); }); });
+        } catch (e) {}
+      }
+    }
+    function resetUI() {
+      document.querySelectorAll('.card.playing').forEach(function (c) {
+        c.classList.remove('playing');
+        var f = c.querySelector('.prog-fill'); if (f) f.style.width = '0';
+      });
+      document.querySelectorAll('.btn[data-label]').forEach(function (b) { b.innerHTML = b.dataset.label; });
+      var pa = document.querySelector('.play-all');
+      if (pa && pa.dataset.label) pa.innerHTML = pa.dataset.label;
+    }
+    function stopAll() {
+      session++;
+      queue = null;
+      player.pause();
+      cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+      resetUI();
+    }
+    function startPlay(btn, src, times) {
+      session++;
+      var my = session;
+      document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+      resetUI();
+      cur = { btn: btn, card: cardOf(btn), src: src, playsLeft: times, totalPlays: times };
+      if (cur.card) cur.card.classList.add('playing');
+      if (btn) { if (!btn.dataset.label) btn.dataset.label = btn.innerHTML; btn.innerHTML = STOP_ICON + ' Stop'; }
+      player.src = src;
+      player.playbackRate = SPEED;
+      setMedia(titleOf(cur.card), player);
+      player.play().catch(function () {});
+      player.onended = function () {
+        if (my !== session) return;
+        cur.playsLeft--;
+        if (cur.playsLeft > 0) {
+          setTimeout(function () {
+            if (my !== session) return;
+            player.currentTime = 0;
+            player.playbackRate = SPEED;
+            player.play().catch(function () {});
+          }, 550);
+        } else if (queue) {
+          nextInQueue();
+        } else {
+          stopAll();
+        }
+      };
+    }
+    player.ontimeupdate = function () {
+      if (!cur.card || !player.duration) return;
+      var done = cur.totalPlays - cur.playsLeft;
+      var frac = (done + player.currentTime / player.duration) / cur.totalPlays;
+      var f = cur.card.querySelector('.prog-fill'); if (!f) { var p = document.createElement('div'); p.className = 'prog'; p.innerHTML = '<div class="prog-fill"></div>'; cur.card.appendChild(p); f = p.firstChild; }
+      if (f) f.style.width = Math.min(100, frac * 100) + '%';
+    };
+    function togglePlay(btn, src, times) {
+      if (cur.btn === btn) { stopAll(); return; }
+      queue = null;
+      startPlay(btn, src, times);
+    }
+    function playTwice(btn, src) { togglePlay(btn, src, 2); }
+    function playLine(btn, src) { togglePlay(btn, src, 1); }
+    function playAll(allBtn) {
+      if (queue) { stopAll(); return; }
+      var items = [];
+      document.querySelectorAll('.card .btn').forEach(function (b) {
+        var m = /playTwice\(this,'([^']+)'\)/.exec(b.getAttribute('onclick') || '');
+        if (m) items.push({ btn: b, src: m[1] });
+      });
+      if (!items.length) return;
+      if (!allBtn.dataset.label) allBtn.dataset.label = allBtn.innerHTML;
+      queue = { items: items, idx: -1, allBtn: allBtn };
+      nextInQueue();
+    }
+    function nextInQueue() {
+      if (!queue) { stopAll(); return; }
+      queue.idx++;
+      if (queue.idx >= queue.items.length) { stopAll(); return; }
+      var item = queue.items[queue.idx];
+      var card = cardOf(item.btn);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var keep = queue;
+      startPlay(item.btn, item.src, 2);
+      queue = keep;
+      keep.allBtn.innerHTML = STOP_ICON + ' Stop';
+    }
+    function applySpeed() {
+      document.querySelectorAll('.speed-btn').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.speed) === SPEED);
+      });
+      player.playbackRate = SPEED;
+      document.querySelectorAll('audio').forEach(function (a) { a.playbackRate = SPEED; });
+    }
+    document.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        SPEED = parseFloat(b.dataset.speed);
+        try { localStorage.setItem('meilinguo-speed', String(SPEED)); } catch (e) {}
+        applySpeed();
+      });
+    });
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () {
+        session++; queue = null; player.pause();
+        cur = { btn: null, card: null, src: null, playsLeft: 0, totalPlays: 1 };
+        resetUI();
+        a.playbackRate = SPEED;
+        var h1 = document.querySelector('h1');
+        setMedia(h1 ? h1.textContent.trim() : 'Meilinguo Audio', a);
+      });
+    });
+    applySpeed();
+  
+    var repeat2x = true;
+    function playDrill(btn, src, allowRepeat) { togglePlay(btn, src, (allowRepeat && repeat2x) ? 2 : 1); }
+    function toggleRepeat(btn) {
+      repeat2x = !repeat2x;
+      btn.classList.toggle('active', repeat2x);
+      btn.textContent = repeat2x ? 'Putar 2\u00d7: ON' : 'Putar 2\u00d7: OFF';
+    }
+    function toggleTr(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var open = el.classList.toggle('open');
+      btn.textContent = open ? 'Sembunyikan Transkrip' : 'Lihat Transkrip';
+    }
+    function setMode(mode, btn) {
+      document.body.classList.remove('mode-hide', 'mode-hz', 'mode-full');
+      document.body.classList.add('mode-' + mode);
+      document.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+</script>
+</body>
+</html>
