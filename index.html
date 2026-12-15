@@ -129,6 +129,17 @@
   #search { padding-left: 46px; }
   html.dark .search-ic { color: #FF8585; }
   .day-num .ic { width: 20px; height: 20px; }
+
+  .cat-nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px; margin: 0 -2px 14px; background: rgba(253,248,238,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); scrollbar-width: none; }
+  .cat-nav::-webkit-scrollbar { display: none; }
+  .cat-pill { flex-shrink: 0; background: #fff; color: #B4101F; border: 1.5px solid #F3C6CC; border-radius: 99px; padding: 9px 16px; min-height: 42px; display: inline-flex; align-items: center; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; text-decoration: none; box-shadow: 0 1px 3px rgba(59,18,9,.05); }
+  .cat-pill:active { transform: scale(.97); }
+  .cat-pill.active { background: #B4101F; color: #fff; border-color: #B4101F; box-shadow: 0 3px 10px rgba(180,16,31,.28); }
+  h2[id] { scroll-margin-top: 74px; }
+  html { scroll-behavior: smooth; }
+  html.dark .cat-nav { background: rgba(24,16,12,.92); }
+  html.dark .cat-pill { background: #2A1D17; color: #FF8585; border-color: #5C3038; box-shadow: none; }
+  html.dark .cat-pill.active { background: #B4101F; color: #fff; border-color: #B4101F; }
 </style>
 </head>
 <body>
@@ -145,8 +156,16 @@
       <div class="speed-bar"><span class="lbl">Kecepatan</span><button class="speed-btn" data-speed="0.5">0.5×</button><button class="speed-btn" data-speed="0.75">0.75×</button><button class="speed-btn" data-speed="1">1×</button><button class="speed-btn" data-speed="1.25">1.25×</button></div>
       <div id="search-results"></div>
     </div>
+    <nav class="cat-nav" aria-label="Kategori modul">
+      <a class="cat-pill active" href="#kata">300 Kata</a>
+      <a class="cat-pill" href="#dialog">Dialog</a>
+      <a class="cat-pill" href="#listening">Listening</a>
+      <a class="cat-pill" href="#tes">Tes Akhir</a>
+      <a class="cat-pill" href="#modul03">Modul 03</a>
+      <a class="cat-pill" href="#drill">Drill 300</a>
+    </nav>
     <div class="note"><b>Cara pakai:</b> buka bagian yang sedang kamu pelajari di buku, pencet tombol play, dengarkan, lalu tirukan. Audio di sini sama dengan audio di buku (QR &amp; link di PDF mengarah ke halaman ini).</div>
-    <h2>30 Hari · 300 Kata</h2>
+    <h2 id="kata">30 Hari · 300 Kata</h2>
     <p class="section-sub">Sepuluh kata per hari, urut persis seperti di buku.</p>
     <div class="day-grid">
       <a class="day-card" href="hari-01.html"><span class="day-num">1</span><span class="day-txt"><span class="day-title">Sapaan & Kalimat Pertama</span><span class="day-sub">10 kata &bull; 你好 (nǐ hǎo), 我 (wǒ), 你 (nǐ) &hellip;</span></span><span class="chev">›</span></a>
@@ -180,7 +199,7 @@
       <a class="day-card" href="hari-29.html"><span class="day-num">29</span><span class="day-txt"><span class="day-title">Perjalanan & Tempat</span><span class="day-sub">10 kata &bull; 超市 (chāoshì), 认识 (rènshi), 书店 (shūdiàn) &hellip;</span></span><span class="chev">›</span></a>
       <a class="day-card" href="hari-30.html"><span class="day-num">30</span><span class="day-txt"><span class="day-title">Perjalanan & Tempat</span><span class="day-sub">10 kata &bull; 学习 (xuéxí), 出租车 (chūzūchē), 到 (dào) &hellip;</span></span><span class="chev">›</span></a>
     </div>
-    <h2>Dialog</h2>
+    <h2 id="dialog">Dialog</h2>
     <p class="section-sub">Dengarkan dialog utuh dulu, lalu ulang per baris sambil menirukan.</p>
     <div class="day-grid">
       <a class="day-card" href="dialog-01.html"><span class="day-num">D1</span><span class="day-txt"><span class="day-title">Pagi di Kelas Mandarin Baru</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
@@ -189,7 +208,7 @@
       <a class="day-card" href="dialog-04.html"><span class="day-num">D4</span><span class="day-txt"><span class="day-title">Cek Jam, Cuaca & Kondisi Teman</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
       <a class="day-card" href="dialog-05.html"><span class="day-num">D5</span><span class="day-txt"><span class="day-title">Telepon Ajakan Makan & Rencana Pergi</span><span class="day-sub">dialog utuh + per baris</span></span><span class="chev">›</span></a>
     </div>
-    <h2>Listening Checkpoint</h2>
+    <h2 id="listening">Listening Checkpoint</h2>
     <p class="section-sub">Kerjakan 8 soal di buku sambil memutar audionya, transkrip bisa dibuka setelah menjawab.</p>
     <div class="day-grid">
       <a class="day-card" href="listening-01.html"><span class="day-num">L1</span><span class="day-txt"><span class="day-title">Checkpoint 01</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
@@ -198,13 +217,13 @@
       <a class="day-card" href="listening-04.html"><span class="day-num">L4</span><span class="day-txt"><span class="day-title">Checkpoint 04</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
       <a class="day-card" href="listening-05.html"><span class="day-num">L5</span><span class="day-txt"><span class="day-title">Checkpoint 05</span><span class="day-sub">8 soal listening + transkrip</span></span><span class="chev">›</span></a>
     </div>
-    <h2>Tes Akhir</h2>
+    <h2 id="tes">Tes Akhir</h2>
     <p class="section-sub">10 soal listening penutup HSK 1.</p>
     <div class="day-grid">
       <a class="day-card" href="final-test.html"><span class="day-num"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg></span><span class="day-txt"><span class="day-title">Audio Tes Akhir HSK 1 Master</span><span class="day-sub">10 soal listening + transkrip</span></span><span class="chev">›</span></a>
     </div>
 
-    <h2>Modul 03 · Listening &amp; Reading</h2>
+    <h2 id="modul03">Modul 03 · Listening &amp; Reading</h2>
     <p class="section-sub">Dialog dan cerita mini 10 unit + evaluasi akhir. Teks bisa disembunyikan untuk latihan listening murni.</p>
     <div class="day-grid">
       <a class="day-card" href="m03-u01-listen.html"><span class="day-num">L1</span><span class="day-txt"><span class="day-title">Di Depan Kelas Bahasa Mandarin</span><span class="day-sub">Listening Unit 01 &bull; dialog per baris</span></span><span class="chev">›</span></a>
@@ -229,7 +248,7 @@
       <a class="day-card" href="m03-u10-story.html"><span class="day-num">C10</span><span class="day-txt"><span class="day-title">我的明天 — Rencana Masa Depanku</span><span class="day-sub">Cerita Mini Unit 10</span></span><span class="chev">›</span></a>
       <a class="day-card" href="m03-eval.html"><span class="day-num"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.42l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94z"/></svg></span><span class="day-txt"><span class="day-title">Evaluasi Akhir Listening</span><span class="day-sub">20 soal &bull; tiap soal diputar 2&times;</span></span><span class="chev">›</span></a>
     </div>
-    <h2>Drill 300 Soal</h2>
+    <h2 id="drill">Drill 300 Soal</h2>
     <p class="section-sub">Latihan intensif format HSK 3.0 — warm-up telinga, 5 unit listening &amp; dialog, dan speed drill.</p>
     <div class="day-grid">
       <a class="day-card" href="drill-warmup.html"><span class="day-num">W</span><span class="day-txt"><span class="day-title">Warm-Up Lab · Kalibrasi Telinga</span><span class="day-sub">12 pasang minimal-pair + 10 soal tes telinga</span></span><span class="chev">›</span></a>
@@ -421,5 +440,29 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(runSearch, 120);
     });
-  </script></body>
+  </script>
+  <script>
+  (function () {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
+    var secs = pills.map(function (p) { return document.querySelector(p.getAttribute('href')); });
+    function setActive(i) {
+      pills.forEach(function (p, j) { p.classList.toggle('active', i === j); });
+      var pill = pills[i];
+      if (pill) pill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.scrollY + 120, cur = 0;
+        secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+        setActive(cur);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
+</body>
 </html>
