@@ -153,6 +153,11 @@
   .continue-card .cc-sub { font-size: 13px; color: rgba(255,255,255,.82); margin-top: 2px; }
   .continue-card .cc-go { margin-left: auto; background: #fff; color: #B4101F; font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 13.5px; padding: 10px 16px; border-radius: 99px; flex-shrink: 0; }
   html.dark .done-check { border-color: #18100C; }
+
+  .cat-section { display: none; }
+  .cat-section.show { display: block; animation: catFade .25s ease; }
+  @keyframes catFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .cat-section h2 { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -469,29 +474,7 @@
       searchTimer = setTimeout(runSearch, 120);
     });
   </script>
-  <script>
-  (function () {
-    var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
-    var secs = pills.map(function (p) { return document.querySelector(p.getAttribute('href')); });
-    function setActive(i) {
-      pills.forEach(function (p, j) { p.classList.toggle('active', i === j); });
-      var pill = pills[i];
-      if (pill) pill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    }
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var y = window.scrollY + 120, cur = 0;
-        secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
-        setActive(cur);
-      });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-  </script>
+
 
   <script>
   (function () {
@@ -513,6 +496,56 @@
       document.getElementById('cc-sub').textContent = 'Terakhir dibuka · sudah ' + done + ' dari ' + cards.length + ' halaman';
       cc.classList.add('show');
     }
+  })();
+  </script>
+  <script>
+  (function () {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
+    // kelompokkan isi per kategori: dari h2 ber-id sampai sebelum h2 berikutnya / footer
+    pills.forEach(function (pill) {
+      var head = document.querySelector(pill.getAttribute('href'));
+      if (!head) return;
+      var sec = document.createElement('div');
+      sec.className = 'cat-section';
+      sec.id = 'sec-' + head.id;
+      head.parentNode.insertBefore(sec, head);
+      var node = head;
+      while (node && !(node !== head && node.nodeType === 1 && (node.tagName === 'H2' || node.classList.contains('foot')))) {
+        var next = node.nextSibling;
+        sec.appendChild(node);
+        node = next;
+      }
+    });
+    function show(id, scroll) {
+      pills.forEach(function (pill) {
+        var on = pill.getAttribute('href') === '#' + id;
+        pill.classList.toggle('active', on);
+        if (on) pill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      });
+      var sec = document.getElementById('sec-' + id);
+      if (sec) sec.classList.add('show');
+      document.querySelectorAll('.cat-section').forEach(function (s) {
+        if (s.id !== 'sec-' + id) s.classList.remove('show');
+      });
+      if (scroll) {
+        var nav = document.querySelector('.cat-nav');
+        window.scrollTo({ top: nav.offsetTop - 8, behavior: 'smooth' });
+      }
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        show(pill.getAttribute('href').slice(1), true);
+      });
+    });
+    var start = (location.hash || '').slice(1);
+    var valid = pills.some(function (p) { return p.getAttribute('href') === '#' + start; });
+    show(valid ? start : 'kata', false);
+    window.addEventListener('hashchange', function () {
+      var id = (location.hash || '').slice(1);
+      if (pills.some(function (p) { return p.getAttribute('href') === '#' + id; })) show(id, false);
+    });
   })();
   </script>
 </body>
