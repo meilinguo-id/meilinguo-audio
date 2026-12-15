@@ -507,20 +507,32 @@
         document.body.classList.remove('mp-open');
         return;
       }
-      var a = act.a, title = 'Meilinguo Audio', sub = '';
+      var a = act.a, title = 'Meilinguo Audio', sub = '', anchorEl = null;
       if (act.kind === 'review' && revQueue[revIdx]) {
         var w = revQueue[revIdx];
-        title = w.h + ' ' + w.p;
-        sub = 'Ulangan acak · ' + (revIdx + 1) + ' dari ' + revQueue.length + ' kata · ' + w.a;
+        title = w.h;
+        sub = 'Ulangan acak · ' + (revIdx + 1) + ' dari ' + revQueue.length + ' kata';
+        anchorEl = document.querySelector('.fav-list .card.playing');
       } else if (act.kind === 'player' && cur.card) {
-        title = titleOf(cur.card);
-        var idEl = cur.card.querySelector('.id');
-        sub = idEl ? idEl.textContent.trim() : '';
-        if (queue) sub = (sub ? sub + ' · ' : '') + 'Putar Semua ' + (queue.idx + 1) + '/' + queue.items.length;
+        var hzEl = cur.card.querySelector('.hz');
+        var nameEl = cur.card.querySelector('.t-name, .spk');
+        title = hzEl ? hzEl.textContent.trim() : (nameEl ? nameEl.textContent.trim() : 'Meilinguo Audio');
+        if (queue) sub = 'Putar Semua ' + (queue.idx + 1) + '/' + queue.items.length;
+        anchorEl = cur.card;
       } else {
         var h1 = document.querySelector('h1');
         title = h1 ? h1.textContent.trim() : title;
         sub = 'Audio dialog / listening';
+        anchorEl = a;
+      }
+      /* mini-player hanya muncul kalau kartu/elemen yang bunyi lagi tidak terlihat */
+      if (anchorEl) {
+        var r = anchorEl.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          mp.classList.remove('show');
+          document.body.classList.remove('mp-open');
+          return;
+        }
       }
       mpTitle.textContent = title;
       mpSub.textContent = sub;
