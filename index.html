@@ -157,7 +157,7 @@
   .cat-section { display: none; }
   .cat-section.show { display: block; animation: catFade .25s ease; }
   @keyframes catFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .cat-section h2 { margin-top: 8px; }
+  .cat-section > h2:first-child { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -175,13 +175,10 @@
       <div id="search-results"></div>
     </div>
     <a class="continue-card" id="continue-card" href="#"><div><div class="cc-lbl">Lanjutkan belajar</div><div class="cc-title" id="cc-title"></div><div class="cc-sub" id="cc-sub"></div></div><span class="cc-go">Buka →</span></a>
-    <nav class="cat-nav" aria-label="Kategori modul">
-      <a class="cat-pill active" href="#kata">300 Kata</a>
-      <a class="cat-pill" href="#dialog">Dialog</a>
-      <a class="cat-pill" href="#listening">Listening</a>
-      <a class="cat-pill" href="#tes">Tes Akhir</a>
-      <a class="cat-pill" href="#modul03">Modul 03</a>
-      <a class="cat-pill" href="#drill">Drill 300</a>
+    <nav class="cat-nav" aria-label="Kategori buku">
+      <a class="cat-pill active" href="#vocab">Vocab Master</a>
+      <a class="cat-pill" href="#modul03">Reading &amp; Listening</a>
+      <a class="cat-pill" href="#drill">Drill 300 Soal</a>
     </nav>
     <div class="note"><b>Cara pakai:</b> buka bagian yang sedang kamu pelajari di buku, pencet tombol play, dengarkan, lalu tirukan. Audio di sini sama dengan audio di buku (QR &amp; link di PDF mengarah ke halaman ini).</div>
     <h2 id="kata">30 Hari · 300 Kata</h2>
@@ -502,15 +499,18 @@
   (function () {
     var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
     // kelompokkan isi per kategori: dari h2 ber-id sampai sebelum h2 berikutnya / footer
-    pills.forEach(function (pill) {
-      var head = document.querySelector(pill.getAttribute('href'));
+    var STARTS = { vocab: 'kata', modul03: 'modul03', drill: 'drill' };
+    var ORDER = ['vocab', 'modul03', 'drill'];
+    ORDER.forEach(function (key, i) {
+      var head = document.getElementById(STARTS[key]);
       if (!head) return;
+      var stopHead = i + 1 < ORDER.length ? document.getElementById(STARTS[ORDER[i + 1]]) : null;
       var sec = document.createElement('div');
       sec.className = 'cat-section';
-      sec.id = 'sec-' + head.id;
+      sec.id = 'sec-' + key;
       head.parentNode.insertBefore(sec, head);
       var node = head;
-      while (node && !(node !== head && node.nodeType === 1 && (node.tagName === 'H2' || node.classList.contains('foot')))) {
+      while (node && node !== stopHead && !(node.nodeType === 1 && node.classList && node.classList.contains('foot'))) {
         var next = node.nextSibling;
         sec.appendChild(node);
         node = next;
@@ -541,7 +541,7 @@
     });
     var start = (location.hash || '').slice(1);
     var valid = pills.some(function (p) { return p.getAttribute('href') === '#' + start; });
-    show(valid ? start : 'kata', false);
+    show(valid ? start : 'vocab', false);
     window.addEventListener('hashchange', function () {
       var id = (location.hash || '').slice(1);
       if (pills.some(function (p) { return p.getAttribute('href') === '#' + id; })) show(id, false);
