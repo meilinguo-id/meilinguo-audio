@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speed Drill · Format Baru HSK 3.0 · Audio Meilinguo</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap');
+:root { --cream:#FDF8EE; --white:#FFF; --red:#B4101F; --ink:#231815; --muted:#665952; --border:#E4DDD2; --gold:#9E6800; --gold-soft:#FCF6E8; --gold-b:#E6D4B4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--cream); color:var(--ink); padding:16px; line-height:1.5; }
+.wrap { max-width:740px; margin:0 auto; }
+.top { background:var(--red); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+.kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:#FFE199; text-transform:uppercase; }
+h1 { font-size:20px; font-weight:800; margin-top:4px; }
+.sub { font-size:13px; opacity:0.92; margin-top:4px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px; }
+.ctrl-lbl { font-size:12px; font-weight:700; color:var(--muted); margin-right:4px; }
+.btn { border:1px solid var(--border); background:var(--cream); color:var(--ink); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+.card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+.sec-h { font-size:13px; font-weight:800; color:var(--red); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid #EFE7DA; }
+.track { display:flex; flex-direction:column; gap:6px; padding:10px 12px; background:var(--cream); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; }
+.track-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.t-name { font-size:13px; font-weight:800; color:var(--ink); }
+.t-btns { display:flex; gap:6px; align-items:center; }
+.play-btn { background:var(--red); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.tr-btn { background:var(--white); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+.transcript { display:none; background:var(--white); border:1px solid var(--gold-b); border-radius:8px; padding:8px 10px; font-size:13px; }
+.transcript.open { display:block; }
+.hz { font-family:'Noto Sans SC',sans-serif; font-weight:700; font-size:15px; }
+.py { font-family:'Quicksand','Andika',sans-serif; font-weight:600; color:var(--muted); font-size:12.5px; margin-left:6px; }
+.exp { font-size:12px; color:var(--muted); margin-top:4px; }
+.ans-tag { display:inline-block; background:var(--red); color:#fff; border-radius:5px; padding:1px 6px; font-size:11px; font-weight:800; margin-right:6px; }
+.nav { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.nav a { text-decoration:none; font-size:12px; font-weight:700; color:var(--red); background:var(--white); border:1px solid var(--border); border-radius:8px; padding:6px 10px; }
+.ftr { text-align:center; font-size:12px; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="kicker">HSK 1 DRILL 300 SOAL · HAL. 46</div>
+      <h1>Speed Drill · Format Baru HSK 3.0</h1>
+      <div class="sub">10 Soal Listening Part 2 Tempo Standar 1.0× HSK 3.0</div>
+    </div>
+    <div class="controls">
+      <span class="ctrl-lbl">Kecepatan:</span>
+      <button class="btn spd-btn" onclick="setSpeed(0.75, this)">0.75× Latihan</button>
+      <button class="btn spd-btn active" onclick="setSpeed(1.0, this)">1.0× Standar HSK 3.0</button>
+      <button class="btn active" onclick="toggleRepeat(this)" style="margin-left:auto;">Putar 2× Otomatis: ON</button>
+    </div>
+    <div class="card"><div class="sec-h">Speed Listening Part 2 ★ Format Baru HSK 3.0 (No. 1–10)</div><div style="margin-bottom:10px;"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-all.mp3', false)">▶ Putar Non-Stop No. 1–10</button></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 01</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q01.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-1', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-1"><span class="ans-tag">C</span><span class="hz">请问，书店在医院外边吗？</span><span class="py">Qǐngwèn, shūdiàn zài yīyuàn wàibian ma?</span><div class="exp">Pertanyaan ya/tidak lokasi (在…外边吗) dijawab konfirmasi 对，在医院外边。</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 02</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q02.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-2', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-2"><span class="ans-tag">C</span><span class="hz">这件漂亮的衣服多少钱？</span><span class="py">Zhè jiàn piàoliang de yīfu duōshao qián?</span><div class="exp">多少钱 menanyakan harga → dijawab nominal 两百八十块 (280 yuan).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 03</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q03.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-3', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-3"><span class="ans-tag">B</span><span class="hz">你明天上午怎么去学校？</span><span class="py">Nǐ míngtiān shàngwǔ zěnme qù xuéxiào?</span><div class="exp">怎么去 menanyakan cara transportasi → 我坐出租车去 (naik taksi).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 04</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q04.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-4', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-4"><span class="ans-tag">A</span><span class="hz">今天外边的天气怎么样？</span><span class="py">Jīntiān wàibian de tiānqì zěnmeyàng?</span><div class="exp">天气怎么样 menanyakan kondisi cuaca → 有点儿冷，下雨了。</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 05</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q05.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-5', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-5"><span class="ans-tag">A</span><span class="hz">凯文，你现在正在做什么呢？</span><span class="py">Kǎiwén, nǐ xiànzài zhèngzài zuò shénme ne?</span><div class="exp">正在做什么 menanyakan aksi yang sedang berlangsung → 我正在写汉字呢。</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 06</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q06.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-6', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-6"><span class="ans-tag">B</span><span class="hz">王医生什么时候下班？</span><span class="py">Wáng yīshēng shénme shíhou xiàbān?</span><div class="exp">什么时候 menanyakan waktu → 下午六点下班 (pukul 18.00).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 07</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q07.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-7', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-7"><span class="ans-tag">C</span><span class="hz">你家里有几口人？</span><span class="py">Nǐ jiā lǐ yǒu jǐ kǒu rén?</span><div class="exp">几口人 menanyakan jumlah anggota keluarga → 有四口人。</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 08</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q08.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-8', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-8"><span class="ans-tag">C</span><span class="hz">对不起，我没听见你的电话！</span><span class="py">Duìbuqǐ, wǒ méi tīngjiàn nǐ de diànhuà!</span><div class="exp">Balasan alami untuk 对不起 (maaf) adalah 没关系，没事！(tidak apa-apa), bukan 不客气!</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 09</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q09.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-9', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-9"><span class="ans-tag">A</span><span class="hz">这本汉语书是谁的？</span><span class="py">Zhè běn Hànyǔ shū shì shéi de?</span><div class="exp">谁的 menanyakan pemilik → 是新同学李梅的。</div></div></div><div class="track"><div class="track-top"><span class="t-name">Speed L2 No. 10</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/speed-q10.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-sp-10', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-sp-10"><span class="ans-tag">B</span><span class="hz">中午我们去吃饺子，好吗？</span><span class="py">Zhōngwǔ wǒmen qù chī jiǎozi, hǎo ma?</span><div class="exp">Ajakan …好吗? dijawab persetujuan/penolakan → 好，我非常爱吃饺子！</div></div></div></div>
+    <div class="nav"><a href="warmup.html">Warm-Up</a><a href="unit-01.html">Unit 01</a><a href="unit-02.html">Unit 02</a><a href="unit-03.html">Unit 03</a><a href="unit-04.html">Unit 04</a><a href="unit-05.html">Unit 05</a><a href="speed.html">Speed 3.0</a></div>
+    <div class="ftr">© 2026 Meilinguo · audio.meilinguo.site · HSK 1 Intensive Drill &amp; Practice (300 Soal)</div>
+  </div>
+  <script>
+let currentAudio = null;
+let playbackRate = 1.0;
+let repeat2x = true;
+
+function setSpeed(r, btn) {
+  playbackRate = r;
+  document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (currentAudio) currentAudio.playbackRate = playbackRate;
+}
+function toggleRepeat(btn) {
+  repeat2x = !repeat2x;
+  btn.classList.toggle('active', repeat2x);
+  btn.textContent = repeat2x ? 'Putar 2× Otomatis: ON' : 'Putar 2× Otomatis: OFF';
+}
+function playTrack(src, allowRepeat) {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  let playsLeft = (allowRepeat && repeat2x) ? 2 : 1;
+  const run = () => {
+    const a = new Audio(src);
+    a.playbackRate = playbackRate;
+    currentAudio = a;
+    a.onended = () => {
+      playsLeft--;
+      if (playsLeft > 0) setTimeout(run, 900);
+    };
+    a.play();
+  };
+  run();
+}
+function toggleTr(id, btn) {
+  const el = document.getElementById(id);
+  const open = el.classList.toggle('open');
+  btn.textContent = open ? 'Tutup Transkrip' : 'Lihat Transkrip';
+}
+</script>
+</body>
+</html>

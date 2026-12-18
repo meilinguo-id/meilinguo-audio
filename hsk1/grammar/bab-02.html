@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Grammar Bab 02 — Negasi, Kata Bantu Modal &amp; Kata Kerja Pisah | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 18px 14px 40px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 5px; line-height: 1.2; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .player-box { background: #fff; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .player-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #665952; }
+  .spd-btn { background: #FAF3E6; color: #231815; border: 1px solid #E4DDD2; border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .spd-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  audio { width: 100%; }
+  .pat-sec { margin-bottom: 16px; }
+  .pat-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pat-no { background: #B4101F; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pat-t { font-size: 14.5px; font-weight: 800; color: #231815; }
+  .card { background: #fff; border: 1px solid #E4DDD2; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #B4101F; margin-top: 2px; }
+  .id { font-size: 13px; color: #665952; margin-top: 2px; line-height: 1.38; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+  .btn.playing { background: #231815; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .nav-link { background: #fff; border: 1px solid #E4DDD2; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #231815; text-decoration: none; }
+  .foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 GRAMMAR · BAB 02</span>
+    </div>
+    <h1>Audio Bab 2: Negasi, Kata Bantu Modal &amp; Kata Kerja Pisah</h1>
+    <p class="sub">Membedakan 不 vs 没, perintah &amp; larangan 不要, 5 modal HSK 1, serta 8 kata kerja pisah (离合词) — Suara native Putonghua (Xiaoxiao) untuk seluruh contoh kalimat Bab 2.</p>
+
+    <div class="player-box">
+      <div class="player-head">
+        <strong style="font-size:13.5px;">Putar Semua Contoh Bab 2</strong>
+        <div class="speed-wrap">
+          <span>Kecepatan:</span>
+          <button class="spd-btn" onclick="setSpeed(0.75, this)">0.75× Pelan</button>
+          <button class="spd-btn active" onclick="setSpeed(1.0, this)">1.0× Normal</button>
+        </div>
+      </div>
+      <audio id="main-audio" controls preload="none" src="/audio/hsk1/grammar/bab-02.mp3"></audio>
+    </div>
+
+    
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 06</span>
+                <span class="pat-t">Negasi “不” vs “没(有)”</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我今天不去商店。</div>
+                        <div class="py">Wǒ jīntiān bú qù shāngdiàn.</div>
+                        <div class="id">Hari ini saya tidak pergi ke toko.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p06-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我没有中文书。</div>
+                        <div class="py">Wǒ méiyǒu Zhōngwén shū.</div>
+                        <div class="id">Saya tidak punya buku Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p06-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">昨天他没来看电影。</div>
+                        <div class="py">Zuótiān tā méi lái kàn diànyǐng.</div>
+                        <div class="id">Kemarin dia tidak datang menonton film.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p06-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 07</span>
+                <span class="pat-t">Kalimat Perintah, Larangan &amp; Ajakan</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">请坐，请喝茶！</div>
+                        <div class="py">Qǐng zuò, qǐng hē chá!</div>
+                        <div class="id">Silakan duduk, silakan minum teh!</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p07-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">现在上课，不要说话！</div>
+                        <div class="py">Xiànzài shàngkè, búyào shuōhuà!</div>
+                        <div class="id">Sekarang masuk kelas, jangan berbicara!</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p07-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我们下午去买水果吧。</div>
+                        <div class="py">Wǒmen xiàwǔ qù mǎi shuǐguǒ ba.</div>
+                        <div class="id">Sore nanti kita pergi beli buah yuk.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p07-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 08</span>
+                <span class="pat-t">Modal Kemampuan &amp; Izin: 会 · 能 · 可以</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我会说一点儿汉语。</div>
+                        <div class="py">Wǒ huì shuō yìdiǎnr Hànyǔ.</div>
+                        <div class="id">Saya bisa berbicara sedikit Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p08-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">明天会下雨吗？</div>
+                        <div class="py">Míngtiān huì xià yǔ ma?</div>
+                        <div class="id">Apakah besok akan turun hujan?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p08-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我能坐这儿吗？ / 你可以坐这儿。</div>
+                        <div class="py">Wǒ néng zuò zhèr ma? / Nǐ kěyǐ zuò zhèr.</div>
+                        <div class="id">Boleh saya duduk di sini? / Kamu boleh duduk di sini.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p08-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 09</span>
+                <span class="pat-t">Modal Keinginan &amp; Kebutuhan: 想 vs 要</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我想去中国学习汉语。</div>
+                        <div class="py">Wǒ xiǎng qù Zhōngguó xuéxí Hànyǔ.</div>
+                        <div class="id">Saya ingin pergi ke Tiongkok belajar Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p09-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我要买两件衣服。</div>
+                        <div class="py">Wǒ yào mǎi liǎng jiàn yīfu.</div>
+                        <div class="id">Saya mau membeli dua potong baju.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p09-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我要一杯牛奶，谢谢。</div>
+                        <div class="py">Wǒ yào yì bēi niúnǎi, xièxie.</div>
+                        <div class="id">Saya pesan segelas susu, terima kasih.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p09-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 10</span>
+                <span class="pat-t">8 Kata Kerja Pisah Resmi HSK 1 (离合词)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我们八点上汉语课。</div>
+                        <div class="py">Wǒmen bā diǎn shàng Hànyǔ kè.</div>
+                        <div class="id">Kami jam 8 masuk kelas bahasa Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p10-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">妈妈晚上十一点睡觉。</div>
+                        <div class="py">Māma wǎnshang shíyī diǎn shuìjiào.</div>
+                        <div class="id">Ibu tidur pukul 11 malam.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p10-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我去医院看病。</div>
+                        <div class="py">Wǒ qù yīyuàn kànbìng.</div>
+                        <div class="id">Saya pergi ke rumah sakit periksa dokter.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p10-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+
+    <div class="nav-row">
+      <a class="nav-link" href="bab-01.html">← Bab 1</a>
+      <a class="nav-link" href="bab-03.html">Bab 3 →</a>
+    </div>
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Grammar Cheat Sheet (HSK 3.0)</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+    let activeBtn = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mainA = document.getElementById('main-audio');
+      if (mainA) mainA.playbackRate = rate;
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function playClip(src, btn) {
+      if (activeAudio) {
+        activeAudio.pause();
+        if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.textContent = '▶ Putar'; }
+      }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      activeBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '❚❚ Putar';
+      a.onended = () => {
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Putar';
+        activeAudio = null;
+        activeBtn = null;
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

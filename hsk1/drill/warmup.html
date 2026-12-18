@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warm-Up Lab · Kalibrasi Telinga · Audio Meilinguo</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap');
+:root { --cream:#FDF8EE; --white:#FFF; --red:#B4101F; --ink:#231815; --muted:#665952; --border:#E4DDD2; --gold:#9E6800; --gold-soft:#FCF6E8; --gold-b:#E6D4B4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--cream); color:var(--ink); padding:16px; line-height:1.5; }
+.wrap { max-width:740px; margin:0 auto; }
+.top { background:var(--red); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+.kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:#FFE199; text-transform:uppercase; }
+h1 { font-size:20px; font-weight:800; margin-top:4px; }
+.sub { font-size:13px; opacity:0.92; margin-top:4px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px; }
+.ctrl-lbl { font-size:12px; font-weight:700; color:var(--muted); margin-right:4px; }
+.btn { border:1px solid var(--border); background:var(--cream); color:var(--ink); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+.card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+.sec-h { font-size:13px; font-weight:800; color:var(--red); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid #EFE7DA; }
+.track { display:flex; flex-direction:column; gap:6px; padding:10px 12px; background:var(--cream); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; }
+.track-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.t-name { font-size:13px; font-weight:800; color:var(--ink); }
+.t-btns { display:flex; gap:6px; align-items:center; }
+.play-btn { background:var(--red); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.tr-btn { background:var(--white); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+.transcript { display:none; background:var(--white); border:1px solid var(--gold-b); border-radius:8px; padding:8px 10px; font-size:13px; }
+.transcript.open { display:block; }
+.hz { font-family:'Noto Sans SC',sans-serif; font-weight:700; font-size:15px; }
+.py { font-family:'Quicksand','Andika',sans-serif; font-weight:600; color:var(--muted); font-size:12.5px; margin-left:6px; }
+.exp { font-size:12px; color:var(--muted); margin-top:4px; }
+.ans-tag { display:inline-block; background:var(--red); color:#fff; border-radius:5px; padding:1px 6px; font-size:11px; font-weight:800; margin-right:6px; }
+.nav { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.nav a { text-decoration:none; font-size:12px; font-weight:700; color:var(--red); background:var(--white); border:1px solid var(--border); border-radius:8px; padding:6px 10px; }
+.ftr { text-align:center; font-size:12px; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="kicker">HSK 1 DRILL 300 SOAL · HAL. 4</div>
+      <h1>Warm-Up Lab · Kalibrasi Telinga</h1>
+      <div class="sub">12 Pasang Jebakan Indonesia + 10 Soal Tes Telinga</div>
+    </div>
+    <div class="controls">
+      <span class="ctrl-lbl">Kecepatan:</span>
+      <button class="btn spd-btn" onclick="setSpeed(0.75, this)">0.75× Latihan</button>
+      <button class="btn spd-btn active" onclick="setSpeed(1.0, this)">1.0× Standar HSK 3.0</button>
+      <button class="btn active" onclick="toggleRepeat(this)" style="margin-left:auto;">Putar 2× Otomatis: ON</button>
+    </div>
+    <div class="card"><div class="sec-h">12 Pasang Kontras Minimal-Pair</div><div class="track"><div class="track-top"><span class="t-name">Pasang 01: <span class="hz">买</span> <span class="py">mǎi</span> vs <span class="hz">卖</span> <span class="py">mài</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp01.mp3', false)">▶ Putar</button></div><div class="exp">membeli (nada 3) ≠ menjual (nada 4) · Jebakan belanja: beda nada = lawan kata!</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 02: <span class="hz">睡觉</span> <span class="py">shuìjiào</span> vs <span class="hz">水饺</span> <span class="py">shuǐjiǎo</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp02.mp3', false)">▶ Putar</button></div><div class="exp">tidur (4-4) ≠ pangsit rebus (3-3→2-3) · Cek konteks: malam/kamar vs makan/restoran.</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 03: <span class="hz">十</span> <span class="py">shí</span> vs <span class="hz">四</span> <span class="py">sì</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp03.mp3', false)">▶ Putar</button></div><div class="exp">sepuluh (lidah gulung) ≠ empat (lidah datar) · sh = lidah ditekuk ke atas; s = ujung lidah rata.</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 04: <span class="hz">爸</span> <span class="py">bà</span> vs <span class="hz">怕</span> <span class="py">pà</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp04.mp3', false)">▶ Putar</button></div><div class="exp">ayah (tanpa embusan) ≠ takut (embusan kuat) · b tidak mengembuskan udara; p terasa di telapak.</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 05: <span class="hz">大</span> <span class="py">dà</span> vs <span class="hz">他</span> <span class="py">tā</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp05.mp3', false)">▶ Putar</button></div><div class="exp">besar (tanpa embusan) ≠ dia L (embusan kuat) · d lembut di gigi; t berembus tegas.</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 06: <span class="hz">哥</span> <span class="py">gē</span> vs <span class="hz">课</span> <span class="py">kè</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp06.mp3', false)">▶ Putar</button></div><div class="exp">kakak L (tanpa embusan) ≠ pelajaran (embusan kuat) · Bedakan 大哥 (kakak) vs 上课 (masuk kelas).</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 07: <span class="hz">七</span> <span class="py">qī</span> vs <span class="hz">吃</span> <span class="py">chī</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp07.mp3', false)">▶ Putar</button></div><div class="exp">tujuh (embus halus) ≠ makan (lidah gulung) · q = bibir datar; ch = lidah ditekuk ke langit-langit.</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 08: <span class="hz">书</span> <span class="py">shū</span> vs <span class="hz">四</span> <span class="py">sì</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp08.mp3', false)">▶ Putar</button></div><div class="exp">buku (nada 1) ≠ empat (nada 4) · Bedakan 看书 (baca buku) vs 四本 (empat jilid).</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 09: <span class="hz">几点</span> <span class="py">jǐ diǎn</span> vs <span class="hz">几天</span> <span class="py">jǐ tiān</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp09.mp3', false)">▶ Putar</button></div><div class="exp">jam berapa ≠ berapa hari · diǎn = jam; tiān = hari — sering tertukar di Listening!</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 10: <span class="hz">喝茶</span> <span class="py">hē chá</span> vs <span class="hz">喝水</span> <span class="py">hē shuǐ</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp10.mp3', false)">▶ Putar</button></div><div class="exp">minum teh ≠ minum air · Fokus suku kata terakhir: chá (nada 2) vs shuǐ (nada 3).</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 11: <span class="hz">不</span> <span class="py">bù / bú</span> vs <span class="hz">没</span> <span class="py">méi</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp11.mp3', false)">▶ Putar</button></div><div class="exp">tidak (kebiasaan/mau) ≠ tidak punya / belum · 不 berubah bú sebelum nada 4 (不要 búyào).</div></div><div class="track"><div class="track-top"><span class="t-name">Pasang 12: <span class="hz">看书</span> <span class="py">kànshū</span> vs <span class="hz">看见</span> <span class="py">kànjiàn</span></span><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-mp12.mp3', false)">▶ Putar</button></div><div class="exp">membaca buku ≠ melihat (hasil) · 看 saja belum tentu selesai; 看见 berarti terlihat.</div></div></div><div class="card"><div class="sec-h">Tes Pemanasan Telinga (W01–W10)</div><div style="margin-bottom:10px;"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-all.mp3', false)">▶ Putar Semua W01–W10</button></div><div class="track"><div class="track-top"><span class="t-name">Soal W01 · Dengar kata kerjanya — apa maksud pembicara?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q01.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-1', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-1"><span class="ans-tag">A</span><span class="hz">我想卖这个杯子。</span><span class="py">Wǒ xiǎng mài zhège bēizi.</span><div class="exp">卖 (mài, nada 4) = menjual, bukan 买 (mǎi, nada 3 = membeli).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W02 · Pukul berapa dan kegiatan apa yang disebut?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q02.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-2', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-2"><span class="ans-tag">C</span><span class="hz">晚上十点他要睡觉了。</span><span class="py">Wǎnshang shí diǎn tā yào shuìjiào le.</span><div class="exp">十点 (shí diǎn = jam 10) dan 睡觉 (shuìjiào = tidur).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W03 · Berapa orang yang pergi ke restoran?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q03.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-3', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-3"><span class="ans-tag">B</span><span class="hz">四个人去饭店吃面条儿。</span><span class="py">Sì ge rén qù fàndiàn chī miàntiáor.</span><div class="exp">四 (sì, lidah datar, nada 4) = empat, bukan 十 (shí = 10).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W04 · Apa yang ada pada sore hari ini?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q04.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-4', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-4"><span class="ans-tag">B</span><span class="hz">今天下午有汉语课。</span><span class="py">Jīntiān xiàwǔ yǒu Hànyǔ kè.</span><div class="exp">课 (kè, berembus k-) = pelajaran/kelas.</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W05 · Berapa apel yang dibeli adik perempuan?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q05.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-5', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-5"><span class="ans-tag">A</span><span class="hz">妹妹买了七个苹果。</span><span class="py">Mèimei mǎi le qī ge píngguǒ.</span><div class="exp">七 (qī, nada 1) = tujuh buah apel.</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W06 · Apa yang ditanyakan pembicara?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q06.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-6', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-6"><span class="ans-tag">C</span><span class="hz">你去北京几天？</span><span class="py">Nǐ qù Běijīng jǐ tiān?</span><div class="exp">几天 (jǐ tiān) menanyakan jumlah hari, bukan 几点 (jam berapa).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W07 · Minuman apa yang disukai ayah di pagi hari?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q07.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-7', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-7"><span class="ans-tag">C</span><span class="hz">爸爸早上爱喝热茶。</span><span class="py">Bàba zǎoshang ài hē rè chá.</span><div class="exp">热茶 (rè chá) = teh panas; bukan 水 (air) atau 牛奶 (susu).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W08 · Apa situasi yang dialami pembicara?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q08.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-8', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-8"><span class="ans-tag">B</span><span class="hz">我没看见他的手机。</span><span class="py">Wǒ méi kànjiàn tā de shǒujī.</span><div class="exp">没看见 (méi kànjiàn) = tidak melihat (hasil penglihatan).</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W09 · Bagaimana nada 不 dan maksud kalimat ini?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q09.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-9', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-9"><span class="ans-tag">A</span><span class="hz">老师不要冷牛奶。</span><span class="py">Lǎoshī búyào lěng niúnǎi.</span><div class="exp">不要 (búyào, sandhi 4+4→2+4) = tidak mau/jangan.</div></div></div><div class="track"><div class="track-top"><span class="t-name">Soal W10 · Apa ajakan pembicara pada siang hari?</span><div class="t-btns"><button class="play-btn" onclick="playTrack('/audio/hsk1/drill/warmup-q10.mp3', true)">▶ Putar</button><button class="tr-btn" onclick="toggleTr('tr-w-10', this)">Lihat Transkrip</button></div></div><div class="transcript" id="tr-w-10"><span class="ans-tag">A</span><span class="hz">中午我们吃饺子吧。</span><span class="py">Zhōngwǔ wǒmen chī jiǎozi ba.</span><div class="exp">吃饺子 (chī jiǎozi) = makan pangsit, bukan 睡觉 (tidur).</div></div></div></div>
+    <div class="nav"><a href="warmup.html">Warm-Up</a><a href="unit-01.html">Unit 01</a><a href="unit-02.html">Unit 02</a><a href="unit-03.html">Unit 03</a><a href="unit-04.html">Unit 04</a><a href="unit-05.html">Unit 05</a><a href="speed.html">Speed 3.0</a></div>
+    <div class="ftr">© 2026 Meilinguo · audio.meilinguo.site · HSK 1 Intensive Drill &amp; Practice (300 Soal)</div>
+  </div>
+  <script>
+let currentAudio = null;
+let playbackRate = 1.0;
+let repeat2x = true;
+
+function setSpeed(r, btn) {
+  playbackRate = r;
+  document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (currentAudio) currentAudio.playbackRate = playbackRate;
+}
+function toggleRepeat(btn) {
+  repeat2x = !repeat2x;
+  btn.classList.toggle('active', repeat2x);
+  btn.textContent = repeat2x ? 'Putar 2× Otomatis: ON' : 'Putar 2× Otomatis: OFF';
+}
+function playTrack(src, allowRepeat) {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  let playsLeft = (allowRepeat && repeat2x) ? 2 : 1;
+  const run = () => {
+    const a = new Audio(src);
+    a.playbackRate = playbackRate;
+    currentAudio = a;
+    a.onended = () => {
+      playsLeft--;
+      if (playsLeft > 0) setTimeout(run, 900);
+    };
+    a.play();
+  };
+  run();
+}
+function toggleTr(id, btn) {
+  const el = document.getElementById(id);
+  const open = el.classList.toggle('open');
+  btn.textContent = open ? 'Tutup Transkrip' : 'Lihat Transkrip';
+}
+</script>
+</body>
+</html>

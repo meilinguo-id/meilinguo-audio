@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Grammar Bab 05 — Waktu, Tanggal, Jam &amp; Kata Keterangan | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 18px 14px 40px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 5px; line-height: 1.2; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .player-box { background: #fff; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .player-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #665952; }
+  .spd-btn { background: #FAF3E6; color: #231815; border: 1px solid #E4DDD2; border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .spd-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  audio { width: 100%; }
+  .pat-sec { margin-bottom: 16px; }
+  .pat-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pat-no { background: #B4101F; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pat-t { font-size: 14.5px; font-weight: 800; color: #231815; }
+  .card { background: #fff; border: 1px solid #E4DDD2; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #B4101F; margin-top: 2px; }
+  .id { font-size: 13px; color: #665952; margin-top: 2px; line-height: 1.38; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+  .btn.playing { background: #231815; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .nav-link { background: #fff; border: 1px solid #E4DDD2; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #231815; text-decoration: none; }
+  .foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 GRAMMAR · BAB 05</span>
+    </div>
+    <h1>Audio Bab 5: Waktu, Tanggal, Jam &amp; Kata Keterangan</h1>
+    <p class="sub">Urutan besar → kecil, jam vs durasi, posisi keterangan waktu, serta kata keterangan 都/也/还/再 — Suara native Putonghua (Xiaoxiao) untuk seluruh contoh kalimat Bab 5.</p>
+
+    <div class="player-box">
+      <div class="player-head">
+        <strong style="font-size:13.5px;">Putar Semua Contoh Bab 5</strong>
+        <div class="speed-wrap">
+          <span>Kecepatan:</span>
+          <button class="spd-btn" onclick="setSpeed(0.75, this)">0.75× Pelan</button>
+          <button class="spd-btn active" onclick="setSpeed(1.0, this)">1.0× Normal</button>
+        </div>
+      </div>
+      <audio id="main-audio" controls preload="none" src="/audio/hsk1/grammar/bab-05.mp3"></audio>
+    </div>
+
+    
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 21</span>
+                <span class="pat-t">Tanggal &amp; Hari (Urutan Besar → Kecil)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">二零二六年五月八号星期五</div>
+                        <div class="py">èr líng èr liù nián wǔ yuè bā hào xīngqīwǔ</div>
+                        <div class="id">Jumat, 8 Mei 2026 (tahun dibaca angka per angka)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p21-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">今天九月十日，星期天。</div>
+                        <div class="py">Jīntiān jiǔ yuè shí rì, xīngqītiān.</div>
+                        <div class="id">Hari ini 10 September, hari Minggu.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p21-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">明年八月我去北京。</div>
+                        <div class="py">Míngnián bā yuè wǒ qù Běijīng.</div>
+                        <div class="id">Bulan Agustus tahun depan saya ke Beijing.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p21-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 22</span>
+                <span class="pat-t">Jam, Menit &amp; Beda 点 vs 小时</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">现在上午九点零五分。</div>
+                        <div class="py">Xiànzài shàngwǔ jiǔ diǎn líng wǔ fēn.</div>
+                        <div class="id">Sekarang pukul 09.05 pagi.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p22-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我晚上六点半下班。</div>
+                        <div class="py">Wǒ wǎnshang liù diǎn bàn xiàbān.</div>
+                        <div class="id">Saya pulang kerja pukul 6.30 malam.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p22-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我学习了两个小时汉语。</div>
+                        <div class="py">Wǒ xuéxí le liǎng gè xiǎoshí Hànyǔ.</div>
+                        <div class="id">Saya belajar Mandarin selama 2 jam.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p22-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 23</span>
+                <span class="pat-t">Posisi Keterangan Waktu + 前 &amp; 后</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我明天上午去医院。</div>
+                        <div class="py">Wǒ míngtiān shàngwǔ qù yīyuàn.</div>
+                        <div class="id">Besok pagi saya pergi ke rumah sakit.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p23-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">下午三点前我们回家。</div>
+                        <div class="py">Xiàwǔ sān diǎn qián wǒmen huí jiā.</div>
+                        <div class="id">Sebelum jam 3 sore kami pulang ke rumah.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p23-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">下课后我去商店买面包。</div>
+                        <div class="py">Xiàkè hòu wǒ qù shāngdiàn mǎi miànbāo.</div>
+                        <div class="id">Setelah selesai kelas saya ke toko beli roti.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p23-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 24</span>
+                <span class="pat-t">Kata Keterangan Wajib Sebelum Kerja: 都 · 也 · 还 · 再</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我们都是中学生。</div>
+                        <div class="py">Wǒmen dōu shì zhōngxuéshēng.</div>
+                        <div class="id">Kami semua adalah murid SMP/SMA.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p24-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">他喜欢喝茶，我也喜欢喝茶。</div>
+                        <div class="py">Tā xǐhuan hē chá, wǒ yě xǐhuan hē chá.</div>
+                        <div class="id">Dia suka minum teh, saya juga suka minum teh.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p24-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">今天太晚了，明天再来吧。</div>
+                        <div class="py">Jīntiān tài wǎn le, míngtiān zài lái ba.</div>
+                        <div class="id">Hari ini terlalu malam, besok datang lagi ya.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p24-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 25</span>
+                <span class="pat-t">Kalimat Majemuk Sejajar (……，也/还……)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我爸爸是医生，妈妈也是医生。</div>
+                        <div class="py">Wǒ bàba shì yīshēng, māma yě shì yīshēng.</div>
+                        <div class="id">Ayah saya dokter, ibu juga dokter.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p25-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">这儿的水果很便宜，也很好吃。</div>
+                        <div class="py">Zhèr de shuǐguǒ hěn piányi, yě hěn hǎochī.</div>
+                        <div class="id">Buah di sini murah, juga sangat enak.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p25-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">他会说汉语，还会写汉字。</div>
+                        <div class="py">Tā huì shuō Hànyǔ, hái huì xiě Hànzì.</div>
+                        <div class="id">Dia bisa bicara Mandarin, dan masih/juga bisa menulis Hanzi.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p25-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+
+    <div class="nav-row">
+      <a class="nav-link" href="bab-04.html">← Bab 4</a>
+      <a class="nav-link" href="bab-06.html">Bab 6 →</a>
+    </div>
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Grammar Cheat Sheet (HSK 3.0)</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+    let activeBtn = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mainA = document.getElementById('main-audio');
+      if (mainA) mainA.playbackRate = rate;
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function playClip(src, btn) {
+      if (activeAudio) {
+        activeAudio.pause();
+        if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.textContent = '▶ Putar'; }
+      }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      activeBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '❚❚ Putar';
+      a.onended = () => {
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Putar';
+        activeAudio = null;
+        activeBtn = null;
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

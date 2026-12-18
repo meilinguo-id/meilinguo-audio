@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 10 Story — Rencana Masa Depanku | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 44px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; gap: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tb-lbl { font-size: 11.5px; font-weight: 800; color: #665952; text-transform: uppercase; letter-spacing: 0.4px; }
+  .chip { border: 1px solid #DDD3C5; background: #FAF3E6; color: #231815; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .chip.active { background: #B4101F; color: #FFFFFF; border-color: #B4101F; }
+  .player-box { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .player-box strong { font-size: 13.5px; color: #231815; display: block; margin-bottom: 6px; }
+  audio { width: 100%; }
+  .card { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-main { flex: 1; min-width: 0; }
+  .spk { font-size: 11.5px; font-weight: 800; color: #B4101F; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.55; color: #231815; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #9E6800; margin-top: 3px; line-height: 1.4; }
+  .id { font-size: 13px; color: #665952; margin-top: 3px; line-height: 1.42; }
+  .btn { background: #B4101F; color: #FFFFFF; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+  .btn:hover { background: #8C0B17; }
+  .hidden-msg { display: none; font-size: 13px; color: #665952; font-style: italic; }
+  body.mode-hide .hz, body.mode-hide .py, body.mode-hide .id { display: none; }
+  body.mode-hide .hidden-msg { display: block; }
+  body.mode-hz .py, body.mode-hz .id { display: none; }
+  details { margin-top: 6px; font-size: 13px; color: #665952; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body class="mode-hz">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 LISTENING &amp; READING · CERITA UNIT 10</span>
+    </div>
+    <h1>我的明天 — Rencana Masa Depanku</h1>
+    <p class="sub">Default tampilan Hanzi Bersih (Anti-Tongkat Pinyin). Klik &#x27;Hanzi + Pinyin&#x27; hanya bila ingin mengecek bacaan atau shadowing.</p>
+    
+        
+    <div class="toolbar">
+      <div class="tb-group">
+        <span class="tb-lbl">Kecepatan:</span>
+        <button class="chip spd-btn" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="chip spd-btn active" onclick="setSpeed(1.0, this)">1.0×</button>
+        <button class="chip spd-btn" onclick="setSpeed(1.15, this)">1.15×</button>
+      </div>
+      <div class="tb-group">
+        <span class="tb-lbl">Teks:</span>
+        <button class="chip mode-btn " onclick="setMode('hide', this)">Sembunyikan</button>
+        <button class="chip mode-btn active" onclick="setMode('hz', this)">Hanzi Saja</button>
+        <button class="chip mode-btn " onclick="setMode('full', this)">Hanzi + Pinyin</button>
+      </div>
+    </div>
+    
+        <div class="player-box">
+          <strong>Putar Cerita Penuh — 我的明天 (Rencana Masa Depanku):</strong>
+          <audio controls preload="none" src="/audio/hsk1/listening-reading/unit-10-story-full.mp3"></audio>
+        </div>
+        
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ①</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">我在北京学习汉语很多个月了。现在，我认识很多中国朋友，会说汉语，也会读中文书和听中文歌。</div>
+                <div class="py">Wǒ zài Běijīng xuéxí Hànyǔ hěn duō gè yuè le. Xiànzài, wǒ rènshi hěn duō Zhōngguó péngyou, huì shuō Hànyǔ, yě huì dú Zhōngwén shū hé tīng Zhōngwén gē.</div>
+                <div class="id">Aku sudah belajar bahasa Mandarin di Beijing berbulan-bulan. Sekarang, aku mengenal banyak teman Tiongkok, bisa berbicara Mandarin, membaca buku Mandarin, dan mendengar lagu Mandarin.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-10-story-p01.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ②</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">星期六和星期日，我在学校前边的书店工作四个小时。工作不太忙，我可以多说汉语，也认识了很多大学生和老师。</div>
+                <div class="py">Xīngqīliù hé xīngqīrì, wǒ zài xuéxiào qiánbian de shūdiàn gōngzuò sì gè xiǎoshí. Gōngzuò bú tài máng, wǒ kěyǐ duō shuō Hànyǔ, yě rènshi le hěn duō dàxuéshēng hé lǎoshī.</div>
+                <div class="id">Sabtu dan Minggu, aku bekerja 4 jam di toko buku depan kampus. Kerjanya tidak terlalu sibuk, aku bisa banyak berbicara Mandarin dan mengenal banyak mahasiswa serta guru.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-10-story-p02.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ③</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">明年，我想回印尼，在一个中国大公司工作。李梅和安娜说：“凯文，明年我们坐飞机去印尼看你，吃印尼菜！”我真高兴！</div>
+                <div class="py">Míngnián, wǒ xiǎng huí Yìnní, zài yí gè Zhōngguó dà gōngsī gōngzuò. Lǐ Méi hé Ānnà shuō: “Kǎiwén, míngnián wǒmen zuò fēijī qù Yìnní kàn nǐ, chī Yìnní cài!” Wǒ zhēn gāoxìng!</div>
+                <div class="id">Tahun depan, aku ingin pulang ke Indonesia dan bekerja di sebuah perusahaan besar Tiongkok. Li Mei dan Anna berkata: &#x27;Kevin, tahun depan kami naik pesawat ke Indonesia menemuimu dan makan masakan Indonesia!&#x27; Aku sungguh bahagia!</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-10-story-p03.mp3', 1)">▶ Putar</button>
+            </div>
+            
+        
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Listening &amp; Reading Practice</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = rate; });
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function setMode(mode, btn) {
+      document.body.classList.remove('mode-hide', 'mode-hz', 'mode-full');
+      document.body.classList.add('mode-' + mode);
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function playClip(src, repeat) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      let count = 0;
+      a.onended = () => {
+        count++;
+        if (count < repeat) {
+          setTimeout(() => {
+            a.playbackRate = currentRate;
+            a.play();
+          }, 600);
+        }
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 05 Story — Sarapan dan Makan Siang di Tiongkok | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 44px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; gap: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tb-lbl { font-size: 11.5px; font-weight: 800; color: #665952; text-transform: uppercase; letter-spacing: 0.4px; }
+  .chip { border: 1px solid #DDD3C5; background: #FAF3E6; color: #231815; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .chip.active { background: #B4101F; color: #FFFFFF; border-color: #B4101F; }
+  .player-box { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .player-box strong { font-size: 13.5px; color: #231815; display: block; margin-bottom: 6px; }
+  audio { width: 100%; }
+  .card { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-main { flex: 1; min-width: 0; }
+  .spk { font-size: 11.5px; font-weight: 800; color: #B4101F; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.55; color: #231815; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #9E6800; margin-top: 3px; line-height: 1.4; }
+  .id { font-size: 13px; color: #665952; margin-top: 3px; line-height: 1.42; }
+  .btn { background: #B4101F; color: #FFFFFF; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+  .btn:hover { background: #8C0B17; }
+  .hidden-msg { display: none; font-size: 13px; color: #665952; font-style: italic; }
+  body.mode-hide .hz, body.mode-hide .py, body.mode-hide .id { display: none; }
+  body.mode-hide .hidden-msg { display: block; }
+  body.mode-hz .py, body.mode-hz .id { display: none; }
+  details { margin-top: 6px; font-size: 13px; color: #665952; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body class="mode-hz">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 LISTENING &amp; READING · CERITA UNIT 05</span>
+    </div>
+    <h1>中国人的早饭和午饭 — Sarapan dan Makan Siang di Tiongkok</h1>
+    <p class="sub">Default tampilan Hanzi Bersih (Anti-Tongkat Pinyin). Klik &#x27;Hanzi + Pinyin&#x27; hanya bila ingin mengecek bacaan atau shadowing.</p>
+    
+        
+    <div class="toolbar">
+      <div class="tb-group">
+        <span class="tb-lbl">Kecepatan:</span>
+        <button class="chip spd-btn" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="chip spd-btn active" onclick="setSpeed(1.0, this)">1.0×</button>
+        <button class="chip spd-btn" onclick="setSpeed(1.15, this)">1.15×</button>
+      </div>
+      <div class="tb-group">
+        <span class="tb-lbl">Teks:</span>
+        <button class="chip mode-btn " onclick="setMode('hide', this)">Sembunyikan</button>
+        <button class="chip mode-btn active" onclick="setMode('hz', this)">Hanzi Saja</button>
+        <button class="chip mode-btn " onclick="setMode('full', this)">Hanzi + Pinyin</button>
+      </div>
+    </div>
+    
+        <div class="player-box">
+          <strong>Putar Cerita Penuh — 中国人的早饭和午饭 (Sarapan dan Makan Siang di Tiongkok):</strong>
+          <audio controls preload="none" src="/audio/hsk1/listening-reading/unit-05-story-full.mp3"></audio>
+        </div>
+        
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ①</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">到北京后，我非常喜欢吃中国菜！早上，中国朋友喜欢吃包子、鸡蛋，喝牛奶和热茶。</div>
+                <div class="py">Dào Běijīng hòu, wǒ fēicháng xǐhuan chī Zhōngguó cài! Zǎoshang, Zhōngguó péngyou xǐhuan chī bāozi, jīdàn, hē niúnǎi hé rè chá.</div>
+                <div class="id">Setelah tiba di Beijing, aku sangat suka makan masakan Tiongkok! Pagi hari, teman-teman Tiongkok suka makan bakpao, telur, minum susu dan teh hangat.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-05-story-p01.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ②</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">中午十二点，我和李梅去学校前边的饭店吃午饭。这里有饺子、面条儿和米饭，都非常便宜，也很好吃。</div>
+                <div class="py">Zhōngwǔ shí’èr diǎn, wǒ hé Lǐ Méi qù xuéxiào qiánbian de fàndiàn chī wǔfàn. Zhèlǐ yǒu jiǎozi, miàntiáor hé mǐfàn, dōu fēicháng piányi, yě hěn hǎochī.</div>
+                <div class="id">Siang jam 12, aku dan Li Mei pergi ke restoran depan kampus untuk makan siang. Di sini ada jiaozi, mi, dan nasi, semuanya sangat murah dan enak.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-05-story-p02.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ③</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">在印尼我爱吃米饭，很少吃饺子。现在，我非常爱吃中国饺子！晚上回家，我还会做饭，吃一点儿水果和苹果。</div>
+                <div class="py">Zài Yìnní wǒ ài chī mǐfàn, hěn shǎo chī jiǎozi. Xiànzài, wǒ fēicháng ài chī Zhōngguó jiǎozi! Wǎnshang huí jiā, wǒ hái huì zuò fàn, chī yìdiǎnr shuǐguǒ hé píngguǒ.</div>
+                <div class="id">Di Indonesia aku suka makan nasi dan jarang makan jiaozi. Sekarang aku sangat suka jiaozi Tiongkok! Malam pulang ke rumah, aku juga bisa memasak dan makan sedikit buah serta apel.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-05-story-p03.mp3', 1)">▶ Putar</button>
+            </div>
+            
+        
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Listening &amp; Reading Practice</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = rate; });
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function setMode(mode, btn) {
+      document.body.classList.remove('mode-hide', 'mode-hz', 'mode-full');
+      document.body.classList.add('mode-' + mode);
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function playClip(src, repeat) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      let count = 0;
+      a.onended = () => {
+        count++;
+        if (count < repeat) {
+          setTimeout(() => {
+            a.playbackRate = currentRate;
+            a.play();
+          }, 600);
+        }
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

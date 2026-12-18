@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Fondasi 1 — 4 Nada &amp; Tone Sandhi | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 40px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 12px; font-weight: 700; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #685B54; margin-bottom: 18px; }
+  .player-box { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  audio { width: 100%; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #E5DBD0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 14px; font-weight: 700; color: #B4101F; }
+  .id { font-size: 14px; color: #685B54; margin-top: 2px; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+  .spk { font-size: 12px; font-weight: 800; color: #B4101F; margin-bottom: 2px; }
+  details { margin-top: 6px; font-size: 13px; color: #685B54; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; color: #685B54; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">FONDASI 1 · 4 NADA &amp; SANDHI</span>
+    </div>
+    <h1>Audio 4 Nada Mandarin &amp; Tone Sandhi</h1>
+    <p class="sub">Dengarkan kontras 4 nada dasar dan perubahan nada alami Putonghua (Xiaoxiao) sebelum mulai Hari 01.</p>
+    <div class="player-box">
+      <strong>Putar Semua Berurutan (Fondasi 1 Lengkap):</strong>
+      <audio controls preload="none" src="/audio/hsk1/vocab/fondasi-nada.mp3"></audio>
+    </div>
+    <div class="spk" style="margin:18px 0 8px;">BAGIAN 1 · PETA 4 NADA MANDARIN &amp; NADA NETRAL</div>
+            <div class="card">
+              <div>
+                <div class="spk">Nada 1 · Datar</div>
+                <div class="hz">妈</div>
+                <div class="py">mā · ibu (tinggi, stabil, datar)</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-01-n1.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Nada 2 · Naik</div>
+                <div class="hz">麻</div>
+                <div class="py">má · rami (naik seperti bertanya)</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-02-n2.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Nada 3 · Rendah</div>
+                <div class="hz">马</div>
+                <div class="py">mǎ · kuda (turun rendah lalu naik pelan)</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-03-n3.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Nada 4 · Tegas</div>
+                <div class="hz">骂</div>
+                <div class="py">mà · marah (turun tajam &amp; singkat)</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-04-n4.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Kontras 4 Nada</div>
+                <div class="hz">妈 · 麻 · 马 · 骂</div>
+                <div class="py">mā · má · mǎ · mà</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-05-all4.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Nada Netral</div>
+                <div class="hz">吗 · 谢谢 · 妈妈</div>
+                <div class="py">ma · xièxie · māma</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-06-netral.mp3')">▶ 2×</button>
+            </div>
+            <div class="spk" style="margin:18px 0 8px;">BAGIAN 2 · 3 ATURAN PERUBAHAN NADA (TONE SANDHI)</div>
+            <div class="card">
+              <div>
+                <div class="spk">Aturan 1 (3+3 → 2+3)</div>
+                <div class="hz">你好 · 很好 · 可以</div>
+                <div class="py">ní hǎo · hén hǎo · kéyǐ</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-07-s1.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Aturan 2 (不 → bú)</div>
+                <div class="hz">不是 · 不要 · 不客气</div>
+                <div class="py">bú shì · búyào · bú kèqi</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-08-s2.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Aturan 3 (一 → yí / yì)</div>
+                <div class="hz">一个 · 一下 · 一天 · 一本</div>
+                <div class="py">yí gè · yíxià · yì tiān · yì běn</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-09-s3.mp3')">▶ 2×</button>
+            </div>
+            
+            <div class="card">
+              <div>
+                <div class="spk">Nada 3 Setengah</div>
+                <div class="hz">老师 · 好吃</div>
+                <div class="py">lǎoshī · hǎochī</div>
+              </div>
+              <button class="btn" onclick="playTwice('/audio/hsk1/vocab/fn-10-half3.mp3')">▶ 2×</button>
+            </div>
+            
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Vocab Master</div>
+  </div>
+  
+  <script>
+    function playTwice(src) {
+      const a = new Audio(src);
+      let count = 0;
+      a.onended = () => {
+        count++;
+        if (count < 2) { setTimeout(() => a.play(), 550); }
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

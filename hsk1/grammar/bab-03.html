@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Grammar Bab 03 — Semua Pola Kalimat Tanya (3 Tipe &amp; 11 Kata Tanya) | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 18px 14px 40px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 5px; line-height: 1.2; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .player-box { background: #fff; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .player-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #665952; }
+  .spd-btn { background: #FAF3E6; color: #231815; border: 1px solid #E4DDD2; border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .spd-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  audio { width: 100%; }
+  .pat-sec { margin-bottom: 16px; }
+  .pat-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pat-no { background: #B4101F; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pat-t { font-size: 14.5px; font-weight: 800; color: #231815; }
+  .card { background: #fff; border: 1px solid #E4DDD2; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #B4101F; margin-top: 2px; }
+  .id { font-size: 13px; color: #665952; margin-top: 2px; line-height: 1.38; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+  .btn.playing { background: #231815; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .nav-link { background: #fff; border: 1px solid #E4DDD2; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #231815; text-decoration: none; }
+  .foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 GRAMMAR · BAB 03</span>
+    </div>
+    <h1>Audio Bab 3: Semua Pola Kalimat Tanya (3 Tipe &amp; 11 Kata Tanya)</h1>
+    <p class="sub">Tanya ya/tidak (吗, 呢₁), tanya A-not-A (正反问句), serta 11 kata tanya yang pantang dipindah ke depan — Suara native Putonghua (Xiaoxiao) untuk seluruh contoh kalimat Bab 3.</p>
+
+    <div class="player-box">
+      <div class="player-head">
+        <strong style="font-size:13.5px;">Putar Semua Contoh Bab 3</strong>
+        <div class="speed-wrap">
+          <span>Kecepatan:</span>
+          <button class="spd-btn" onclick="setSpeed(0.75, this)">0.75× Pelan</button>
+          <button class="spd-btn active" onclick="setSpeed(1.0, this)">1.0× Normal</button>
+        </div>
+      </div>
+      <audio id="main-audio" controls preload="none" src="/audio/hsk1/grammar/bab-03.mp3"></audio>
+    </div>
+
+    
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 11</span>
+                <span class="pat-t">Tanya Ya/Tidak “吗” &amp; Tanya Balik “呢”</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">你是中国人吗？</div>
+                        <div class="py">Nǐ shì Zhōngguó rén ma?</div>
+                        <div class="id">Apakah kamu orang Tiongkok?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p11-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我很好，你呢？</div>
+                        <div class="py">Wǒ hěn hǎo, nǐ ne?</div>
+                        <div class="id">Saya baik, kalau kamu?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p11-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你喜欢喝牛奶吗？</div>
+                        <div class="py">Nǐ xǐhuan hē niúnǎi ma?</div>
+                        <div class="id">Apakah kamu suka minum susu?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p11-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 12</span>
+                <span class="pat-t">Tanya Positif–Negatif (A-not-A / 正反问句)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">你是不是大学生？</div>
+                        <div class="py">Nǐ shì bu shì dàxuéshēng?</div>
+                        <div class="id">Apakah kamu mahasiswa (atau bukan)?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p12-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">今天忙不忙？</div>
+                        <div class="py">Jīntiān máng bu máng?</div>
+                        <div class="id">Hari ini sibuk tidak?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p12-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你有没有中文书？</div>
+                        <div class="py">Nǐ yǒu méiyǒu Zhōngwén shū?</div>
+                        <div class="id">Kamu punya buku Mandarin atau tidak?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p12-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 13</span>
+                <span class="pat-t">Kata Tanya Orang, Benda &amp; Pilihan: 谁 · 什么 · 哪</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">他是谁？ / 谁是李老师？</div>
+                        <div class="py">Tā shì shéi? / Shéi shì Lǐ lǎoshī?</div>
+                        <div class="id">Dia siapa? / Siapa Guru Li?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p13-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你想吃什么菜？</div>
+                        <div class="py">Nǐ xiǎng chī shénme cài?</div>
+                        <div class="id">Kamu ingin makan masakan apa?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p13-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你是哪国人？ / 哪些书是你的？</div>
+                        <div class="py">Nǐ shì nǎ guó rén? / Nǎxiē shū shì nǐ de?</div>
+                        <div class="id">Kamu orang negara mana? / Buku mana saja milikmu?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p13-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 14</span>
+                <span class="pat-t">Kata Tanya Jumlah &amp; Usia: 几 · 多少 · 多大</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">你家有几口人？</div>
+                        <div class="py">Nǐ jiā yǒu jǐ kǒu rén?</div>
+                        <div class="id">Keluargamu ada berapa orang?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p14-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你们学校有多少学生？</div>
+                        <div class="py">Nǐmen xuéxiào yǒu duōshao xuésheng?</div>
+                        <div class="id">Sekolah kalian ada berapa banyak murid?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p14-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你女儿今年多大了？</div>
+                        <div class="py">Nǐ nǚ’ér jīnnián duō dà le?</div>
+                        <div class="id">Anak perempuanmu tahun ini umur berapa?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p14-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 15</span>
+                <span class="pat-t">Tanya Cara, Kondisi &amp; Lokasi: 怎么 · 怎么样 · 哪儿</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">这个汉字怎么写？</div>
+                        <div class="py">Zhège Hànzì zěnme xiě?</div>
+                        <div class="id">Hanzi ini bagaimana cara menulisnya?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p15-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">今天天气怎么样？</div>
+                        <div class="py">Jīntiān tiānqì zěnmeyàng?</div>
+                        <div class="id">Cuaca hari ini bagaimana?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p15-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">你在哪儿工作？ / 我的猫呢？</div>
+                        <div class="py">Nǐ zài nǎr gōngzuò? / Wǒ de māo ne?</div>
+                        <div class="id">Kamu bekerja di mana? / Kucing saya di mana?</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p15-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+
+    <div class="nav-row">
+      <a class="nav-link" href="bab-02.html">← Bab 2</a>
+      <a class="nav-link" href="bab-04.html">Bab 4 →</a>
+    </div>
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Grammar Cheat Sheet (HSK 3.0)</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+    let activeBtn = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mainA = document.getElementById('main-audio');
+      if (mainA) mainA.playbackRate = rate;
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function playClip(src, btn) {
+      if (activeAudio) {
+        activeAudio.pause();
+        if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.textContent = '▶ Putar'; }
+      }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      activeBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '❚❚ Putar';
+      a.onended = () => {
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Putar';
+        activeAudio = null;
+        activeBtn = null;
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

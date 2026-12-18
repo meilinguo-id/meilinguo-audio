@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Grammar Bab 08 — Aksi Beruntun, Dua Objek &amp; 10 Jebakan Fatal | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 18px 14px 40px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 5px; line-height: 1.2; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .player-box { background: #fff; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .player-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #665952; }
+  .spd-btn { background: #FAF3E6; color: #231815; border: 1px solid #E4DDD2; border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .spd-btn.active { background: #B4101F; color: #fff; border-color: #B4101F; }
+  audio { width: 100%; }
+  .pat-sec { margin-bottom: 16px; }
+  .pat-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pat-no { background: #B4101F; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pat-t { font-size: 14.5px; font-weight: 800; color: #231815; }
+  .card { background: #fff; border: 1px solid #E4DDD2; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #B4101F; margin-top: 2px; }
+  .id { font-size: 13px; color: #665952; margin-top: 2px; line-height: 1.38; }
+  .btn { background: #B4101F; color: #fff; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+  .btn.playing { background: #231815; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .nav-link { background: #fff; border: 1px solid #E4DDD2; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #231815; text-decoration: none; }
+  .foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 GRAMMAR · BAB 08</span>
+    </div>
+    <h1>Audio Bab 8: Aksi Beruntun, Dua Objek &amp; 10 Jebakan Fatal</h1>
+    <p class="sub">Kalimat beruntun tujuan &amp; transportasi (连动句), kalimat dua objek (双宾语), 7 jenis frasa CTI, &amp; 10 jebakan terbesar — Suara native Putonghua (Xiaoxiao) untuk seluruh contoh kalimat Bab 8.</p>
+
+    <div class="player-box">
+      <div class="player-head">
+        <strong style="font-size:13.5px;">Putar Semua Contoh Bab 8</strong>
+        <div class="speed-wrap">
+          <span>Kecepatan:</span>
+          <button class="spd-btn" onclick="setSpeed(0.75, this)">0.75× Pelan</button>
+          <button class="spd-btn active" onclick="setSpeed(1.0, this)">1.0× Normal</button>
+        </div>
+      </div>
+      <audio id="main-audio" controls preload="none" src="/audio/hsk1/grammar/bab-08.mp3"></audio>
+    </div>
+
+    
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 36</span>
+                <span class="pat-t">Kalimat Aksi Beruntun — Tujuan (连动句 A)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我去超市买水果。</div>
+                        <div class="py">Wǒ qù chāoshì mǎi shuǐguǒ.</div>
+                        <div class="id">Saya pergi ke supermarket (untuk) membeli buah.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p36-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">他来中国学习汉语。</div>
+                        <div class="py">Tā lái Zhōngguó xuéxí Hànyǔ.</div>
+                        <div class="id">Dia datang ke Tiongkok belajar bahasa Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p36-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我们去朋友家玩。</div>
+                        <div class="py">Wǒmen qù péngyou jiā wán.</div>
+                        <div class="id">Kami pergi ke rumah teman bermain.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p36-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 37</span>
+                <span class="pat-t">Kalimat Aksi Beruntun — Transportasi (连动句 B)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">我坐飞机去北京。</div>
+                        <div class="py">Wǒ zuò fēijī qù Běijīng.</div>
+                        <div class="id">Saya naik pesawat pergi ke Beijing.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p37-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">爸爸上午开车去公司。</div>
+                        <div class="py">Bàba shàngwǔ kāichē qù gōngsī.</div>
+                        <div class="id">Ayah pagi menyetir mobil ke kantor.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p37-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">我们坐出租车回学校吧。</div>
+                        <div class="py">Wǒmen zuò chūzūchē huí xuéxiào ba.</div>
+                        <div class="id">Kita naik taksi kembali ke sekolah yuk.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p37-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 38</span>
+                <span class="pat-t">Kalimat Dua Objek: 给 · 问 · 叫 (双宾语句)</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">老师给我们很多汉语书。</div>
+                        <div class="py">Lǎoshī gěi wǒmen hěn duō Hànyǔ shū.</div>
+                        <div class="id">Guru memberi kami banyak buku Mandarin.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p38-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">学生问老师一个问题。</div>
+                        <div class="py">Xuésheng wèn lǎoshī yí gè wèntí.</div>
+                        <div class="id">Murid bertanya kepada guru satu pertanyaan.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p38-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">请给我一杯水。</div>
+                        <div class="py">Qǐng gěi wǒ yì bēi shuǐ.</div>
+                        <div class="id">Tolong beri saya segelas air.</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p38-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 39</span>
+                <span class="pat-t">Peta 7 Jenis Frasa Inti Silabus CTI HSK 3.0</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">爸爸和妈妈 (Gabungan) · 新的电脑 (Penjelas-Inti)</div>
+                        <div class="py">bàba hé māma · xīn de diànnǎo</div>
+                        <div class="id">Ayah dan ibu · komputer yang baru</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p39-e1.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">喝茶 / 买苹果 (Kerja-Objek) · 天气冷 (Subjek-Predikat)</div>
+                        <div class="py">hē chá / mǎi píngguǒ · tiānqì lěng</div>
+                        <div class="id">minum teh / beli apel · cuaca dingin</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p39-e2.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">两本书 (Jumlah) · 在学校 (Depan-Objek) · 桌子上 (Arah)</div>
+                        <div class="py">liǎng běn shū · zài xuéxiào · zhuōzi shàng</div>
+                        <div class="id">dua buku · di sekolah · di atas meja</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p39-e3.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+            <div class="pat-sec">
+              <div class="pat-hdr">
+                <span class="pat-no">POLA 40</span>
+                <span class="pat-t">Red-Alert: 10 Jebakan Terbesar Penutur Indonesia</span>
+              </div>
+              
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 我很忙</div>
+                        <div class="id"><strong>#1 · Sifat tanpa 是</strong> (Hindari: ✗ 我是忙)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r01.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 我今天去</div>
+                        <div class="id"><strong>#2 · Waktu sebelum kerja</strong> (Hindari: ✗ 我去今天)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r02.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 三本书</div>
+                        <div class="id"><strong>#3 · Wajib kata satuan</strong> (Hindari: ✗ 三书)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r03.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 没有</div>
+                        <div class="id"><strong>#4 · Negasi 有 = 没有</strong> (Hindari: ✗ 不有)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r04.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 没买</div>
+                        <div class="id"><strong>#5 · Negasi lampau buang 了</strong> (Hindari: ✗ 没买了)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r05.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 两个</div>
+                        <div class="id"><strong>#6 · Dua + satuan = 两</strong> (Hindari: ✗ 二个)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r06.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 你是谁？</div>
+                        <div class="id"><strong>#7 · Tanpa 吗 ganda</strong> (Hindari: ✗ 你是谁吗？)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r07.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 桌子上</div>
+                        <div class="id"><strong>#8 · Arah di belakang</strong> (Hindari: ✗ 上桌子)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r08.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 说汉语</div>
+                        <div class="id"><strong>#9 · Kata kerja pisah</strong> (Hindari: ✗ 说话汉语)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r09.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+                    <div class="card">
+                      <div>
+                        <div class="hz">✓ 你想什么？</div>
+                        <div class="id"><strong>#10 · Kata tanya tetap</strong> (Hindari: ✗ 什么你想？)</div>
+                      </div>
+                      <button class="btn" onclick="playClip('/audio/hsk1/grammar/p40-r10.mp3', this)">▶ Putar</button>
+                    </div>
+                    
+            </div>
+            
+
+    <div class="nav-row">
+      <a class="nav-link" href="bab-07.html">← Bab 7</a>
+      <span></span>
+    </div>
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Grammar Cheat Sheet (HSK 3.0)</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+    let activeBtn = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mainA = document.getElementById('main-audio');
+      if (mainA) mainA.playbackRate = rate;
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function playClip(src, btn) {
+      if (activeAudio) {
+        activeAudio.pause();
+        if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.textContent = '▶ Putar'; }
+      }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      activeBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '❚❚ Putar';
+      a.onended = () => {
+        btn.classList.remove('playing');
+        btn.textContent = '▶ Putar';
+        activeAudio = null;
+        activeBtn = null;
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 08 Story — Pengalaman Naik Pesawat &amp; Kereta | Meilinguo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 44px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; gap: 10px; }
+  .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
+  .badge { font-size: 11px; font-weight: 800; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
+  h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tb-lbl { font-size: 11.5px; font-weight: 800; color: #665952; text-transform: uppercase; letter-spacing: 0.4px; }
+  .chip { border: 1px solid #DDD3C5; background: #FAF3E6; color: #231815; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .chip.active { background: #B4101F; color: #FFFFFF; border-color: #B4101F; }
+  .player-box { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .player-box strong { font-size: 13.5px; color: #231815; display: block; margin-bottom: 6px; }
+  audio { width: 100%; }
+  .card { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-main { flex: 1; min-width: 0; }
+  .spk { font-size: 11.5px; font-weight: 800; color: #B4101F; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.55; color: #231815; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #9E6800; margin-top: 3px; line-height: 1.4; }
+  .id { font-size: 13px; color: #665952; margin-top: 3px; line-height: 1.42; }
+  .btn { background: #B4101F; color: #FFFFFF; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+  .btn:hover { background: #8C0B17; }
+  .hidden-msg { display: none; font-size: 13px; color: #665952; font-style: italic; }
+  body.mode-hide .hz, body.mode-hide .py, body.mode-hide .id { display: none; }
+  body.mode-hide .hidden-msg { display: block; }
+  body.mode-hz .py, body.mode-hz .id { display: none; }
+  details { margin-top: 6px; font-size: 13px; color: #665952; }
+  summary { cursor: pointer; font-weight: 700; color: #B4101F; }
+  .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #665952; }
+  .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body class="mode-hz">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <span class="badge">HSK 1 LISTENING &amp; READING · CERITA UNIT 08</span>
+    </div>
+    <h1>去北京坐飞机 — Pengalaman Naik Pesawat &amp; Kereta</h1>
+    <p class="sub">Default tampilan Hanzi Bersih (Anti-Tongkat Pinyin). Klik &#x27;Hanzi + Pinyin&#x27; hanya bila ingin mengecek bacaan atau shadowing.</p>
+    
+        
+    <div class="toolbar">
+      <div class="tb-group">
+        <span class="tb-lbl">Kecepatan:</span>
+        <button class="chip spd-btn" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="chip spd-btn active" onclick="setSpeed(1.0, this)">1.0×</button>
+        <button class="chip spd-btn" onclick="setSpeed(1.15, this)">1.15×</button>
+      </div>
+      <div class="tb-group">
+        <span class="tb-lbl">Teks:</span>
+        <button class="chip mode-btn " onclick="setMode('hide', this)">Sembunyikan</button>
+        <button class="chip mode-btn active" onclick="setMode('hz', this)">Hanzi Saja</button>
+        <button class="chip mode-btn " onclick="setMode('full', this)">Hanzi + Pinyin</button>
+      </div>
+    </div>
+    
+        <div class="player-box">
+          <strong>Putar Cerita Penuh — 去北京坐飞机 (Pengalaman Naik Pesawat &amp; Kereta):</strong>
+          <audio controls preload="none" src="/audio/hsk1/listening-reading/unit-08-story-full.mp3"></audio>
+        </div>
+        
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ①</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">去年九月，我坐飞机来中国。我早上九点半坐飞机，坐了七个小时，下午四点半到北京。</div>
+                <div class="py">Qùnián jiǔyuè, wǒ zuò fēijī lái Zhōngguó. Wǒ zǎoshang jiǔ diǎn bàn zuò fēijī, zuò le qī gè xiǎoshí, xiàwǔ sì diǎn bàn dào Běijīng.</div>
+                <div class="id">September tahun lalu, aku naik pesawat datang ke Tiongkok. Aku naik pesawat jam 9.30 pagi, menempuh 7 jam, dan tiba di Beijing pukul 4.30 sore.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-08-story-p01.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ②</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">到北京后，李老师开车来见我，和我去学校。在车上，我看见北京很大，车也很多。</div>
+                <div class="py">Dào Běijīng hòu, Lǐ lǎoshī kāichē lái jiàn wǒ, hé wǒ qù xuéxiào. Zài chē shàng, wǒ kànjiàn Běijīng hěn dà, chē yě hěn duō.</div>
+                <div class="id">Setelah tiba di Beijing, Bu Li menyetir mobil menemuiku dan pergi ke kampus bersamaku. Di dalam mobil, kulihat Beijing sangat besar dan kendaraannya juga banyak.</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-08-story-p02.mp3', 1)">▶ Putar</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-main">
+                <div class="spk">Paragraf ③</div>
+                <div class="hidden-msg">Teks disembunyikan untuk latihan telinga murni.</div>
+                <div class="hz">现在我在学校不坐出租车。明年一月我想和朋友坐火车去玩儿，我觉得坐火车非常好玩儿！</div>
+                <div class="py">Xiànzài wǒ zài xuéxiào bú zuò chūzūchē. Míngnián yīyuè wǒ xiǎng hé péngyou zuò huǒchē qù wánr, wǒ juéde zuò huǒchē fēicháng hǎowánr!</div>
+                <div class="id">Sekarang di kampus aku tidak naik taksi. Januari tahun depan aku ingin naik kereta jalan-jalan bersama teman; menurutku naik kereta sangat seru!</div>
+              </div>
+              <button class="btn" onclick="playClip('/audio/hsk1/listening-reading/unit-08-story-p03.mp3', 1)">▶ Putar</button>
+            </div>
+            
+        
+    <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Listening &amp; Reading Practice</div>
+  </div>
+  
+  <script>
+    let currentRate = 1.0;
+    let activeAudio = null;
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = rate; });
+      if (activeAudio) activeAudio.playbackRate = rate;
+    }
+
+    function setMode(mode, btn) {
+      document.body.classList.remove('mode-hide', 'mode-hz', 'mode-full');
+      document.body.classList.add('mode-' + mode);
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function playClip(src, repeat) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(src);
+      a.playbackRate = currentRate;
+      activeAudio = a;
+      let count = 0;
+      a.onended = () => {
+        count++;
+        if (count < repeat) {
+          setTimeout(() => {
+            a.playbackRate = currentRate;
+            a.play();
+          }, 600);
+        }
+      };
+      a.play();
+    }
+  </script>
+
+</body>
+</html>
