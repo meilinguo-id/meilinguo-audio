@@ -39,6 +39,45 @@
   .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #665952; }
   .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
 </style>
+<!-- meilinguo-features -->
+<script>try{if(localStorage.getItem('meilinguo-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+.mf-theme-btn{background:#fff;border:1px solid #EFE0D2;border-radius:99px;width:40px;height:40px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:#B4101F;margin-left:8px;vertical-align:middle}
+.mf-theme-btn svg{width:18px;height:18px}
+.mf-theme-btn .mf-sun{display:none}
+html.dark .mf-theme-btn{background:#2A1D17;border-color:#453129;color:#FFC61A}
+html.dark .mf-theme-btn .mf-moon{display:none}
+html.dark .mf-theme-btn .mf-sun{display:block}
+html.dark body{background:#18100C!important;color:#F3E6D8!important}
+html.dark .card,html.dark .player-box,html.dark .controls,html.dark .toolbar,html.dark .pat-sec{background:#241812!important;border-color:#453129!important;color:#F3E6D8!important}
+html.dark .track{background:#2A1D17!important;border-color:#453129!important}
+html.dark .transcript{background:#2A1D17!important;border-color:#5C4712!important;color:#F3E6D8!important}
+html.dark .sub,html.dark .id,html.dark .exp,html.dark .foot,html.dark .ftr,html.dark .py,html.dark .ctrl-lbl,html.dark .tb-lbl,html.dark .hidden-msg,html.dark details{color:#C4A995!important}
+html.dark .badge{background:#3D2027!important;color:#FF8585!important}
+html.dark .chip,html.dark .spd-btn,html.dark .mode-btn,html.dark .tr-btn,html.dark .nav a,html.dark .nav-link{background:#2A1D17!important;border-color:#453129!important;color:#F3E6D8!important}
+html.dark .chip.active,html.dark .spd-btn.active,html.dark .mode-btn.active{background:#B4101F!important;border-color:#B4101F!important;color:#fff!important}
+html.dark .sec-h,html.dark .pat-t{color:#FF8585!important}
+html.dark .t-name,html.dark .hz{color:#F3E6D8!important}
+html.dark .top{border-bottom-color:#5C3038}
+html.dark a{color:#FF8585}
+.mf-fav-btn{width:42px;height:42px;border-radius:99px;border:1px solid #EFE0D2;background:#FFF8F0;color:#C9A227;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mf-fav-btn svg{width:20px;height:20px}
+.mf-fav-btn.on{background:#FFF3D6;border-color:#FFC61A;color:#E8A800}
+.mf-fav-btn.on svg path{fill:#FFC61A}
+html.dark .mf-fav-btn{background:#2A1D17;border-color:#453129}
+html.dark .mf-fav-btn.on{background:#3D2E12;border-color:#8A6400}
+.mf-mini{position:fixed;left:50%;bottom:14px;transform:translate(-50%,160%);width:min(688px,calc(100% - 24px));background:#2B1B12;color:#FFF8F0;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 32px rgba(43,27,18,.4);z-index:60;transition:transform .3s ease;font-family:'Plus Jakarta Sans',sans-serif}
+.mf-mini.show{transform:translate(-50%,0)}
+html.dark .mf-mini{background:#120B08;border:1px solid #453129}
+.mf-mini .mf-mid{flex:1;min-width:0}
+.mf-mini .mf-title{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-mini .mf-sub{font-size:12px;color:#C4A995}
+.mf-mp-btn{width:44px;height:44px;border-radius:99px;border:none;background:#B4101F;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mf-mp-btn svg{width:18px;height:18px}
+.mf-mp-btn.mf-stop{background:#453129}
+body.mf-open{padding-bottom:110px}
+</style>
+<!-- /meilinguo-features -->
 </head>
 <body class="mode-hide">
   <div class="wrap">
@@ -189,5 +228,151 @@
     }
   </script>
 
+<!-- meilinguo-features -->
+<script>
+(function () {
+  var MOON = '<svg class="mf-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN = '<svg class="mf-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  var STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+
+  /* ---------- toggle dark mode ---------- */
+  var tb = document.createElement('button');
+  tb.className = 'mf-theme-btn';
+  tb.setAttribute('aria-label', 'Ganti mode gelap/terang');
+  tb.innerHTML = MOON + SUN;
+  tb.addEventListener('click', function () {
+    var d = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('meilinguo-theme', d ? 'dark' : 'light'); } catch (e) {}
+  });
+  var top = document.querySelector('.top');
+  if (top) top.appendChild(tb); else document.body.insertBefore(tb, document.body.firstChild);
+
+  /* ---------- progress: visited + last (format sama halaman lama) ---------- */
+  try {
+    var rel = location.pathname.replace(/^\//, '');
+    if (rel.indexOf('.html') < 0) rel += '.html';
+    var base = rel.split('/').pop();
+    var v = JSON.parse(localStorage.getItem('meilinguo-visited') || '{}');
+    v[rel] = Date.now(); v[base] = Date.now();
+    localStorage.setItem('meilinguo-visited', JSON.stringify(v));
+    localStorage.setItem('meilinguo-last', JSON.stringify({
+      f: rel,
+      t: document.title.replace(/\s*[·—|]\s*(Audio Meilinguo|Meilinguo).*$/, '').trim()
+    }));
+  } catch (e) {}
+
+  /* ---------- kecepatan tersimpan + mini-player ---------- */
+  var storedSpeed = 1;
+  try { storedSpeed = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
+  var speedTouched = false;
+  var audios = [];
+  var anchorEl = null, anchorHz = '';
+
+  var mp = document.createElement('div');
+  mp.className = 'mf-mini';
+  mp.innerHTML = '<button class="mf-mp-btn mf-toggle" aria-label="Putar / jeda">' + PAUSE + '</button>' +
+    '<div class="mf-mid"><div class="mf-title"></div><div class="mf-sub">Sedang diputar</div></div>' +
+    '<button class="mf-mp-btn mf-stop" aria-label="Berhenti">' + STOP + '</button>';
+  document.body.appendChild(mp);
+  var mpToggle = mp.querySelector('.mf-toggle'), mpTitle = mp.querySelector('.mf-title');
+
+  function register(a) {
+    if (audios.indexOf(a) < 0) audios.push(a);
+    a.addEventListener('play', function () {
+      if (!speedTouched) { try { a.playbackRate = storedSpeed; } catch (e) {} }
+      refresh();
+    });
+    a.addEventListener('pause', refresh);
+    a.addEventListener('ended', refresh);
+    return a;
+  }
+  var OrigAudio = window.Audio;
+  window.Audio = function (src) { return register(new OrigAudio(src)); };
+  document.querySelectorAll('audio').forEach(register);
+
+  document.addEventListener('click', function (ev) {
+    var spd = ev.target.closest('.spd-btn');
+    if (spd) {
+      var m = /setSpeed\(([0-9.]+)/.exec(spd.getAttribute('onclick') || '');
+      if (m) {
+        speedTouched = true; storedSpeed = parseFloat(m[1]) || 1;
+        try { localStorage.setItem('meilinguo-speed', String(storedSpeed)); } catch (e) {}
+      }
+      return;
+    }
+    var btn = ev.target.closest('button');
+    if (btn && /\.mp3/.test(btn.getAttribute('onclick') || '')) {
+      anchorEl = btn.closest('.card, .track, .pat-sec') || btn;
+      var hz = anchorEl.querySelector ? anchorEl.querySelector('.hz') : null;
+      anchorHz = hz ? hz.textContent.trim() : '';
+    }
+  }, true);
+
+  function activeAudio() {
+    var found = null;
+    audios.forEach(function (a) { if (!a.paused && !a.ended) found = a; });
+    return found;
+  }
+  function refresh() {
+    var a = activeAudio();
+    if (!a) { mp.classList.remove('show'); document.body.classList.remove('mf-open'); return; }
+    if (anchorEl) {
+      var r = anchorEl.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        mp.classList.remove('show'); document.body.classList.remove('mf-open'); return;
+      }
+    }
+    mpTitle.textContent = anchorHz || document.title.replace(/\s*[·—|]\s*(Audio Meilinguo|Meilinguo).*$/, '').trim();
+    mpToggle.innerHTML = a.paused ? PLAY : PAUSE;
+    mp.classList.add('show'); document.body.classList.add('mf-open');
+  }
+  setInterval(refresh, 250);
+  window.addEventListener('scroll', refresh, { passive: true });
+  mpToggle.addEventListener('click', function () {
+    var a = activeAudio() || audios[audios.length - 1];
+    if (!a) return;
+    if (a.paused) a.play().catch(function () {}); else a.pause();
+    setTimeout(refresh, 60);
+  });
+  mp.querySelector('.mf-stop').addEventListener('click', function () {
+    audios.forEach(function (a) { a.pause(); });
+    refresh();
+  });
+
+  /* ---------- bintang favorit (halaman kata hari-01..30 saja) ---------- */
+  if (/\/vocab\/hari-\d+\.html$/.test(location.pathname)) {
+    var KEY = 'meilinguo-favs';
+    function loadFavs() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    var dayM = /hari-(\d+)\.html/.exec(location.pathname);
+    var day = dayM ? parseInt(dayM[1], 10) : null;
+    document.querySelectorAll('.card').forEach(function (card) {
+      var hz = card.querySelector('.hz'), py = card.querySelector('.py'), id = card.querySelector('.id');
+      var btn = card.querySelector('.btn');
+      if (!hz || !btn) return;
+      var m = /playTwice\('([^']+\.mp3)'\)/.exec(btn.getAttribute('onclick') || '');
+      if (!m) return;
+      var w = { h: hz.textContent.trim(), p: py ? py.textContent.trim() : '',
+                a: id ? id.textContent.trim() : '', f: m[1], d: day };
+      var b = document.createElement('button');
+      b.className = 'mf-fav-btn';
+      b.innerHTML = STAR;
+      b.setAttribute('aria-label', 'Tandai kata favorit');
+      if (loadFavs()[w.f]) b.classList.add('on');
+      b.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var favs = loadFavs();
+        if (favs[w.f]) { delete favs[w.f]; b.classList.remove('on'); }
+        else { favs[w.f] = w; b.classList.add('on'); }
+        try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch (e) {}
+      });
+      btn.parentNode.insertBefore(b, btn);
+    });
+  }
+})();
+</script>
+<!-- /meilinguo-features -->
 </body>
 </html>
