@@ -7,36 +7,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Noto+Sans+SC:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
   <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDF8EE; color: #231815; padding: 20px 16px 44px; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #F9F8F7; color: #231815; padding: 20px 16px 44px; }
   .wrap { max-width: 700px; margin: 0 auto; }
   .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #B4101F; padding-bottom: 10px; gap: 10px; }
   .brand { font-weight: 800; color: #B4101F; font-size: 18px; text-decoration: none; }
-  .badge { font-size: 11px; font-weight: 800; color: #B4101F; background: #FCECEF; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
+  .badge { font-size: 11px; font-weight: 800; color: #B4101F; background: #FDF5F5; border: 1px solid #F2D7D9; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
   h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-  .sub { font-size: 13.5px; color: #665952; margin-bottom: 14px; line-height: 1.45; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .sub { font-size: 13.5px; color: #524741; margin-bottom: 14px; line-height: 1.45; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #EAE6E2; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(35,24,21,0.04); }
   .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tb-lbl { font-size: 11.5px; font-weight: 800; color: #665952; text-transform: uppercase; letter-spacing: 0.4px; }
-  .chip { border: 1px solid #DDD3C5; background: #FAF3E6; color: #231815; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .tb-lbl { font-size: 11.5px; font-weight: 800; color: #524741; text-transform: uppercase; letter-spacing: 0.4px; }
+  .chip { border: 1px solid #DDD7D2; background: #FDF5F5; color: #231815; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .chip.active { background: #B4101F; color: #FFFFFF; border-color: #B4101F; }
-  .player-box { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .player-box { background: #FFFFFF; border: 1px solid #EAE6E2; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(35,24,21,0.045); }
   .player-box strong { font-size: 13.5px; color: #231815; display: block; margin-bottom: 6px; }
   audio { width: 100%; }
-  .card { background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card { background: #FFFFFF; border: 1px solid #EAE6E2; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; box-shadow: 0 2px 8px rgba(35,24,21,0.035); }
   .card-main { flex: 1; min-width: 0; }
   .spk { font-size: 11.5px; font-weight: 800; color: #B4101F; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
   .hz { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.55; color: #231815; }
-  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #9E6800; margin-top: 3px; line-height: 1.4; }
-  .id { font-size: 13px; color: #665952; margin-top: 3px; line-height: 1.42; }
+  .py { font-family: 'Quicksand', 'Andika', sans-serif; font-size: 13.5px; font-weight: 700; color: #7C2B33; margin-top: 3px; line-height: 1.4; }
+  .id { font-size: 13px; color: #524741; margin-top: 3px; line-height: 1.42; }
   .btn { background: #B4101F; color: #FFFFFF; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
   .btn:hover { background: #8C0B17; }
-  .hidden-msg { display: none; font-size: 13px; color: #665952; font-style: italic; }
+  .hidden-msg { display: none; font-size: 13px; color: #524741; font-style: italic; }
   body.mode-hide .hz, body.mode-hide .py, body.mode-hide .id { display: none; }
   body.mode-hide .hidden-msg { display: block; }
   body.mode-hz .py, body.mode-hz .id { display: none; }
-  details { margin-top: 6px; font-size: 13px; color: #665952; }
+  details { margin-top: 6px; font-size: 13px; color: #524741; }
   summary { cursor: pointer; font-weight: 700; color: #B4101F; }
-  .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #665952; }
+  .foot { text-align: center; margin-top: 24px; font-size: 12.5px; color: #524741; }
   .foot a { color: #B4101F; font-weight: 800; text-decoration: none; }
 </style>
 <!-- meilinguo-features -->
@@ -114,7 +114,7 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
 </head>
 <body class="mode-hide">
   <div class="wrap">
-            <!-- mf-back --><a class="mf-back" href="../../index.html#modul03">← Semua modul</a><!-- /mf-back -->
+    <!-- mf-back --><a class="mf-back" href="../../index.html#modul03">← Semua modul</a><!-- /mf-back -->
 <div class="top">
       <a class="brand" href="../../index.html#modul03">Meilinguo</a>
       <span class="badge">HSK 1 LISTENING &amp; READING · UNIT 03</span>
@@ -210,7 +210,7 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
             </div>
             
         
-            <!-- mf-pagenav --><div class="mf-pagenav"><a href="unit-02-story.html">← Unit 2 Story</a><a href="../../index.html">Daftar</a><a href="unit-03-story.html">Unit 3 Story →</a></div><!-- /mf-pagenav -->
+    <!-- mf-pagenav --><div class="mf-pagenav"><a href="unit-02-story.html">← Unit 2 Story</a><a href="../../index.html">Daftar</a><a href="unit-03-story.html">Unit 3 Story →</a></div><!-- /mf-pagenav -->
 <div class="foot"><a href="https://meilinguo.site">meilinguo.site</a> · HSK 1 Listening &amp; Reading Practice</div>
   </div>
   
