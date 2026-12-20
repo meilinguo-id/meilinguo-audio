@@ -163,7 +163,7 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="https://meilinguo.site">Meilinguo</a>
+      <a class="brand" href="index.html">Meilinguo</a>
       <span class="badge">HSK 1 · AUDIO MODUL</span>
       <button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti mode gelap/terang"><svg class="ic icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
@@ -182,7 +182,7 @@
       <a class="cat-pill" href="#drill">Drill 300 Soal</a>
     </nav>
     <div class="note"><b>Cara pakai:</b> buka bagian yang sedang kamu pelajari di buku, pencet tombol play, dengarkan, lalu tirukan. Audio di sini sama dengan audio di buku (QR &amp; link di PDF mengarah ke halaman ini).</div>
-    <h2 id="kata">Fondasi</h2>
+    <span id="vocab"></span><h2 id="kata">Fondasi</h2>
     <p class="section-sub">Mulai dari sini kalau baru pertama kali belajar Mandarin.</p>
     <div class="day-grid">
       <a class="day-card" href="hsk1/vocab/fondasi-nada.html"><span class="day-num">F1</span><span class="day-txt"><span class="day-title">Fondasi 1 · Nada</span><span class="day-sub">4 nada + nada netral &bull; dengarkan &amp; tirukan</span></span><span class="chev">›</span></a>
@@ -438,6 +438,48 @@
     var PAGES = [{"f": "hari-01.html", "t": "Sapaan & Kalimat Pertama", "s": "10 kata · 你好 (nǐ hǎo), 我 (wǒ), 你 (nǐ) …"}, {"f": "hari-02.html", "t": "Sopan Santun Inti", "s": "10 kata · 是 (shì), 不 (bù), 对 (duì) …"}, {"f": "hari-03.html", "t": "Perkenalan Diri", "s": "10 kata · 叫 (jiào), 什么 (shénme), 名字 (míngzi) …"}, {"f": "hari-04.html", "t": "Kelompok & Sapaan Formal", "s": "10 kata · 们 (men), 你们 (nǐmen), 他们 (tāmen) …"}, {"f": "hari-05.html", "t": "Izin, Pendapat & Kontak", "s": "10 kata · 可以 (kěyǐ), 不要 (búyào), 一下 (yíxià) …"}, {"f": "hari-06.html", "t": "Rutinitas & Sekolah", "s": "10 kata · 见 (jiàn), 事 (shì), 忙 (máng) …"}, {"f": "hari-07.html", "t": "Perkenalan Orang Lain", "s": "10 kata · 她 (tā), 哥哥 (gēge), 谁 (shéi/shuí) …"}, {"f": "hari-08.html", "t": "Perkenalan Orang Lain", "s": "10 kata · 国 (guó), 孩子 (háizi), 男朋友 (nánpéngyou) …"}, {"f": "hari-09.html", "t": "Keluarga & Angka", "s": "10 kata · 家 (jiā), 一 (yī), 有 (yǒu) …"}, {"f": "hari-10.html", "t": "Keluarga & Angka", "s": "10 kata · 岁 (suì), 六 (liù), 了 (le) …"}, {"f": "hari-11.html", "t": "Kemampuan & Hobi", "s": "10 kata · 会 (huì), 唱 (chàng), 说 (shuō) …"}, {"f": "hari-12.html", "t": "Kemampuan & Hobi", "s": "10 kata · 做 (zuò), 好玩儿 (hǎowánr), 写 (xiě) …"}, {"f": "hari-13.html", "t": "Tanggal & Rencana", "s": "10 kata · 请 (qǐng), 星期日 (xīngqīrì), 问 (wèn) …"}, {"f": "hari-14.html", "t": "Tanggal & Rencana", "s": "10 kata · 昨天 (zuótiān), 明年 (míngnián), 明天 (míngtiān) …"}, {"f": "hari-15.html", "t": "Keinginan & Belanja", "s": "10 kata · 想 (xiǎng), 卖 (mài), 喝 (hē) …"}, {"f": "hari-16.html", "t": "Keinginan & Belanja", "s": "10 kata · 买 (mǎi), 个 (gè), 杯子 (bēizi) …"}, {"f": "hari-17.html", "t": "Lokasi & Pekerjaan", "s": "10 kata · 小 (xiǎo), 公司 (gōngsī), 猫 (māo) …"}, {"f": "hari-18.html", "t": "Lokasi & Pekerjaan", "s": "10 kata · 下 (xià), 哪儿 (nǎr), 外边 (wàibian) …"}, {"f": "hari-19.html", "t": "Keberadaan & Posisi", "s": "10 kata · 桌子 (zhuōzi), 这里 (zhèlǐ), 上 (shàng) …"}, {"f": "hari-20.html", "t": "Keberadaan & Posisi", "s": "10 kata · 里 (lǐ), 那个 (nàge), 这儿 (zhèr) …"}, {"f": "hari-21.html", "t": "Waktu & Jam", "s": "10 kata · 现在 (xiànzài), 零 (líng), 点 (diǎn) …"}, {"f": "hari-22.html", "t": "Waktu & Jam", "s": "10 kata · 回 (huí), 时间 (shíjiān), 我们 (wǒmen) …"}, {"f": "hari-23.html", "t": "Cuaca & Kesehatan", "s": "10 kata · 天气 (tiānqì), 病 (bìng), 怎么样 (zěnmeyàng) …"}, {"f": "hari-24.html", "t": "Cuaca & Kesehatan", "s": "10 kata · 雨 (yǔ), 白天 (báitiān), 来 (lái) …"}, {"f": "hari-25.html", "t": "Kegiatan & Telepon", "s": "10 kata · 喂 (wèi), 正在 (zhèngzài), 也 (yě) …"}, {"f": "hari-26.html", "t": "Kegiatan & Telepon", "s": "10 kata · 电视 (diànshì), 找 (zhǎo), 喜欢 (xǐhuan) …"}, {"f": "hari-27.html", "t": "Belanja & Pakaian", "s": "10 kata · 东西 (dōngxi), 面条儿 (miàntiáor), 一点儿 (yìdiǎnr) …"}, {"f": "hari-28.html", "t": "Belanja & Pakaian", "s": "10 kata · 分钟 (fēnzhōng), 件 (jiàn), 后 (hòu) …"}, {"f": "hari-29.html", "t": "Perjalanan & Tempat", "s": "10 kata · 超市 (chāoshì), 认识 (rènshi), 书店 (shūdiàn) …"}, {"f": "hari-30.html", "t": "Perjalanan & Tempat", "s": "10 kata · 学习 (xuéxí), 出租车 (chūzūchē), 到 (dào) …"}, {"f": "dialog-01.html", "t": "Pagi di Kelas Mandarin Baru", "s": "dialog utuh + per baris"}, {"f": "dialog-02.html", "t": "Ngobrol Tentang Keluarga & Hobi", "s": "dialog utuh + per baris"}, {"f": "dialog-03.html", "t": "Belanja Buah & Tanya Rencana Akhir Pekan", "s": "dialog utuh + per baris"}, {"f": "dialog-04.html", "t": "Cek Jam, Cuaca & Kondisi Teman", "s": "dialog utuh + per baris"}, {"f": "dialog-05.html", "t": "Telepon Ajakan Makan & Rencana Pergi", "s": "dialog utuh + per baris"}, {"f": "listening-01.html", "t": "Checkpoint 01", "s": "8 soal listening + transkrip"}, {"f": "listening-02.html", "t": "Checkpoint 02", "s": "8 soal listening + transkrip"}, {"f": "listening-03.html", "t": "Checkpoint 03", "s": "8 soal listening + transkrip"}, {"f": "listening-04.html", "t": "Checkpoint 04", "s": "8 soal listening + transkrip"}, {"f": "listening-05.html", "t": "Checkpoint 05", "s": "8 soal listening + transkrip"}, {"f": "final-test.html", "t": "Audio Tes Akhir HSK 1 Master", "s": "10 soal listening + transkrip"}, {"f": "m03-u01-listen.html", "t": "Di Depan Kelas Bahasa Mandarin", "s": "Listening Unit 01 · dialog per baris"}, {"f": "m03-u01-story.html", "t": "新同学李梅 — Teman Sekelas Baru, Li Mei", "s": "Cerita Mini Unit 01"}, {"f": "m03-u02-listen.html", "t": "Telepon Mengajak Nonton Film", "s": "Listening Unit 02 · dialog per baris"}, {"f": "m03-u02-story.html", "t": "星期六看电影 — Nonton Film di Hari Sabtu", "s": "Cerita Mini Unit 02"}, {"f": "m03-u03-listen.html", "t": "Mencari Buku dan Ponsel di Kamar", "s": "Listening Unit 03 · dialog per baris"}, {"f": "m03-u03-story.html", "t": "我的小房间 — Kamar Kecilku", "s": "Cerita Mini Unit 03"}, {"f": "m03-u04-listen.html", "t": "Cek Jadwal Kuliah Hari Senin", "s": "Listening Unit 04 · dialog per baris"}, {"f": "m03-u04-story.html", "t": "我喜欢中文课 — Aku Suka Kelas Mandarin", "s": "Cerita Mini Unit 04"}, {"f": "m03-u05-listen.html", "t": "Memesan Makanan di Restoran Tiongkok", "s": "Listening Unit 05 · dialog per baris"}, {"f": "m03-u05-story.html", "t": "中国人的早饭和午饭 — Sarapan dan Makan Siang di Tiongkok", "s": "Cerita Mini Unit 05"}, {"f": "m03-u06-listen.html", "t": "Beli Baju & Buah di Toko", "s": "Listening Unit 06 · dialog per baris"}, {"f": "m03-u06-story.html", "t": "去超市买东西 — Belanja di Supermarket", "s": "Cerita Mini Unit 06"}, {"f": "m03-u07-listen.html", "t": "Membahas Cuaca & Lokasi Sekitar", "s": "Listening Unit 07 · dialog per baris"}, {"f": "m03-u07-story.html", "t": "北京的雪 — Salju di Beijing", "s": "Cerita Mini Unit 07"}, {"f": "m03-u08-listen.html", "t": "Memilih Kereta, Pesawat & Taksi", "s": "Listening Unit 08 · dialog per baris"}, {"f": "m03-u08-story.html", "t": "去北京坐飞机 — Pengalaman Naik Pesawat & Kereta", "s": "Cerita Mini Unit 08"}, {"f": "m03-u09-listen.html", "t": "Kabar Sakit & Anjuran Dokter", "s": "Listening Unit 09 · dialog per baris"}, {"f": "m03-u09-story.html", "t": "朋友来看我 — Teman Datang Menjengukku", "s": "Cerita Mini Unit 09"}, {"f": "m03-u10-listen.html", "t": "Pekerjaan Ayah, Ibu & Kakak", "s": "Listening Unit 10 · dialog per baris"}, {"f": "m03-u10-story.html", "t": "我的明天 — Rencana Masa Depanku", "s": "Cerita Mini Unit 10"}, {"f": "m03-eval.html", "t": "Evaluasi Akhir Listening", "s": "20 soal · tiap soal diputar 2&times;"}, {"f": "drill-warmup.html", "t": "Warm-Up Lab · Kalibrasi Telinga", "s": "12 pasang minimal-pair + 10 soal tes telinga"}, {"f": "drill-unit-01.html", "t": "Identitas, Sapaan & Relasi", "s": "Unit 01 · 20 soal listening + 2 dialog"}, {"f": "drill-unit-02.html", "t": "Waktu, Jadwal, Cuaca & Tempat", "s": "Unit 02 · 20 soal listening + 2 dialog"}, {"f": "drill-unit-03.html", "t": "Makanan, Minuman & Kuliner", "s": "Unit 03 · 20 soal listening + 2 dialog"}, {"f": "drill-unit-04.html", "t": "Belanja, Benda & Transportasi", "s": "Unit 04 · 20 soal listening + 2 dialog"}, {"f": "drill-unit-05.html", "t": "Sekolah, Kerja, Hobi & Kesehatan", "s": "Unit 05 · 20 soal listening + 2 dialog"}, {"f": "hsk1/vocab/fondasi-nada.html", "t": "Fondasi 1 · Nada", "s": "4 nada + nada netral"}, {"f": "hsk1/vocab/fondasi-pinyin.html", "t": "Fondasi 2 · Pinyin", "s": "bunyi awal & akhir"}, {"f": "hsk1/grammar/bab-01.html", "t": "Grammar Bab 01 · Pondasi Kalimat & Predikat Inti", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-02.html", "t": "Grammar Bab 02 · Negasi, Kata Bantu Modal & Kata Kerja Pisah", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-03.html", "t": "Grammar Bab 03 · Semua Pola Kalimat Tanya", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-04.html", "t": "Grammar Bab 04 · Angka, Kata Satuan, Harga & Urutan", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-05.html", "t": "Grammar Bab 05 · Waktu, Tanggal, Jam & Kata Keterangan", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-06.html", "t": "Grammar Bab 06 · Tempat, Arah, Keberadaan & Kata Depan", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-07.html", "t": "Grammar Bab 07 · Aksi Berlangsung, Selesai & Perubahan", "s": "contoh kalimat per pola"}, {"f": "hsk1/grammar/bab-08.html", "t": "Grammar Bab 08 · Aksi Beruntun, Dua Objek & 10 Jebakan Fatal", "s": "contoh kalimat per pola"}, {"f": "drill-speed.html", "t": "Speed Drill · Format Baru HSK 3.0", "s": "10 soal · kecepatan standar ujian"}];
     function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ü/g, 'u').replace(/[^a-z0-9]/g, ''); }
     WORDS.forEach(function (w) { w._p = norm(w.p); w._a = w.a.toLowerCase(); });
+
+    function pageTokens(p) {
+      var base = p.f.split('/').pop().replace(/\.html$/, '');
+      var alias = base.replace(/-/g, ' ');
+      var m;
+      if ((m = /^m03-u(\d+)-(listen|story)$/.exec(base))) alias += ' unit ' + m[1] + ' modul 3 ' + (m[2] === 'listen' ? 'listening' : 'cerita story');
+      if ((m = /^drill-unit-(\d+)$/.exec(base))) alias += ' unit ' + m[1] + ' drill';
+      if ((m = /^(hari|dialog|listening|bab)-(\d+)$/.exec(base))) alias += ' ' + m[1] + ' ' + m[2];
+      function toks(s) {
+        return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean)
+          .map(function (w) { return /^\d+$/.test(w) ? String(parseInt(w, 10)) : w; });
+      }
+      p._aliasTok = toks(alias);
+      return toks(p.t + ' ' + p.s + ' ' + alias);
+    }
+    PAGES.forEach(function (p) { p._tok = pageTokens(p); });
+    function searchPages(lq) {
+      var qt = lq.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ')
+        .split(' ').filter(Boolean)
+        .map(function (w) { return /^\d+$/.test(w) ? String(parseInt(w, 10)) : w; });
+      if (!qt.length) {
+        return PAGES.filter(function (p) {
+          return (p.t + ' ' + p.s).toLowerCase().indexOf(lq) > -1;
+        }).slice(0, 6);
+      }
+      return PAGES.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) {
+        return qt.every(function (w) {
+          if (/^\d+$/.test(w)) return x.p._tok.indexOf(w) > -1;
+          return x.p._tok.some(function (t) { return t.indexOf(w) > -1; });
+        });
+      }).sort(function (a, b) {
+        function phrase(x) {
+          var at = x.p._aliasTok;
+          for (var i = 0; i + qt.length <= at.length; i++) {
+            if (qt.every(function (w, j) { return at[i + j] === w; })) return 0;
+          }
+          return 1;
+        }
+        return phrase(a) - phrase(b) || a.i - b.i;
+      }).slice(0, 6).map(function (x) { return x.p; });
+    }
     var searchInput = document.getElementById('search');
     var searchResults = document.getElementById('search-results');
     var searchSpeed = document.querySelector('.search-box .speed-bar');
@@ -461,16 +503,12 @@
       });
       hits.sort(function (x, y) { return score(y) - score(x) || x.d - y.d; });
       searchSpeed.classList.add('show');
-      var pageHits0 = PAGES.filter(function (p) {
-        return (p.t + ' ' + p.s).toLowerCase().indexOf(lq) > -1;
-      }).slice(0, 6);
+      var pageHits0 = searchPages(lq);
       if (!hits.length && !pageHits0.length) {
         searchResults.innerHTML = '<div class="search-meta">Tidak ketemu. Coba kata lain, misalnya: nihao, pangsit, atau 谢谢.</div>';
         return;
       }
-      var pageHits = PAGES.filter(function (p) {
-        return (p.t + ' ' + p.s).toLowerCase().indexOf(lq) > -1;
-      }).slice(0, 6);
+      var pageHits = searchPages(lq);
       var shown = hits.slice(0, 30);
       var html = '';
       if (pageHits.length) {
