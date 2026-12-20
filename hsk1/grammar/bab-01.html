@@ -93,14 +93,26 @@ html.dark .mf-test-btn{background:#3D2027;color:#FF8585;border-color:#5C3038}
 html.dark .mf-test-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
 .mf-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);width:min(688px,calc(100% - 24px));background:#8E0C18;color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;box-shadow:0 10px 28px rgba(142,12,24,.4);z-index:61;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
 .mf-toast.show{opacity:1;transform:translate(-50%,0)}
+html.dark{color-scheme:dark}
+.mf-speed-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #EFE0D2;border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.mf-speed-bar .mf-lbl{font-family:'Quicksand',sans-serif;font-size:13px;font-weight:800;color:#7A675C}
+.mf-spd-btn{background:#FCECEF;color:#B4101F;border:1px solid #F3C6CC;border-radius:99px;padding:8px 11px;min-height:38px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:13.5px;cursor:pointer}
+.mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
+html.dark .mf-speed-bar{background:#2A1D17;border-color:#453129}
+html.dark .mf-speed-bar .mf-lbl{color:#C4A995}
+html.dark .mf-spd-btn{background:#3D2027;color:#FF8585;border-color:#5C3038}
+html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
+.mf-play-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#B4101F;color:#fff;border:none;border-radius:16px;padding:14px;min-height:50px;font-family:'Quicksand',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:18px}
+.mf-play-all svg{width:16px;height:16px}
+.mf-play-all.playing{background:#453129}
 </style>
 <!-- /meilinguo-features -->
 </head>
 <body>
   <div class="wrap">
-            <!-- mf-back --><a class="mf-back" href="../../index.html">← Semua modul</a><!-- /mf-back -->
+            <!-- mf-back --><a class="mf-back" href="../../index.html#grammar">← Semua modul</a><!-- /mf-back -->
 <div class="top">
-      <a class="brand" href="../../index.html">Meilinguo</a>
+      <a class="brand" href="../../index.html#grammar">Meilinguo</a>
       <span class="badge">HSK 1 GRAMMAR · BAB 01</span>
     </div>
     <h1>Audio Bab 1: Pondasi Kalimat &amp; Predikat Inti</h1>
@@ -377,6 +389,15 @@ html.dark .mf-test-btn.active{background:#B4101F;color:#fff;border-color:#B4101F
   var storedSpeed = 1;
   try { storedSpeed = parseFloat(localStorage.getItem('meilinguo-speed') || '1') || 1; } catch (e) {}
   var speedTouched = false;
+  var mfQueue = null, mfQueueAudio = null, mfQueueBtn = null, mfQueueTimer = null;
+  /* chip kecepatan harus jujur: yang menyala = kecepatan tersimpan (audit B1) */
+  function syncSpeedChips() {
+    document.querySelectorAll('.spd-btn, .mf-spd-btn').forEach(function (b) {
+      var v = b.dataset.speed ? parseFloat(b.dataset.speed)
+        : parseFloat((/setSpeed\(([0-9.]+)/.exec(b.getAttribute('onclick') || '') || [])[1]);
+      b.classList.toggle('active', v === storedSpeed);
+    });
+  }
   var audios = [];
   var anchorEl = null, anchorHz = '';
 
@@ -430,13 +451,131 @@ html.dark .mf-test-btn.active{background:#B4101F;color:#fff;border-color:#B4101F
       }
       return;
     }
+    var modeBtn = ev.target.closest('.mode-btn');
+    if (modeBtn) {
+      var mm = /setMode\('(hide|hz|full)'/.exec(modeBtn.getAttribute('onclick') || '');
+      if (mm) {
+        try { localStorage.setItem(textModeKey(), mm[1]); } catch (e) {}
+      }
+      return;
+    }
     var btn = ev.target.closest('button');
+    if (btn && mfQueue && btn.closest('.card') && /\.mp3/.test(btn.getAttribute('onclick') || '')) stopQueue();
     if (btn && /\.mp3/.test(btn.getAttribute('onclick') || '')) {
       anchorEl = btn.closest('.card, .track, .pat-sec') || btn;
       var hz = anchorEl.querySelector ? anchorEl.querySelector('.hz') : null;
       anchorHz = hz ? hz.textContent.trim() : '';
     }
   }, true);
+
+  syncSpeedChips();
+
+  /* ---------- mode teks LR persist (audit B7); eval tanpa tombol tetap penuh ---------- */
+  function textModeKey() {
+    return 'meilinguo-text-mode-' + (/-story\.html$/.test(location.pathname) ? 'story' : 'listen');
+  }
+  (function restoreTextMode() {
+    var btns = document.querySelectorAll('.mode-btn');
+    if (!btns.length) return;
+    var saved = null;
+    try { saved = localStorage.getItem(textModeKey()); } catch (e) {}
+    if (['hide', 'hz', 'full'].indexOf(saved) < 0) return;
+    document.body.classList.remove('mode-hide', 'mode-hz', 'mode-full');
+    document.body.classList.add('mode-' + saved);
+    btns.forEach(function (b) {
+      var m = /setMode\('(hide|hz|full)'/.exec(b.getAttribute('onclick') || '');
+      b.classList.toggle('active', !!m && m[1] === saved);
+    });
+  })();
+
+  /* ---------- Putar Semua vocab hari (audit B2): tiap kartu 2x berurutan ---------- */
+  function stopQueue() {
+    mfQueue = null;
+    clearTimeout(mfQueueTimer);
+    if (mfQueueAudio) { try { mfQueueAudio.pause(); } catch (e) {} mfQueueAudio = null; }
+    if (mfQueueBtn) {
+      mfQueueBtn.classList.remove('playing');
+      mfQueueBtn.innerHTML = mfQueueBtn.dataset.label || mfQueueBtn.innerHTML;
+    }
+    refresh();
+  }
+  function queueNext() {
+    if (!mfQueue) return;
+    mfQueue.idx++;
+    if (mfQueue.idx >= mfQueue.items.length) { stopQueue(); return; }
+    var item = mfQueue.items[mfQueue.idx];
+    anchorEl = item.card;
+    var hz = item.card.querySelector('.hz');
+    anchorHz = hz ? hz.textContent.trim() : '';
+    item.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var a = new Audio(item.src);
+    mfQueueAudio = a;
+    try { a.playbackRate = storedSpeed; } catch (e) {}
+    var plays = 0, advanced = false;
+    function advance() {
+      if (advanced || !mfQueue) return;
+      advanced = true;
+      mfQueueTimer = setTimeout(queueNext, 350);
+    }
+    a.addEventListener('ended', function () {
+      plays++;
+      if (!mfQueue) return;
+      if (plays < 2) { mfQueueTimer = setTimeout(function () { if (mfQueue) a.play().catch(advance); }, 550); }
+      else advance();
+    });
+    a.addEventListener('error', advance);
+    a.play().catch(advance);
+  }
+
+  /* ---------- kontrol kecepatan vocab (audit B2): semua halaman vocab ---------- */
+  if (/\/vocab\//.test(location.pathname)) {
+    var sbar = document.createElement('div');
+    sbar.className = 'mf-speed-bar';
+    sbar.innerHTML = '<span class="mf-lbl">Kecepatan</span>' +
+      [0.5, 0.75, 1, 1.25].map(function (v) {
+        return '<button class="mf-spd-btn" data-speed="' + v + '">' + v + '\u00d7</button>';
+      }).join('');
+    var subEl = document.querySelector('.sub');
+    var anchorAfter = sbar;
+    if (subEl && subEl.parentNode) subEl.parentNode.insertBefore(sbar, subEl.nextSibling);
+    else document.body.insertBefore(sbar, document.body.firstChild);
+    sbar.querySelectorAll('.mf-spd-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        speedTouched = true;
+        storedSpeed = parseFloat(b.dataset.speed) || 1;
+        try { localStorage.setItem('meilinguo-speed', String(storedSpeed)); } catch (e) {}
+        audios.forEach(function (a) { try { a.playbackRate = storedSpeed; } catch (e) {} });
+        document.querySelectorAll('audio').forEach(function (a) { try { a.playbackRate = storedSpeed; } catch (e) {} });
+        syncSpeedChips();
+      });
+    });
+    if (/\/vocab\/hari-\d+\.html$/.test(location.pathname)) {
+      var items = [];
+      document.querySelectorAll('.card').forEach(function (card) {
+        var b = card.querySelector('.btn');
+        var m = b && /playTwice\('([^']+\.mp3)'\)/.exec(b.getAttribute('onclick') || '');
+        if (m) items.push({ card: card, src: m[1] });
+      });
+      if (items.length) {
+        var allBtn = document.createElement('button');
+        allBtn.className = 'mf-play-all';
+        allBtn.innerHTML = PLAY + ' Putar Semua (' + items.length + ' kata)';
+        allBtn.dataset.label = allBtn.innerHTML;
+        mfQueueBtn = allBtn;
+        sbar.parentNode.insertBefore(allBtn, sbar.nextSibling);
+        anchorAfter = allBtn;
+        allBtn.addEventListener('click', function () {
+          if (mfQueue) { stopQueue(); return; }
+          audios.forEach(function (a) { a.pause(); });
+          mfQueue = { items: items, idx: -1 };
+          allBtn.classList.add('playing');
+          allBtn.innerHTML = STOP + ' Stop';
+          queueNext();
+        });
+      }
+    }
+    syncSpeedChips();
+  }
 
   function activeAudio() {
     var found = null;
@@ -465,6 +604,7 @@ html.dark .mf-test-btn.active{background:#B4101F;color:#fff;border-color:#B4101F
     setTimeout(refresh, 60);
   });
   mp.querySelector('.mf-stop').addEventListener('click', function () {
+    if (mfQueue) { stopQueue(); return; }
     audios.forEach(function (a) { a.pause(); });
     refresh();
   });
@@ -481,7 +621,9 @@ html.dark .mf-test-btn.active{background:#B4101F;color:#fff;border-color:#B4101F
       '<button class="mf-test-btn" data-hide="py">Pinyin</button>' +
       '<span class="mf-test-hint">Tap kartu untuk intip</span>';
     var sub = document.querySelector('.sub');
-    if (sub && sub.parentNode) sub.parentNode.insertBefore(bar, sub.nextSibling);
+    var playAllBtn = document.querySelector('.mf-play-all');
+    if (playAllBtn && playAllBtn.parentNode) playAllBtn.parentNode.insertBefore(bar, playAllBtn);
+    else if (sub && sub.parentNode) sub.parentNode.insertBefore(bar, sub.nextSibling);
     else document.body.insertBefore(bar, document.body.firstChild);
     function tapply() {
       document.body.classList.toggle('hide-id', tstate.id);
