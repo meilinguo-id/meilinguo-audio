@@ -618,7 +618,13 @@
       pills.forEach(function (pill) {
         var on = pill.getAttribute('href') === '#' + id;
         pill.classList.toggle('active', on);
-        if (on) pill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        if (on) {
+          var navEl = pill.closest('.cat-nav');
+          if (navEl) {
+            var targetLeft = pill.offsetLeft - (navEl.clientWidth - pill.offsetWidth) / 2;
+            navEl.scrollTo({ left: Math.max(0, targetLeft), behavior: scroll ? 'smooth' : 'auto' });
+          }
+        }
       });
       var sec = document.getElementById('sec-' + id);
       if (sec) sec.classList.add('show');
@@ -628,8 +634,8 @@
       if (scroll) {
         var nav = document.querySelector('.cat-nav');
         window.scrollTo({ top: nav.offsetTop - 8, behavior: 'smooth' });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
       }
-      try { history.replaceState(null, '', '#' + id); } catch (e) {}
     }
     pills.forEach(function (pill) {
       pill.addEventListener('click', function (ev) {
@@ -898,7 +904,7 @@
       var day = null;
       var link = card.querySelector('.day-link');
       if (link) { var dm = /Hari\s+(\d+)/.exec(link.textContent); if (dm) day = parseInt(dm[1], 10); }
-      if (!day) { var fm = /hari-(\d+)\.html/.exec(location.pathname); if (fm) day = parseInt(fm[1], 10); }
+      if (!day) { var fm = /hari-(\d+)(?:\.html)?$/.exec(location.pathname); if (fm) day = parseInt(fm[1], 10); }
       return { h: hz.textContent.trim(), p: py ? py.textContent.trim() : '', a: id ? id.textContent.trim() : '', f: m[1], d: day };
     }
     function decorate(card) {

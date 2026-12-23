@@ -60,7 +60,7 @@ html.dark .sec-h,html.dark .pat-t{color:#FF8585!important}
 html.dark .t-name,html.dark .hz{color:#F3E6D8!important}
 html.dark .top{border-bottom-color:#5C3038}
 html.dark a{color:#FF8585}
-.mf-fav-btn{width:42px;height:42px;border-radius:99px;border:1px solid #EFE0D2;background:#FFF8F0;color:#C9A227;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mf-fav-btn{width:42px;height:42px;margin-left:auto;border-radius:99px;border:1px solid #EFE0D2;background:#FFF8F0;color:#C9A227;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .mf-fav-btn svg{width:20px;height:20px}
 .mf-fav-btn.on{background:#FFF3D6;border-color:#FFC61A;color:#E8A800}
 .mf-fav-btn.on svg path{fill:#FFC61A}
@@ -342,7 +342,7 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
 
   /* ---------- mode teks LR persist (audit B7); eval tanpa tombol tetap penuh ---------- */
   function textModeKey() {
-    return 'meilinguo-text-mode-' + (/-story\.html$/.test(location.pathname) ? 'story' : 'listen');
+    return 'meilinguo-text-mode-' + (/-story(?:\.html)?$/.test(location.pathname) ? 'story' : 'listen');
   }
   (function restoreTextMode() {
     var btns = document.querySelectorAll('.mode-btn');
@@ -419,7 +419,7 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
         syncSpeedChips();
       });
     });
-    if (/\/vocab\/hari-\d+\.html$/.test(location.pathname)) {
+    if (/\/vocab\/hari-\d+(?:\.html)?$/.test(location.pathname)) {
       var items = [];
       document.querySelectorAll('.card').forEach(function (card) {
         var b = card.querySelector('.btn');
@@ -480,7 +480,7 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
   });
 
   /* ---------- mode tes: sembunyikan arti/pinyin (hari-01..30, sama halaman lama) ---------- */
-  if (/\/vocab\/hari-\d+\.html$/.test(location.pathname)) {
+  if (/\/vocab\/hari-\d+(?:\.html)?$/.test(location.pathname)) {
     var TKEY = 'meilinguo-test';
     var tstate = { id: false, py: false };
     try { var ts = JSON.parse(localStorage.getItem(TKEY) || '{}'); tstate.id = !!ts.id; tstate.py = !!ts.py; } catch (e) {}
@@ -519,10 +519,10 @@ html.dark .mf-spd-btn.active{background:#B4101F;color:#fff;border-color:#B4101F}
   }
 
   /* ---------- bintang favorit (halaman kata hari-01..30 saja) ---------- */
-  if (/\/vocab\/hari-\d+\.html$/.test(location.pathname)) {
+  if (/\/vocab\/hari-\d+(?:\.html)?$/.test(location.pathname)) {
     var KEY = 'meilinguo-favs';
     function loadFavs() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
-    var dayM = /hari-(\d+)\.html/.exec(location.pathname);
+    var dayM = /hari-(\d+)(?:\.html)?$/.exec(location.pathname);
     var day = dayM ? parseInt(dayM[1], 10) : null;
     document.querySelectorAll('.card').forEach(function (card) {
       var hz = card.querySelector('.hz'), py = card.querySelector('.py'), id = card.querySelector('.id');
